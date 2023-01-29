@@ -3,6 +3,9 @@ package ulaval.glo2003;
 import org.glassfish.grizzly.http.server.HttpServer;
 import org.glassfish.jersey.grizzly2.httpserver.GrizzlyHttpServerFactory;
 import org.glassfish.jersey.server.ResourceConfig;
+import ulaval.glo2003.app.api.AppResource;
+import ulaval.glo2003.product.api.ProductResource;
+import ulaval.glo2003.seller.api.SellerResource;
 
 import java.io.IOException;
 import java.net.URI;
@@ -12,6 +15,14 @@ public class Main {
     public static void main(String[] args) throws IOException {
         ResourceConfig resourceConfig = new ResourceConfig();
         URI uri = URI.create("http://localhost:8080/");
+
+        AppResource appResource = new AppResource();
+        ProductResource productResource = new ProductResource();
+        SellerResource sellerResource = new SellerResource();
+
+        resourceConfig.register(appResource);
+        resourceConfig.register(productResource);
+        resourceConfig.register(sellerResource);
 
         HttpServer server = GrizzlyHttpServerFactory.createHttpServer(uri, resourceConfig);
         server.start();
