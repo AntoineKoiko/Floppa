@@ -6,7 +6,8 @@ import jakarta.ws.rs.ext.ExceptionMapper;
 public class GlobalExceptionMapper implements ExceptionMapper<RuntimeException> {
 
     @Override
-    public Response toResponse(RuntimeException e) {
+    public Response toResponse(RuntimeException exception) {
+        exception.printStackTrace();
         return Response.status(Response.Status.INTERNAL_SERVER_ERROR).entity("Internal error").build();
     }
 }
