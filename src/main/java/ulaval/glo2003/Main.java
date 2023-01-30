@@ -4,6 +4,7 @@ import org.glassfish.grizzly.http.server.HttpServer;
 import org.glassfish.jersey.grizzly2.httpserver.GrizzlyHttpServerFactory;
 import org.glassfish.jersey.server.ResourceConfig;
 import ulaval.glo2003.app.api.AppResource;
+import ulaval.glo2003.app.exceptions.GlobalExceptionMapper;
 import ulaval.glo2003.product.api.ProductResource;
 import ulaval.glo2003.seller.api.SellerResource;
 
@@ -16,6 +17,8 @@ public class Main {
         ResourceConfig resourceConfig = new ResourceConfig();
         URI uri = URI.create("http://localhost:8080/");
 
+        GlobalExceptionMapper globalExceptionMapper = new GlobalExceptionMapper();
+
         AppResource appResource = new AppResource();
         ProductResource productResource = new ProductResource();
         SellerResource sellerResource = new SellerResource();
@@ -23,6 +26,8 @@ public class Main {
         resourceConfig.register(appResource);
         resourceConfig.register(productResource);
         resourceConfig.register(sellerResource);
+
+        resourceConfig.register(globalExceptionMapper);
 
         HttpServer server = GrizzlyHttpServerFactory.createHttpServer(uri, resourceConfig);
         server.start();
