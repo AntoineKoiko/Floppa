@@ -10,7 +10,7 @@ public class ProductFactory {
             String tittle, String description, Number suggestedPrice, String category, UUID sellerId
     ) {
         UUID id = UUID.randomUUID();
-        Date creattionDate = new Date();
-        return new Product(id, tittle, description, suggestedPrice, category, sellerId, creattionDate);
+        Date creationDate = new Date();
+        return new Product(id, tittle, description, suggestedPrice, category, sellerId, creationDate);
     }
 }

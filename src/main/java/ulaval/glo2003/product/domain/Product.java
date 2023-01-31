@@ -5,7 +5,7 @@ import java.util.UUID;
 
 public class Product {
     private final UUID id;
-    private String tittle;
+    private String title;
     private String description;
     private Number suggestedPrice;
     //TODO: replace with class or enum
@@ -14,10 +14,10 @@ public class Product {
     private final Date createdAt;
 
     public Product(
-            UUID id, String tittle, String description, Number suggestedPrice, String category, UUID sellerId, Date createdAt
+            UUID id, String title, String description, Number suggestedPrice, String category, UUID sellerId, Date createdAt
     ) {
         this.id = id;
-        this.tittle = tittle;
+        this.title = title;
         this.description = description;
         this.suggestedPrice = suggestedPrice;
         this.category = category;
