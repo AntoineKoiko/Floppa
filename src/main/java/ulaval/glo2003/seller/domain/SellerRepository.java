@@ -4,7 +4,9 @@ import java.util.List;
 import java.util.UUID;
 
 public interface SellerRepository {
-    void save(Seller seller);
+    public void save(Seller seller);
 
-    List<Seller> fetchAll();
+    public List<Seller> fetchAll();
+
+    public  Seller findById(UUID id);
 }

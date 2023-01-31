@@ -17,7 +17,13 @@ public class SellerService {
     }
 
     public void registerSeller(RegisterSellerDto registerSellerDto) {
-        Seller seller = sellerFactory.createSeller(registerSellerDto);
+        Seller seller = sellerFactory.createSeller(
+                registerSellerDto.getName(),
+                registerSellerDto.getBirthdate(),
+                registerSellerDto.getEmail(),
+                registerSellerDto.getPhoneNumber(),
+                registerSellerDto.getBio()
+        );
         sellerRepository.save(seller);
     }
 

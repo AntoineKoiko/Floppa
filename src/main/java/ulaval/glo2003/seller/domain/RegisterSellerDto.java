@@ -5,12 +5,12 @@ import java.util.Date;
 public class RegisterSellerDto {
     private String name;
     private Date birthdate;
-    private Email email;
-    private PhoneNumber phoneNumber;
+    private String email;
+    private String phoneNumber;
     private String bio;
 
 
-    public RegisterSellerDto(String name, Date birthdate, Email email, PhoneNumber phoneNumber, String bio) {
+    public RegisterSellerDto(String name, Date birthdate, String email, String phoneNumber, String bio) {
         this.name = name;
         this.birthdate = birthdate;
         this.email = email;
@@ -34,19 +34,19 @@ public class RegisterSellerDto {
         this.birthdate = birthdate;
     }
 
-    public Email getEmail() {
+    public String getEmail() {
         return email;
     }
 
-    public void setEmail(Email email) {
+    public void setEmail(String email) {
         this.email = email;
     }
 
-    public PhoneNumber getPhoneNumber() {
+    public String getPhoneNumber() {
         return phoneNumber;
     }
 
-    public void setPhoneNumber(PhoneNumber phoneNumber) {
+    public void setPhoneNumber(String phoneNumber) {
         this.phoneNumber = phoneNumber;
     }
 
