@@ -10,5 +10,5 @@ public interface ProductRepository {
 
     public Product findById(UUID id);
 
-    public List<Product> findBySeller(UUID sellerId);
+    public List<ProductDto> findBySeller(UUID sellerId);
 }

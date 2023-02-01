@@ -9,12 +9,12 @@ public class ProductDtoMapper {
     }
     public ProductDto toDto(Product product) {
         return new ProductDto(
-                product.id,
-                product.createdAt,
-                product.title,
-                product.description,
-                product.suggestedPrice,
-                product.category
+                product.getId(),
+                product.getCreatedAt(),
+                product.getTitle(),
+                product.getDescription(),
+                product.getSuggestedPrice(),
+                product.getCategory()
         );
     }
 }
