@@ -8,13 +8,12 @@ public class Product {
     private String title;
     private String description;
     private Number suggestedPrice;
-    //TODO: replace with class or enum
-    private String category;
+    private ProductCategory category;
     private final UUID sellerId;
     private final Date createdAt;
 
     public Product(
-            UUID id, String title, String description, Number suggestedPrice, String category, UUID sellerId, Date createdAt
+            UUID id, String title, String description, Number suggestedPrice, ProductCategory category, UUID sellerId, Date createdAt
     ) {
         this.id = id;
         this.title = title;
