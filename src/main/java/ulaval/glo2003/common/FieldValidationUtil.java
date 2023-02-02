@@ -9,7 +9,7 @@ import java.util.Optional;
 public class FieldValidationUtil {
     private static final String PHONE_NUMBER_PATTERN = "\\d{11}";
     private static final String EMAIL_PATTERN =
-            "^[a-zA-Z0-9_+&*-]+(?:\\\\.[a-zA-Z0-9_+&*-]+)*@(?:[a-zA-Z0-9-]+\\\\.)+[a-zA-Z]{2,7}$";
+            "^[a-zA-Z0-9_+&*-]+(?:\\.[a-zA-Z0-9_+&*-]+)*@(?:[a-zA-Z0-9-]+\\.)+[a-zA-Z]{1,7}$";
 
     private FieldValidationUtil() {
     }
