@@ -18,3 +18,15 @@ mvn clean install
 ```
 mvn exec:java
 ```
+
+### Vérification de la mise en forme avec Prettier
+
+```
+mvn prettier:check
+```
+
+### Mise en forme avec Prettier
+
+```
+mvn prettier:write
+```
