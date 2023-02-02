@@ -1,33 +1,27 @@
 package ulaval.glo2003.seller.service;
 
+import java.util.List;
 import ulaval.glo2003.seller.domain.RegisterSellerDto;
 import ulaval.glo2003.seller.domain.Seller;
 import ulaval.glo2003.seller.domain.SellerFactory;
 import ulaval.glo2003.seller.domain.SellerRepository;
 
-import java.util.List;
-
 public class SellerService {
-    private final SellerRepository sellerRepository;
-    private final SellerFactory sellerFactory;
 
-    public SellerService(SellerRepository sellerRepository, SellerFactory sellerFactory) {
-        this.sellerRepository = sellerRepository;
-        this.sellerFactory = sellerFactory;
-    }
+  private final SellerRepository sellerRepository;
+  private final SellerFactory sellerFactory;
 
-    public void registerSeller(RegisterSellerDto registerSellerDto) {
-        Seller seller = sellerFactory.createSeller(
-                registerSellerDto.getName(),
-                registerSellerDto.getBirthdate(),
-                registerSellerDto.getEmail(),
-                registerSellerDto.getPhoneNumber(),
-                registerSellerDto.getBio()
-        );
-        sellerRepository.save(seller);
-    }
+  public SellerService(SellerRepository sellerRepository, SellerFactory sellerFactory) {
+    this.sellerRepository = sellerRepository;
+    this.sellerFactory = sellerFactory;
+  }
 
-    public List<Seller> fetchAllSellers() {
-        return sellerRepository.fetchAll();
-    }
+  public void registerSeller(RegisterSellerDto registerSellerDto) {
+    Seller seller = sellerFactory.createSeller(registerSellerDto);
+    sellerRepository.save(seller);
+  }
+
+  public List<Seller> fetchAllSellers() {
+    return sellerRepository.fetchAll();
+  }
 }

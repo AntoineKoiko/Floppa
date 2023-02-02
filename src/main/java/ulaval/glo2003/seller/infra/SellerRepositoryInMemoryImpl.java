@@ -1,32 +1,34 @@
 package ulaval.glo2003.seller.infra;
 
+import java.util.List;
+import java.util.UUID;
 import ulaval.glo2003.seller.domain.Seller;
 import ulaval.glo2003.seller.domain.SellerRepository;
 
-import java.util.List;
-import java.util.UUID;
-
 public class SellerRepositoryInMemoryImpl implements SellerRepository {
-    private final List<Seller> sellers;
 
-    public SellerRepositoryInMemoryImpl(List<Seller> sellers) {
-        this.sellers = sellers;
-    }
+  private final List<Seller> sellers;
 
-    @Override
-    public void save(Seller seller) {
-        sellers.add(seller);
-    }
+  public SellerRepositoryInMemoryImpl(List<Seller> sellers) {
+    this.sellers = sellers;
+  }
 
-    @Override
-    public List<Seller> fetchAll() {
-        return sellers;
-    }
+  @Override
+  public void save(Seller seller) {
+    sellers.add(seller);
+  }
 
-    @Override
-    public Seller findById(UUID id) throws RuntimeException{
-        return sellers.stream()
-                .filter(seller -> seller.getId().equals(id))
-                .findFirst().orElseThrow(() -> new RuntimeException("Unknown seller"));
-    }
+  @Override
+  public List<Seller> fetchAll() {
+    return sellers;
+  }
+
+  @Override
+  public Seller findById(UUID id) throws RuntimeException {
+    return sellers
+      .stream()
+      .filter(seller -> seller.getId().equals(id))
+      .findFirst()
+      .orElseThrow(() -> new RuntimeException("Unknown seller"));
+  }
 }

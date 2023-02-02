@@ -3,9 +3,11 @@ package ulaval.glo2003.app.exceptions;
 import jakarta.ws.rs.core.Response;
 import jakarta.ws.rs.ext.ExceptionMapper;
 
-public class InvalidParameterExceptionMapper implements ExceptionMapper<InvalidParameterException> {
-    @Override
-    public Response toResponse(InvalidParameterException exception) {
-        return Response.status(400).entity("Invalid parameter").build();
-    }
+public class InvalidParameterExceptionMapper
+  implements ExceptionMapper<InvalidParameterException> {
+
+  @Override
+  public Response toResponse(InvalidParameterException exception) {
+    return Response.status(400).entity("Invalid parameter").build();
+  }
 }
