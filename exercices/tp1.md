@@ -8,9 +8,43 @@ _voir le fichier .gitignore_
 
 ### Nommage des commits 
 
-La convetion pour l'écriture et le contenu des commits est inspiré de la convetion Karma ([Source](http://karma-runner.github.io/6.4/dev/git-commit-msg.html))
-À continuer...
+La convention pour l'écriture et le contenu des commits est inspiré de la convention Karma ([Source](http://karma-runner.github.io/6.4/dev/git-commit-msg.html))
 
+Les commits se font selon la structure suivante:
+
+```
+<type>(<scope>): <subject>
+<BLANK LINE>
+<body> (optional)
+<BLANK LINE>
+<footer>(optional)
+```
+Voici les valeurs de `<type>` qui peuvent être utilisées : 
+- **feat** : Nouvelle fonctionnalité
+- **fix** : Correction d’un bogue
+- **perf** : Amélioration de la performance
+- **docs** : Modifications apportées à la documentation
+- **style** : Changement dans la mise en forme
+- **refactor** : Refactoriser le code
+- **test** : Ajout de test, refactoriser des tests
+- **chore**: Tâches sans changement pour l'utilisateur. Configuration (ex. `.gitignore`)
+- **build** : Mise à jour d’outil de développement, configuration du build
+
+Le `<scope>` permet d’ajouter de l’information plus précise sur le commit. Le `<scope>` est optionnel.
+
+Le `<subject>` est une courte description de ce que fait le commit.
+
+Le `<body>` est optionnel. Il sert à décrire la motivation derrière le changement 
+et les différences par rapport à l'ancien comportement.
+
+Le `<footer>` est aussi optionnel et permet de référencer les issues.
+
+Exemple de commit:
+`feat(product/domain): create Product entity`
+
+Afin de facilité la lisibilité de l'historique des commits,
+on cherche à faire des commits lorsqu'il y a une version stable, un changement d'objectif ou lorsqu'il y a des 
+changements significatifs dans le code.
 
 ### Stratégies de branchage
 

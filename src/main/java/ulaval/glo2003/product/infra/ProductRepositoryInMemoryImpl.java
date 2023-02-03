@@ -1,6 +1,8 @@
 package ulaval.glo2003.product.infra;
 
 import ulaval.glo2003.product.domain.Product;
+import ulaval.glo2003.product.domain.ProductDto;
+import ulaval.glo2003.product.domain.ProductDtoMapper;
 import ulaval.glo2003.product.domain.ProductRepository;
 
 import java.util.ArrayList;
@@ -11,9 +13,11 @@ import java.util.stream.Collectors;
 
 public class ProductRepositoryInMemoryImpl implements ProductRepository {
     private final List<Product> products;
+    private final ProductDtoMapper productDtoMapper;
 
     public ProductRepositoryInMemoryImpl(List<Product> products) {
         this.products = products;
+        this.productDtoMapper = new ProductDtoMapper();
     }
 
     @Override
@@ -34,13 +38,14 @@ public class ProductRepositoryInMemoryImpl implements ProductRepository {
     }
 
     @Override
-    public List<Product> findBySeller(UUID sellerId) {
+    public List<ProductDto> findBySeller(UUID sellerId) {
         List<Product> sellerProducts =  products.stream()
                 .filter(product -> product.getSellerId().equals(sellerId))
                 .collect(Collectors.toList());
         if (sellerProducts.isEmpty()) {
             sellerProducts = Collections.emptyList();
         }
-        return sellerProducts;
+
+        return productDtoMapper.toDtos(sellerProducts);
     }
 }

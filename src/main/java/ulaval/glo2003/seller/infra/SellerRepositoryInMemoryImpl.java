@@ -24,7 +24,7 @@ public class SellerRepositoryInMemoryImpl implements SellerRepository {
     }
 
     @Override
-    public Seller findById(UUID id) throws RuntimeException{
+    public Seller findById(UUID id) throws RuntimeException {
         return sellers.stream()
                 .filter(seller -> seller.getId().equals(id))
                 .findFirst().orElseThrow(() -> new RuntimeException("Unknown seller"));

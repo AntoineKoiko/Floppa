@@ -1,13 +1,32 @@
 package ulaval.glo2003.seller.api;
 
-import jakarta.ws.rs.GET;
-import jakarta.ws.rs.POST;
-import jakarta.ws.rs.Path;
+import jakarta.ws.rs.*;
+import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
+import ulaval.glo2003.product.domain.Product;
+import ulaval.glo2003.product.domain.ProductDto;
+import ulaval.glo2003.product.domain.ProductRepository;
+import ulaval.glo2003.product.infra.ProductRepositoryInMemoryImpl;
+import ulaval.glo2003.seller.domain.FetchSellerDto;
+import ulaval.glo2003.seller.domain.Seller;
+import ulaval.glo2003.seller.domain.SellerDtoMapper;
+import ulaval.glo2003.seller.domain.SellerRepository;
+import ulaval.glo2003.seller.infra.SellerRepositoryInMemoryImpl;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.UUID;
 
 @Path("/sellers")
 public class SellerResource {
-
+    SellerRepository sellerRepository;
+    ProductRepository productRepository;
+    SellerDtoMapper sellerDtoMapper;
+    public SellerResource() {
+        sellerRepository = new SellerRepositoryInMemoryImpl(new ArrayList<>());
+        productRepository = new ProductRepositoryInMemoryImpl(new ArrayList<>());
+        sellerDtoMapper = new SellerDtoMapper();
+    }
     @POST
     @Path("/")
     public Response registerSeller() {
@@ -16,7 +35,12 @@ public class SellerResource {
 
     @GET
     @Path("/{sellerId}")
-    public Response fetchSeller() {
-        return Response.ok().build();
+    @Produces(MediaType.APPLICATION_JSON)
+    public Response fetchSeller(@PathParam("sellerId") UUID sellerId) {
+        Seller seller = sellerRepository.findById(sellerId);
+        List<ProductDto> sellersProducts = productRepository.findBySeller(sellerId);
+        FetchSellerDto sellerDto = sellerDtoMapper.toDto(seller, sellersProducts);
+
+        return Response.ok(200).entity(sellerDto).build();
     }
 }
