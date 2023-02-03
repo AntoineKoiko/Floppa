@@ -39,6 +39,9 @@ et les différences par rapport à l'ancien comportement.
 
 Le `<footer>` est aussi optionnel et permet de référencer les issues.
 
+Exemple de commit:
+`feat(product/domain): create Product entity`
+
 Afin de facilité la lisibilité de l'historique des commits,
 on cherche à faire des commits lorsqu'il y a une version stable, un changement d'objectif ou lorsqu'il y a des 
 changements significatifs dans le code.
