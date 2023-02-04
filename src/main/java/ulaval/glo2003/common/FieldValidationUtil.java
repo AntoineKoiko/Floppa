@@ -5,7 +5,7 @@ import ulaval.glo2003.app.domain.Email;
 import ulaval.glo2003.app.domain.PhoneNumber;
 import ulaval.glo2003.app.exceptions.InvalidParameterException;
 
-import java.time;
+import java.time.*;
 import java.time.Duration;
 import java.time.LocalDate;
 import java.time.Period;
@@ -48,13 +48,14 @@ public class FieldValidationUtil {
 
         return new Email(validateString);
     }
-    public static Date validateBirthDate(Date value) throws InvalidParameterException {
+
+    public static Date validateBirthDate(String value) throws InvalidParameterException {
         Date date = validateDateFormat(value);
-        LocalDate BirthDate = LocalDate.parse(value.getDate());
+        LocalDate BirthDate = LocalDate.parse(value);
         LocalDate now = LocalDate.now();
-        int age = Period.between(BirthDate,now).getYears();
-        if (age < MINIMAL_AGE){
-            throw InvalidParameterException("Seller less than 18 years old.");
+        int age = Period.between(BirthDate, now).getYears();
+        if (age < MINIMAL_AGE) {
+            throw new InvalidParameterException("Seller less than 18 years old.");
         }
         return date;
     }
@@ -62,10 +63,10 @@ public class FieldValidationUtil {
     public static Date validateDateFormat(String value) throws InvalidParameterException {
         String validateString = validateNotEmptyNotNullString(value);
 
-        if (!validateString.matches(DATE_PATTERN)){
+        if (!validateString.matches(DATE_PATTERN)) {
             throw new InvalidParameterException("Not a date");
         }
         return new Date(validateString);
     }
-
+}
 
