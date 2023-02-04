@@ -18,6 +18,8 @@ public class FieldValidationUtil {
             "^[a-zA-Z0-9_+&*-]+(?:\\.[a-zA-Z0-9_+&*-]+)*@(?:[a-zA-Z0-9-]+\\.)+[a-zA-Z]{1,7}$";
     private static final String DATE_PATTERN = "^19\d{2}|20[0-9][0-9])[-](?:0[1-9]|1[012])[-](?:0[1-9]|[12][0-9]|3[01])$";
 
+    private static final int MINIMAL_AGE = 18;
+
     private FieldValidationUtil() {
     }
 
@@ -51,7 +53,7 @@ public class FieldValidationUtil {
         LocalDate BirthDate = LocalDate.parse(value.getDate());
         LocalDate now = LocalDate.now();
         int age = Period.between(BirthDate,now).getYears();
-        if (age < 18){
+        if (age < MINIMAL_AGE){
             throw InvalidParameterException("Seller less than 18 years old.");
         }
         return date;
