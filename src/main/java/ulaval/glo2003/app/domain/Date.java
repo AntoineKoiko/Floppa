@@ -3,7 +3,7 @@ package ulaval.glo2003.app.domain;
 public class Date {
     private String date;
 
-    public Date(date) {
+    public Date(String date) {
         this.date = date;
     }
 
