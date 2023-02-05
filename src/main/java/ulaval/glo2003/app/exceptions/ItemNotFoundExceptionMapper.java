@@ -7,6 +7,6 @@ public class ItemNotFoundExceptionMapper implements ExceptionMapper<ItemNotFound
 
     @Override
     public Response toResponse(ItemNotFoundException e) {
-        return Response.status(400).entity("Item not found").build();
+        return Response.status(404).entity("Item not found").build();
     }
 }
