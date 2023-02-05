@@ -11,7 +11,7 @@ public class Date {
         return this.date;
     }
 
-    public void setDate(date){
+    public void setDate(String date){
         this.date = date;
     }
 }

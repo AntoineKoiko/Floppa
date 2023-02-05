@@ -51,9 +51,9 @@ public class FieldValidationUtil {
 
     public static Date validateBirthDate(String value) throws InvalidParameterException {
         Date date = validateDateFormat(value);
-        LocalDate BirthDate = LocalDate.parse(value);
+        LocalDate birthdate = LocalDate.parse(value);
         LocalDate now = LocalDate.now();
-        int age = Period.between(BirthDate, now).getYears();
+        int age = Period.between(birthdate, now).getYears();
         if (age < MINIMAL_AGE) {
             throw new InvalidParameterException("Seller less than 18 years old.");
         }
