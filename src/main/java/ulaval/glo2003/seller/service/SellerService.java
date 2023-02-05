@@ -25,9 +25,10 @@ public class SellerService {
     this.sellerDtoMapper = sellerDtoMapper;
   }
 
-  public void registerSeller(RegisterSellerDto registerSellerDto) {
+  public UUID registerSeller(RegisterSellerDto registerSellerDto) {
     Seller seller = sellerFactory.createSeller(registerSellerDto);
     sellerRepository.save(seller);
+    return seller.getId();
   }
 
   public List<Seller> fetchAllSellers() {
