@@ -1,86 +1,96 @@
 package ulaval.glo2003.seller.domain;
 
-import ulaval.glo2003.product.domain.ProductDto;
-
 import java.util.Date;
 import java.util.List;
 import java.util.UUID;
+import ulaval.glo2003.product.domain.ProductDto;
 
 public class FetchSellerDto {
-    private final UUID id;
-    private String name;
-    private Date birthdate;
-    //TODO: use generic type Email
-    private String email;
-    //TODO: use generic type PhoneNumber
-    private String phoneNumber;
-    private String bio;
-    private final Date createdAt;
-    private List<ProductDto> products;
-    public FetchSellerDto(UUID id, String name, Date birthdate, String email, String phoneNumber, String bio, Date createdAt, List<ProductDto> products) {
-        this.id = id;
-        this.name = name;
-        this.birthdate = birthdate;
-        this.email = email;
-        this.phoneNumber = phoneNumber;
-        this.bio = bio;
-        this.createdAt = createdAt;
-        this.products = products;
-    }
 
-    public UUID getId() {
-        return id;
-    }
+  private final UUID id;
+  private String name;
+  private Date birthdate;
+  //TODO: use generic type Email
+  private String email;
+  //TODO: use generic type PhoneNumber
+  private String phoneNumber;
+  private String bio;
+  private final Date createdAt;
+  private List<ProductDto> products;
 
-    public String getName() {
-        return name;
-    }
+  public FetchSellerDto(
+    UUID id,
+    String name,
+    Date birthdate,
+    String email,
+    String phoneNumber,
+    String bio,
+    Date createdAt,
+    List<ProductDto> products
+  ) {
+    this.id = id;
+    this.name = name;
+    this.birthdate = birthdate;
+    this.email = email;
+    this.phoneNumber = phoneNumber;
+    this.bio = bio;
+    this.createdAt = createdAt;
+    this.products = products;
+  }
 
-    public void setName(String name) {
-        this.name = name;
-    }
+  public UUID getId() {
+    return id;
+  }
 
-    public Date getBirthdate() {
-        return birthdate;
-    }
+  public String getName() {
+    return name;
+  }
 
-    public void setBirthdate(Date birthdate) {
-        this.birthdate = birthdate;
-    }
+  public void setName(String name) {
+    this.name = name;
+  }
 
-    public String getEmail() {
-        return email;
-    }
+  public Date getBirthdate() {
+    return birthdate;
+  }
 
-    public void setEmail(String email) {
-        this.email = email;
-    }
+  public void setBirthdate(Date birthdate) {
+    this.birthdate = birthdate;
+  }
 
-    public String getPhoneNumber() {
-        return phoneNumber;
-    }
+  public String getEmail() {
+    return email;
+  }
 
-    public void setPhoneNumber(String phoneNumber) {
-        this.phoneNumber = phoneNumber;
-    }
+  public void setEmail(String email) {
+    this.email = email;
+  }
 
-    public String getBio() {
-        return bio;
-    }
+  public String getPhoneNumber() {
+    return phoneNumber;
+  }
 
-    public void setBio(String bio) {
-        this.bio = bio;
-    }
+  public void setPhoneNumber(String phoneNumber) {
+    this.phoneNumber = phoneNumber;
+  }
 
-    public Date getCreatedAt() {
-        return createdAt;
-    }
+  public String getBio() {
+    return bio;
+  }
 
-    public List<ProductDto> getProducts() {
-        return products;
-    }
+  public void setBio(String bio) {
+    this.bio = bio;
+  }
 
-    public void setProducts(List<ProductDto> products) {
-        this.products = products;
-    }
+  public Date getCreatedAt() {
+    return createdAt;
+  }
+
+  public List<ProductDto> getProducts() {
+    return products;
+  }
+
+  public void setProducts(List<ProductDto> products) {
+    this.products = products;
+  }
 }
