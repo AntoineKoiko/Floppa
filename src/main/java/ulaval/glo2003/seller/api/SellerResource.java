@@ -39,8 +39,12 @@ public class SellerResource {
   public Response registerSeller(RegisterSellerRequest registerSellerRequest)
     throws InvalidParameterException {
     RegisterSellerDto registerSellerDto = sellerAssembler.toDto(registerSellerRequest);
-    sellerService.registerSeller(registerSellerDto);
-    return Response.status(Response.Status.CREATED).build();
+    UUID sellerId = sellerService.registerSeller(registerSellerDto);
+    String sellerLocation = String.format("sellers/%s", sellerId.toString());
+    return Response
+      .status(Response.Status.CREATED)
+      .header("Location", sellerLocation)
+      .build();
   }
 
   @GET
