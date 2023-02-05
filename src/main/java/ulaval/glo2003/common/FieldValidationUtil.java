@@ -4,18 +4,22 @@ import java.time.LocalDate;
 import java.time.Period;
 import java.util.Optional;
 import ulaval.glo2003.app.domain.Date;
+import ulaval.glo2003.app.domain.DateTime;
 import ulaval.glo2003.app.domain.Email;
 import ulaval.glo2003.app.domain.PhoneNumber;
 import ulaval.glo2003.app.exceptions.InvalidParameterException;
 
 public class FieldValidationUtil {
 
+
   private static final String PHONE_NUMBER_PATTERN = "\\d{11}";
   private static final String EMAIL_PATTERN =
     "^[a-zA-Z0-9_+&*-]+(?:\\.[a-zA-Z0-9_+&*-]+)*@(?:[a-zA-Z0-9-]+\\.)+[a-zA-Z]{1,7}$";
   private static final String DATE_PATTERN =
     "^(19\\d{2}|20[0-9][0-9])-(0[1-9]|1[012])-(0[1-9]|[12][0-9]|3[01])$";
-
+  
+  private static final String DATETIME_PATTERN = "^(\\d{4}(-?\\d\\d){2})[tT]?((\\d\\d:?){1,2}(\\d\\d)?(.\\d{3})?([zZ]|[+-](\\d\\d):?(\\d\\d)))?$" ;
+  
   private static final int MINIMAL_AGE = 18;
 
   private FieldValidationUtil() {}
@@ -66,6 +70,17 @@ public class FieldValidationUtil {
     if (!validateString.matches(DATE_PATTERN)) {
       throw new InvalidParameterException("Not a date");
     }
+
     return new Date(validateString);
   }
+  
+    public static DateTime validateDateTimeFormat(String value) throws InvalidParameterException {
+        String validateString = validateNotEmptyNotNullString(value);
+
+        if(!validateString.matches(DATETIME_PATTERN)){
+            throw new InvalidParameterException("Not a DateTime");
+        }
+        return new DateTime(validateString);
+    }
+
 }
