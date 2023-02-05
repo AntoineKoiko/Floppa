@@ -4,73 +4,74 @@ import java.util.Date;
 import java.util.UUID;
 
 public class Product {
-    private final UUID id;
-    private String title;
-    private String description;
-    private Number suggestedPrice;
-    private ProductCategory category;
-    private final Date createdAt;
-    private final UUID sellerId;
 
-    public Product(
-            UUID id,
-            String title,
-            String description,
-            Number suggestedPrice,
-            ProductCategory category,
-            Date createdAt,
-            UUID sellerId
-    ){
-        this.id = id;
-        this.title = title;
-        this.description = description;
-        this.suggestedPrice = suggestedPrice;
-        this.category = category;
-        this.createdAt = createdAt;
-        this.sellerId = sellerId;
-    }
+  private final UUID id;
+  private String title;
+  private String description;
+  private Number suggestedPrice;
+  private ProductCategory category;
+  private final Date createdAt;
+  private final UUID sellerId;
 
-    public String getTitle() {
-        return title;
-    }
+  public Product(
+    UUID id,
+    String title,
+    String description,
+    Number suggestedPrice,
+    ProductCategory category,
+    Date createdAt,
+    UUID sellerId
+  ) {
+    this.id = id;
+    this.title = title;
+    this.description = description;
+    this.suggestedPrice = suggestedPrice;
+    this.category = category;
+    this.createdAt = createdAt;
+    this.sellerId = sellerId;
+  }
 
-    public void setTitle(String title) {
-        this.title = title;
-    }
+  public String getTitle() {
+    return title;
+  }
 
-    public String getDescription() {
-        return description;
-    }
+  public void setTitle(String title) {
+    this.title = title;
+  }
 
-    public void setDescription(String description) {
-        this.description = description;
-    }
+  public String getDescription() {
+    return description;
+  }
 
-    public Number getSuggestedPrice() {
-        return suggestedPrice;
-    }
+  public void setDescription(String description) {
+    this.description = description;
+  }
 
-    public void setSuggestedPrice(Number suggestedPrice) {
-        this.suggestedPrice = suggestedPrice;
-    }
+  public Number getSuggestedPrice() {
+    return suggestedPrice;
+  }
 
-    public ProductCategory getCategory() {
-        return category;
-    }
+  public void setSuggestedPrice(Number suggestedPrice) {
+    this.suggestedPrice = suggestedPrice;
+  }
 
-    public void setCategory(ProductCategory category) {
-        this.category = category;
-    }
+  public ProductCategory getCategory() {
+    return category;
+  }
 
-    public Date getCreatedAt() {
-        return createdAt;
-    }
+  public void setCategory(ProductCategory category) {
+    this.category = category;
+  }
 
-    public UUID getSellerId() {
-        return sellerId;
-    }
+  public Date getCreatedAt() {
+    return createdAt;
+  }
 
-    public UUID getId() {
-        return id;
-    }
+  public UUID getSellerId() {
+    return sellerId;
+  }
+
+  public UUID getId() {
+    return id;
+  }
 }

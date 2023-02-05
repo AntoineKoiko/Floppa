@@ -4,16 +4,18 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 public class ProductDtoMapper {
-    public List<ProductDto> toDtos(List<Product> products) {
-        return products.stream().map(p -> toDto(p)).collect(Collectors.toList());
-    }
-    public ProductDto toDto(Product product) {
-        return new ProductDto(
-                product.getTitle(),
-                product.getDescription(),
-                product.getSuggestedPrice(),
-                product.getCategory(),
-                product.getSellerId()
-        );
-    }
+
+  public List<ProductDto> toDtos(List<Product> products) {
+    return products.stream().map(p -> toDto(p)).collect(Collectors.toList());
+  }
+
+  public ProductDto toDto(Product product) {
+    return new ProductDto(
+      product.getTitle(),
+      product.getDescription(),
+      product.getSuggestedPrice(),
+      product.getCategory(),
+      product.getSellerId()
+    );
+  }
 }
