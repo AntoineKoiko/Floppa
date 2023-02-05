@@ -1,15 +1,34 @@
 package ulaval.glo2003.product.api;
 
+import jakarta.ws.rs.Consumes;
+import jakarta.ws.rs.HeaderParam;
 import jakarta.ws.rs.POST;
 import jakarta.ws.rs.Path;
+import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
+import ulaval.glo2003.app.exceptions.InvalidParameterException;
+import ulaval.glo2003.product.domain.ProductDto;
+import ulaval.glo2003.product.service.ProductService;
+
+import java.util.UUID;
 
 @Path("/products")
 public class ProductResource {
+    private final ProductAssembler productAssembler;
+    private final ProductService productService;
 
-  @POST
-  @Path("/")
-  public Response registerProduct() {
-    return Response.ok().build();
-  }
+    public ProductResource(ProductAssembler productAssembler, ProductService productService) {
+        this.productAssembler = productAssembler;
+        this.productService = productService;
+    }
+
+    @POST()
+    @Consumes(MediaType.APPLICATION_JSON)
+    @Path("/")
+    public Response saveProduct(ProductRequest productRequest, @HeaderParam("X-Seller-Id") UUID sellerId)
+        throws InvalidParameterException {
+        ProductDto productDto = productAssembler.toDto(productRequest, sellerId);
+        productService.saveProduct(productDto);
+        return Response.status(Response.Status.CREATED).build();
+    }
 }

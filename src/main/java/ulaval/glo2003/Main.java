@@ -8,7 +8,9 @@ import org.glassfish.jersey.grizzly2.httpserver.GrizzlyHttpServerFactory;
 import org.glassfish.jersey.server.ResourceConfig;
 import ulaval.glo2003.app.api.AppResource;
 import ulaval.glo2003.app.exceptions.*;
+import ulaval.glo2003.product.api.ProductAssembler;
 import ulaval.glo2003.product.api.ProductResource;
+import ulaval.glo2003.product.domain.ProductFactory;
 import ulaval.glo2003.product.domain.ProductRepository;
 import ulaval.glo2003.product.infra.ProductRepositoryInMemoryImpl;
 import ulaval.glo2003.product.service.ProductService;
@@ -22,52 +24,71 @@ import ulaval.glo2003.seller.service.SellerService;
 
 public class Main {
 
-  private static SellerResource setupSellerResource(ProductService productService) {
-    SellerFactory sellerFactory = new SellerFactory();
-    SellerRepository sellerRepository = new SellerRepositoryInMemoryImpl(
-      new ArrayList<>()
-    );
-    SellerDtoMapper sellerDtoMapper = new SellerDtoMapper();
-    SellerService sellerService = new SellerService(
-      sellerRepository,
-      sellerFactory,
-      productService,
-      sellerDtoMapper
-    );
+    private static SellerResource setupSellerResource(ProductService productService) {
+        SellerFactory sellerFactory = new SellerFactory();
+        SellerRepository sellerRepository = new SellerRepositoryInMemoryImpl(
+                new ArrayList<>()
+        );
+        SellerDtoMapper sellerDtoMapper = new SellerDtoMapper();
+        SellerService sellerService = new SellerService(
+                sellerRepository,
+                sellerFactory,
+                productService,
+                sellerDtoMapper
+        );
 
-    SellerAssembler sellerAssembler = new SellerAssembler();
-    SellerResource sellerResource = new SellerResource(sellerAssembler, sellerService);
+        SellerAssembler sellerAssembler = new SellerAssembler();
+        SellerResource sellerResource = new SellerResource(sellerAssembler, sellerService);
 
-    return sellerResource;
-  }
+        return sellerResource;
+    }
 
-  public static void main(String[] args) throws IOException {
-    ResourceConfig resourceConfig = new ResourceConfig();
-    URI uri = URI.create("http://0.0.0.0:8080/");
+    private static ProductResource setupProductResource() {
+        ProductFactory productFactory = new ProductFactory();
+        ProductRepository productRepository = new ProductRepositoryInMemoryImpl(
+                new ArrayList<>()
+        );
+        SellerRepository sellerRepository = new SellerRepositoryInMemoryImpl(
+                new ArrayList<>()
+        );
+        ProductService productService = new ProductService(productRepository, sellerRepository, productFactory);
+        ProductAssembler productAssembler = new ProductAssembler();
 
-    GlobalExceptionMapper globalExceptionMapper = new GlobalExceptionMapper();
-    InvalidParameterExceptionMapper invalidParameterExceptionMapper = new InvalidParameterExceptionMapper();
-    MissingParameterExceptionMapper missingParameterExceptionMapper = new MissingParameterExceptionMapper();
+        return new ProductResource(productAssembler, productService);
+    }
 
-    resourceConfig.register(globalExceptionMapper);
-    resourceConfig.register(invalidParameterExceptionMapper);
-    resourceConfig.register(missingParameterExceptionMapper);
+    public static void main(String[] args) throws IOException {
+        ResourceConfig resourceConfig = new ResourceConfig();
+        URI uri = URI.create("http://0.0.0.0:8080/");
 
-    AppResource appResource = new AppResource();
-    ProductResource productResource = new ProductResource();
+        GlobalExceptionMapper globalExceptionMapper = new GlobalExceptionMapper();
+        InvalidParameterExceptionMapper invalidParameterExceptionMapper = new InvalidParameterExceptionMapper();
+        MissingParameterExceptionMapper missingParameterExceptionMapper = new MissingParameterExceptionMapper();
 
-    ProductRepository productRepository = new ProductRepositoryInMemoryImpl(
-      new ArrayList<>()
-    );
-    ProductService productService = new ProductService(productRepository);
+        resourceConfig.register(globalExceptionMapper);
+        resourceConfig.register(invalidParameterExceptionMapper);
+        resourceConfig.register(missingParameterExceptionMapper);
 
-    SellerResource sellerResource = setupSellerResource(productService);
+        AppResource appResource = new AppResource();
+        ProductResource productResource = setupProductResource();
 
-    resourceConfig.register(appResource);
-    resourceConfig.register(productResource);
-    resourceConfig.register(sellerResource);
+        ProductFactory productFactory = new ProductFactory();
+        ProductRepository productRepository = new ProductRepositoryInMemoryImpl(
+                new ArrayList<>()
+        );
+        SellerRepository sellerRepository = new SellerRepositoryInMemoryImpl(
+                new ArrayList<>()
+        );
 
-    HttpServer server = GrizzlyHttpServerFactory.createHttpServer(uri, resourceConfig);
-    server.start();
-  }
+        ProductService productService = new ProductService(productRepository, sellerRepository, productFactory);
+
+        SellerResource sellerResource = setupSellerResource(productService);
+
+        resourceConfig.register(appResource);
+        resourceConfig.register(productResource);
+        resourceConfig.register(sellerResource);
+
+        HttpServer server = GrizzlyHttpServerFactory.createHttpServer(uri, resourceConfig);
+        server.start();
+    }
 }

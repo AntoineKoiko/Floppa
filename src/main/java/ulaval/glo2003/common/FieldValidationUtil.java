@@ -11,6 +11,7 @@ import ulaval.glo2003.app.domain.DateTime;
 import ulaval.glo2003.app.domain.Email;
 import ulaval.glo2003.app.domain.PhoneNumber;
 import ulaval.glo2003.app.exceptions.InvalidParameterException;
+import ulaval.glo2003.product.domain.ProductCategory;
 
 public class FieldValidationUtil {
 
@@ -95,6 +96,23 @@ public class FieldValidationUtil {
         return new Amount(Amount);
     }
 
+    public static ProductCategory validateProductCategory(String value) throws InvalidParameterException {
+        String validateString = validateNotEmptyNotNullString(value);
 
+        if (!ProductCategory.isProductCategory(validateString)) {
+            throw new InvalidParameterException("Invalid product category");
+        }
 
+        return ProductCategory.getProductCategoryFromString(validateString);
+    }
+
+    public static Number validateMinimumPrice(Number value) throws InvalidParameterException {
+        Number minimum = 1.0;
+
+        if (value.doubleValue() < minimum.doubleValue()) {
+            throw new InvalidParameterException("Price must be 1$ or above");
+        }
+
+        return value;
+    }
 }

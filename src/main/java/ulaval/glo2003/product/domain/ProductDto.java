@@ -1,70 +1,52 @@
 package ulaval.glo2003.product.domain;
 
-import java.util.Date;
 import java.util.UUID;
 
 public class ProductDto {
+    private String title;
+    private String description;
+    private Number suggestedPrice;
+    private ProductCategory category;
+    private final UUID sellerId;
 
-  private final UUID id;
-  private final Date createdAt;
-  private String title;
-  private String description;
-  private Number suggestedPrice;
-  private ProductCategory category;
+    public ProductDto(String title, String description, Number suggestedPrice, ProductCategory category,UUID sellerId) {
+        this.title = title;
+        this.description = description;
+        this.suggestedPrice = suggestedPrice;
+        this.category = category;
+        this.sellerId = sellerId;
+    }
+    public String getTitle() {
+        return title;
+    }
 
-  public ProductDto(
-    UUID id,
-    Date createdAt,
-    String title,
-    String description,
-    Number suggestedPrice,
-    ProductCategory category
-  ) {
-    this.id = id;
-    this.createdAt = createdAt;
-    this.title = title;
-    this.description = description;
-    this.suggestedPrice = suggestedPrice;
-    this.category = category;
-  }
+    public void setTitle(String title) {
+        this.title = title;
+    }
 
-  public UUID getId() {
-    return id;
-  }
+    public String getDescription() {
+        return description;
+    }
 
-  public Date getCreatedAt() {
-    return createdAt;
-  }
+    public void setDescription(String description) {
+        this.description = description;
+    }
 
-  public String getTitle() {
-    return title;
-  }
+    public Number getSuggestedPrice() {
+        return suggestedPrice;
+    }
 
-  public void setTitle(String title) {
-    this.title = title;
-  }
+    public void setSuggestedPrice(Number suggestedPrice) {
+        this.suggestedPrice = suggestedPrice;
+    }
 
-  public String getDescription() {
-    return description;
-  }
+    public ProductCategory getCategory() {
+        return category;
+    }
 
-  public void setDescription(String description) {
-    this.description = description;
-  }
+    public void setCategory(ProductCategory category) {
+        this.category = category;
+    }
 
-  public Number getSuggestedPrice() {
-    return suggestedPrice;
-  }
-
-  public void setSuggestedPrice(Number suggestedPrice) {
-    this.suggestedPrice = suggestedPrice;
-  }
-
-  public ProductCategory getCategory() {
-    return category;
-  }
-
-  public void setCategory(ProductCategory category) {
-    this.category = category;
-  }
+    public UUID getSellerId() { return sellerId; }
 }
