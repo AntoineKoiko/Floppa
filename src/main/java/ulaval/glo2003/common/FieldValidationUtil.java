@@ -1,5 +1,6 @@
 package ulaval.glo2003.common;
 
+import ulaval.glo2003.app.domain.Amount;
 import ulaval.glo2003.app.domain.Date;
 import ulaval.glo2003.app.domain.Email;
 import ulaval.glo2003.app.domain.PhoneNumber;
@@ -18,7 +19,10 @@ public class FieldValidationUtil {
             "^[a-zA-Z0-9_+&*-]+(?:\\.[a-zA-Z0-9_+&*-]+)*@(?:[a-zA-Z0-9-]+\\.)+[a-zA-Z]{1,7}$";
     private static final String DATE_PATTERN = "^(19\\d{2}|20[0-9][0-9])-(0[1-9]|1[012])-(0[1-9]|[12][0-9]|3[01])$";
 
+    private static final String AMOUNT_PATTERN = "^[1-9](\\d)*$|^[1-9]\\d*(?:.\\d\\d)$";
+
     private static final int MINIMAL_AGE = 18;
+
 
     private FieldValidationUtil() {
     }
@@ -68,5 +72,16 @@ public class FieldValidationUtil {
         }
         return new Date(validateString);
     }
+
+    public static Amount validateAmountFormat(String value) throws InvalidParameterException {
+        String validateString = validateNotEmptyNotNullString(value);
+
+        if(!validateString.matches(AMOUNT_PATTERN)) {
+            throw new InvalidParameterException("Not an amount");
+        }
+        double Amount = Double.parseDouble(validateString);
+        return new Amount(Amount);
+    }
+
 }
 
