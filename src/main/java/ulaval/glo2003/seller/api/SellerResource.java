@@ -20,17 +20,9 @@ public class SellerResource {
   private final SellerAssembler sellerAssembler;
   private final SellerService sellerService;
 
-  private final SellerRepository sellerRepository;
-  private final ProductRepository productRepository;
-  private final SellerDtoMapper sellerDtoMapper;
-
   public SellerResource(SellerAssembler sellerAssembler, SellerService sellerService) {
     this.sellerAssembler = sellerAssembler;
     this.sellerService = sellerService;
-
-    sellerRepository = new SellerRepositoryInMemoryImpl(new ArrayList<>());
-    productRepository = new ProductRepositoryInMemoryImpl(new ArrayList<>());
-    sellerDtoMapper = new SellerDtoMapper();
   }
 
   @GET
@@ -55,10 +47,8 @@ public class SellerResource {
   @Path("/{sellerId}")
   @Produces(MediaType.APPLICATION_JSON)
   public Response fetchSeller(@PathParam("sellerId") UUID sellerId) {
-    Seller seller = sellerRepository.findById(sellerId);
-    List<ProductDto> sellersProducts = productRepository.findBySeller(sellerId);
-    FetchSellerDto sellerDto = sellerDtoMapper.toDto(seller, sellersProducts);
+    FetchSellerDto fetchSellerDto = sellerService.fetchSeller(sellerId);
 
-    return Response.ok(200).entity(sellerDto).build();
+    return Response.ok(200).entity(fetchSellerDto).build();
   }
 }
