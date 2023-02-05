@@ -28,7 +28,7 @@ public class SellerResource {
   @GET
   @Produces(MediaType.APPLICATION_JSON)
   @Path("/")
-  public Response fetchAllSeller() {
+  public Response fetchAllSellers() {
     List<Seller> sellers = sellerService.fetchAllSellers();
     return Response.ok(sellerAssembler.toResponse(sellers)).build();
   }
