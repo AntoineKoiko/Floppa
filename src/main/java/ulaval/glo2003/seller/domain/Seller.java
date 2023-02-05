@@ -2,73 +2,62 @@ package ulaval.glo2003.seller.domain;
 
 import java.util.Date;
 import java.util.UUID;
+import ulaval.glo2003.app.domain.Email;
+import ulaval.glo2003.app.domain.PhoneNumber;
 
 public class Seller {
-    private final UUID id;
-    private String name;
-    private Date birthdate;
-    //TODO: use generic type Email
-    private String email;
-    //TODO: use generic type PhoneNumber
-    private String phoneNumber;
-    private String bio;
-    private final Date createdAt;
 
-    public Seller(UUID id, String name, Date birthdate, String email, String phoneNumber, String bio, Date createdAt) {
-        this.id = id;
-        this.name = name;
-        this.birthdate = birthdate;
-        this.email = email;
-        this.phoneNumber = phoneNumber;
-        this.bio = bio;
-        this.createdAt = createdAt;
-    }
+  private final UUID id;
+  private String name;
+  private Date birthdate;
+  private Email email;
+  private PhoneNumber phoneNumber;
+  private String bio;
+  private final Date createdAt;
 
-    public UUID getId() {
-        return id;
-    }
+  public Seller(
+    UUID id,
+    String name,
+    Date birthdate,
+    Email email,
+    PhoneNumber phoneNumber,
+    String bio,
+    Date createdAt
+  ) {
+    this.id = id;
+    this.name = name;
+    this.birthdate = birthdate;
+    this.email = email;
+    this.phoneNumber = phoneNumber;
+    this.bio = bio;
+    this.createdAt = createdAt;
+  }
 
-    public String getName() {
-        return name;
-    }
+  public UUID getId() {
+    return id;
+  }
 
-    public void setName(String name) {
-        this.name = name;
-    }
+  public String getName() {
+    return name;
+  }
 
-    public Date getBirthdate() {
-        return birthdate;
-    }
+  public Date getBirthdate() {
+    return birthdate;
+  }
 
-    public void setBirthdate(Date birthdate) {
-        this.birthdate = birthdate;
-    }
+  public Email getEmail() {
+    return email;
+  }
 
-    public String getEmail() {
-        return email;
-    }
+  public PhoneNumber getPhoneNumber() {
+    return phoneNumber;
+  }
 
-    public void setEmail(String email) {
-        this.email = email;
-    }
+  public String getBio() {
+    return bio;
+  }
 
-    public String getPhoneNumber() {
-        return phoneNumber;
-    }
-
-    public void setPhoneNumber(String phoneNumber) {
-        this.phoneNumber = phoneNumber;
-    }
-
-    public String getBio() {
-        return bio;
-    }
-
-    public void setBio(String bio) {
-        this.bio = bio;
-    }
-
-    public Date getCreatedAt() {
-        return createdAt;
-    }
+  public Date getCreatedAt() {
+    return createdAt;
+  }
 }

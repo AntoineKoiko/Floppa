@@ -7,9 +7,9 @@ import jakarta.ws.rs.core.Response;
 @Path("/products")
 public class ProductResource {
 
-    @POST()
-    @Path("/")
-    public Response registerProduct() {
-        return Response.ok().build();
-    }
+  @POST
+  @Path("/")
+  public Response registerProduct() {
+    return Response.ok().build();
+  }
 }
