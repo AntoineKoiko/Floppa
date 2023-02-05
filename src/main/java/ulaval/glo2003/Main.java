@@ -9,8 +9,12 @@ import org.glassfish.jersey.server.ResourceConfig;
 import ulaval.glo2003.app.api.AppResource;
 import ulaval.glo2003.app.exceptions.*;
 import ulaval.glo2003.product.api.ProductResource;
+import ulaval.glo2003.product.domain.ProductRepository;
+import ulaval.glo2003.product.infra.ProductRepositoryInMemoryImpl;
+import ulaval.glo2003.product.service.ProductService;
 import ulaval.glo2003.seller.api.SellerAssembler;
 import ulaval.glo2003.seller.api.SellerResource;
+import ulaval.glo2003.seller.domain.SellerDtoMapper;
 import ulaval.glo2003.seller.domain.SellerFactory;
 import ulaval.glo2003.seller.domain.SellerRepository;
 import ulaval.glo2003.seller.infra.SellerRepositoryInMemoryImpl;
@@ -18,12 +22,18 @@ import ulaval.glo2003.seller.service.SellerService;
 
 public class Main {
 
-  private static SellerResource setupSellerResource() {
+  private static SellerResource setupSellerResource(ProductService productService) {
     SellerFactory sellerFactory = new SellerFactory();
     SellerRepository sellerRepository = new SellerRepositoryInMemoryImpl(
       new ArrayList<>()
     );
-    SellerService sellerService = new SellerService(sellerRepository, sellerFactory);
+    SellerDtoMapper sellerDtoMapper = new SellerDtoMapper();
+    SellerService sellerService = new SellerService(
+      sellerRepository,
+      sellerFactory,
+      productService,
+      sellerDtoMapper
+    );
 
     SellerAssembler sellerAssembler = new SellerAssembler();
     SellerResource sellerResource = new SellerResource(sellerAssembler, sellerService);
@@ -45,7 +55,13 @@ public class Main {
 
     AppResource appResource = new AppResource();
     ProductResource productResource = new ProductResource();
-    SellerResource sellerResource = setupSellerResource();
+
+    ProductRepository productRepository = new ProductRepositoryInMemoryImpl(
+      new ArrayList<>()
+    );
+    ProductService productService = new ProductService(productRepository);
+
+    SellerResource sellerResource = setupSellerResource(productService);
 
     resourceConfig.register(appResource);
     resourceConfig.register(productResource);
