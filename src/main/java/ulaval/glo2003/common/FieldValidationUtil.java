@@ -96,10 +96,6 @@ public class FieldValidationUtil {
         return new Amount(Amount);
     }
 
-<<<<<<< HEAD
-
-
-=======
     public static ProductCategory validateProductCategory(String value) throws InvalidParameterException {
         String validateString = validateNotEmptyNotNullString(value);
 
@@ -119,5 +115,4 @@ public class FieldValidationUtil {
 
         return value;
     }
->>>>>>> 801f77f (feat(product/api): implement create product endpoint)
 }

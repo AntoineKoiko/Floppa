@@ -12,7 +12,6 @@ import java.util.List;
 import java.util.UUID;
 
 public class ProductService {
-
     private final ProductRepository productRepository;
     private final SellerRepository sellerRepository;
     private final ProductFactory productFactory;
