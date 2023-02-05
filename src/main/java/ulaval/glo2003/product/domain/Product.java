@@ -9,8 +9,7 @@ public class Product {
   private String title;
   private String description;
   private Number suggestedPrice;
-  //TODO: replace with class or enum
-  private String category;
+  private ProductCategory category;
   private final UUID sellerId;
   private final Date createdAt;
 
@@ -19,7 +18,7 @@ public class Product {
     String title,
     String description,
     Number suggestedPrice,
-    String category,
+    ProductCategory category,
     UUID sellerId,
     Date createdAt
   ) {
@@ -32,15 +31,47 @@ public class Product {
     this.createdAt = createdAt;
   }
 
-  public UUID getId() {
-    return id;
+  public String getTitle() {
+    return title;
+  }
+
+  public void setTitle(String title) {
+    this.title = title;
+  }
+
+  public String getDescription() {
+    return description;
+  }
+
+  public void setDescription(String description) {
+    this.description = description;
+  }
+
+  public Number getSuggestedPrice() {
+    return suggestedPrice;
+  }
+
+  public void setSuggestedPrice(Number suggestedPrice) {
+    this.suggestedPrice = suggestedPrice;
+  }
+
+  public ProductCategory getCategory() {
+    return category;
+  }
+
+  public void setCategory(ProductCategory category) {
+    this.category = category;
+  }
+
+  public UUID getSellerId() {
+    return sellerId;
   }
 
   public Date getCreatedAt() {
     return createdAt;
   }
 
-  public UUID getSellerId() {
-    return sellerId;
+  public UUID getId() {
+    return id;
   }
 }

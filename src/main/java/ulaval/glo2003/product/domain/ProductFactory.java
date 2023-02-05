@@ -5,6 +5,23 @@ import java.util.UUID;
 
 public class ProductFactory {
 
+  private ProductCategory getProductCategoryFromString(String categoryString) {
+    switch (categoryString) {
+      case "sports":
+        return ProductCategory.SPORTS;
+      case "electronics":
+        return ProductCategory.ELECTRONICS;
+      case "apparel":
+        return ProductCategory.APPAREL;
+      case "beauty":
+        return ProductCategory.BEAUTY;
+      case "housing":
+        return ProductCategory.HOUSING;
+      default:
+        return ProductCategory.OTHER;
+    }
+  }
+
   //TODO: replace with DTO
   public Product createProduct(
     String tittle,
@@ -15,12 +32,13 @@ public class ProductFactory {
   ) {
     UUID id = UUID.randomUUID();
     Date creationDate = new Date();
+    ProductCategory productCategory = getProductCategoryFromString(category);
     return new Product(
       id,
       tittle,
       description,
       suggestedPrice,
-      category,
+      productCategory,
       sellerId,
       creationDate
     );
