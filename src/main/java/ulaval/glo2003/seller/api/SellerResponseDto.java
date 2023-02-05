@@ -1,6 +1,7 @@
 package ulaval.glo2003.seller.api;
 
-import java.util.Date;
+
+import ulaval.glo2003.app.domain.Date;
 import java.util.UUID;
 
 public class SellerResponseDto {
@@ -16,13 +17,13 @@ public class SellerResponseDto {
   public final Date createdAt;
 
   public SellerResponseDto(
-    UUID id,
-    String name,
-    Date birthdate,
-    String email,
-    String phoneNumber,
-    String bio,
-    Date createdAt
+          UUID id,
+          String name,
+          Date birthdate,
+          String email,
+          String phoneNumber,
+          String bio,
+          String createdAt
   ) {
     this.id = id;
     this.name = name;
