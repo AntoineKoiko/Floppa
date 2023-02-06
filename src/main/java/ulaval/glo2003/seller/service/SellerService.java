@@ -2,6 +2,8 @@ package ulaval.glo2003.seller.service;
 
 import java.util.List;
 import java.util.UUID;
+
+import ulaval.glo2003.app.exceptions.ItemNotFoundException;
 import ulaval.glo2003.product.domain.ProductDto;
 import ulaval.glo2003.product.service.ProductService;
 import ulaval.glo2003.seller.domain.*;
@@ -35,7 +37,7 @@ public class SellerService {
     return sellerRepository.fetchAll();
   }
 
-  public FetchSellerDto fetchSeller(UUID sellerId) {
+  public FetchSellerDto fetchSeller(UUID sellerId) throws ItemNotFoundException {
     Seller seller = sellerRepository.findById(sellerId);
     List<ProductDto> sellersProducts = productService.fetchSellerProduct(sellerId);
 

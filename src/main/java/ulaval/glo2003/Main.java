@@ -24,79 +24,68 @@ import ulaval.glo2003.seller.service.SellerService;
 
 public class Main {
 
-  private static SellerResource setupSellerResource(ProductService productService) {
-    SellerFactory sellerFactory = new SellerFactory();
-    SellerRepository sellerRepository = new SellerRepositoryInMemoryImpl(
-      new ArrayList<>()
-    );
-    SellerDtoMapper sellerDtoMapper = new SellerDtoMapper();
-    SellerService sellerService = new SellerService(
-      sellerRepository,
-      sellerFactory,
-      productService,
-      sellerDtoMapper
-    );
+    private static SellerResource setupSellerResource(SellerRepository sellerRepository, ProductService productService) {
+        SellerFactory sellerFactory = new SellerFactory();
 
-    SellerAssembler sellerAssembler = new SellerAssembler();
-    SellerResource sellerResource = new SellerResource(sellerAssembler, sellerService);
+        SellerDtoMapper sellerDtoMapper = new SellerDtoMapper();
+        SellerService sellerService = new SellerService(
+                sellerRepository,
+                sellerFactory,
+                productService,
+                sellerDtoMapper
+        );
 
-    return sellerResource;
-  }
+        SellerAssembler sellerAssembler = new SellerAssembler();
+        SellerResource sellerResource = new SellerResource(sellerAssembler, sellerService);
 
-  private static ProductResource setupProductResource() {
-    ProductFactory productFactory = new ProductFactory();
-    ProductRepository productRepository = new ProductRepositoryInMemoryImpl(
-      new ArrayList<>()
-    );
-    SellerRepository sellerRepository = new SellerRepositoryInMemoryImpl(
-      new ArrayList<>()
-    );
-    ProductService productService = new ProductService(
-      productRepository,
-      sellerRepository,
-      productFactory
-    );
-    ProductAssembler productAssembler = new ProductAssembler();
+        return sellerResource;
+    }
 
-    return new ProductResource(productAssembler, productService);
-  }
 
-  public static void main(String[] args) throws IOException {
-    ResourceConfig resourceConfig = new ResourceConfig();
-    URI uri = URI.create("http://0.0.0.0:8080/");
+    private static ProductResource setupProductResource(ProductService productService) {
+        ProductAssembler productAssembler = new ProductAssembler();
 
-    GlobalExceptionMapper globalExceptionMapper = new GlobalExceptionMapper();
-    InvalidParameterExceptionMapper invalidParameterExceptionMapper = new InvalidParameterExceptionMapper();
-    MissingParameterExceptionMapper missingParameterExceptionMapper = new MissingParameterExceptionMapper();
+        return new ProductResource(productAssembler, productService);
+    }
 
-    resourceConfig.register(globalExceptionMapper);
-    resourceConfig.register(invalidParameterExceptionMapper);
-    resourceConfig.register(missingParameterExceptionMapper);
+    public static void main(String[] args) throws IOException {
+        ResourceConfig resourceConfig = new ResourceConfig();
+        URI uri = URI.create("http://0.0.0.0:8080/");
 
-    AppResource appResource = new AppResource();
-    ProductResource productResource = setupProductResource();
+        GlobalExceptionMapper globalExceptionMapper = new GlobalExceptionMapper();
+        InvalidParameterExceptionMapper invalidParameterExceptionMapper = new InvalidParameterExceptionMapper();
+        MissingParameterExceptionMapper missingParameterExceptionMapper = new MissingParameterExceptionMapper();
+        ItemNotFoundExceptionMapper itemNotFoundExceptionMapper = new ItemNotFoundExceptionMapper();
 
-    ProductFactory productFactory = new ProductFactory();
-    ProductRepository productRepository = new ProductRepositoryInMemoryImpl(
-      new ArrayList<>()
-    );
-    SellerRepository sellerRepository = new SellerRepositoryInMemoryImpl(
-      new ArrayList<>()
-    );
+        resourceConfig.register(globalExceptionMapper);
+        resourceConfig.register(invalidParameterExceptionMapper);
+        resourceConfig.register(missingParameterExceptionMapper);
+        resourceConfig.register(itemNotFoundExceptionMapper);
 
-    ProductService productService = new ProductService(
-      productRepository,
-      sellerRepository,
-      productFactory
-    );
+        AppResource appResource = new AppResource();
 
-    SellerResource sellerResource = setupSellerResource(productService);
+        ProductFactory productFactory = new ProductFactory();
+        ProductRepository productRepository = new ProductRepositoryInMemoryImpl(
+                new ArrayList<>()
+        );
+        SellerRepository sellerRepository = new SellerRepositoryInMemoryImpl(
+                new ArrayList<>()
+        );
 
-    resourceConfig.register(appResource);
-    resourceConfig.register(productResource);
-    resourceConfig.register(sellerResource);
+        ProductService productService = new ProductService(
+                productRepository,
+                sellerRepository,
+                productFactory
+        );
 
-    HttpServer server = GrizzlyHttpServerFactory.createHttpServer(uri, resourceConfig);
-    server.start();
-  }
+        SellerResource sellerResource = setupSellerResource(sellerRepository, productService);
+        ProductResource productResource = setupProductResource(productService);
+
+        resourceConfig.register(appResource);
+        resourceConfig.register(productResource);
+        resourceConfig.register(sellerResource);
+
+        HttpServer server = GrizzlyHttpServerFactory.createHttpServer(uri, resourceConfig);
+        server.start();
+    }
 }
