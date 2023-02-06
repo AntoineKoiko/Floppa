@@ -1,6 +1,7 @@
 package ulaval.glo2003.seller.domain;
 
-import java.util.Date;
+
+import ulaval.glo2003.app.domain.Date;
 import ulaval.glo2003.app.domain.Email;
 import ulaval.glo2003.app.domain.PhoneNumber;
 

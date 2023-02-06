@@ -1,9 +1,12 @@
 package ulaval.glo2003.seller.domain;
 
-import java.util.Date;
+
 import java.util.UUID;
+
+import ulaval.glo2003.app.domain.DateTime;
 import ulaval.glo2003.app.domain.Email;
 import ulaval.glo2003.app.domain.PhoneNumber;
+import ulaval.glo2003.app.domain.Date;
 
 public class Seller {
 
@@ -13,7 +16,7 @@ public class Seller {
   private Email email;
   private PhoneNumber phoneNumber;
   private String bio;
-  private final Date createdAt;
+  private final DateTime createdAt;
 
   public Seller(
     UUID id,
@@ -22,7 +25,7 @@ public class Seller {
     Email email,
     PhoneNumber phoneNumber,
     String bio,
-    Date createdAt
+    DateTime createdAt
   ) {
     this.id = id;
     this.name = name;
@@ -57,7 +60,7 @@ public class Seller {
     return bio;
   }
 
-  public Date getCreatedAt() {
+  public DateTime getCreatedAt() {
     return createdAt;
   }
 }

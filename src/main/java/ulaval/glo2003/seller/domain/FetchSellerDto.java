@@ -1,8 +1,11 @@
 package ulaval.glo2003.seller.domain;
 
-import java.util.Date;
+import ulaval.glo2003.app.domain.Date;
 import java.util.List;
 import java.util.UUID;
+
+import ulaval.glo2003.app.domain.DateTime;
+import ulaval.glo2003.app.domain.Email;
 import ulaval.glo2003.product.domain.ProductDto;
 
 public class FetchSellerDto {
@@ -15,7 +18,7 @@ public class FetchSellerDto {
   //TODO: use generic type PhoneNumber
   private String phoneNumber;
   private String bio;
-  private final Date createdAt;
+  private final DateTime createdAt;
   private List<ProductDto> products;
 
   public FetchSellerDto(
@@ -25,7 +28,7 @@ public class FetchSellerDto {
     String email,
     String phoneNumber,
     String bio,
-    Date createdAt,
+    DateTime createdAt,
     List<ProductDto> products
   ) {
     this.id = id;
@@ -82,7 +85,7 @@ public class FetchSellerDto {
     this.bio = bio;
   }
 
-  public Date getCreatedAt() {
+  public DateTime getCreatedAt() {
     return createdAt;
   }
 

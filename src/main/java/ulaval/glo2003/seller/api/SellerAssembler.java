@@ -1,8 +1,10 @@
 package ulaval.glo2003.seller.api;
 
-import java.util.Date;
+
 import java.util.List;
 import java.util.stream.Collectors;
+
+import ulaval.glo2003.app.domain.Date;
 import ulaval.glo2003.app.domain.Email;
 import ulaval.glo2003.app.domain.PhoneNumber;
 import ulaval.glo2003.app.exceptions.InvalidParameterException;
@@ -19,10 +21,11 @@ public class SellerAssembler {
     PhoneNumber phoneNumber = FieldValidationUtil.validatePhoneNumber(
       registerSellerRequest.phoneNumber
     );
+    Date birthDate = FieldValidationUtil.validateBirthDate(registerSellerRequest.birthdate);
+
     return new RegisterSellerDto(
       registerSellerRequest.name,
-      // registerSellerRequest.birthdate,
-      new Date(), //TODO: convert String date send by user to Date
+      birthDate,
       email,
       phoneNumber,
       registerSellerRequest.bio
