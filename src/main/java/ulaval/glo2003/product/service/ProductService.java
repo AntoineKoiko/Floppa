@@ -29,9 +29,8 @@ public class ProductService {
 
     public UUID saveProduct(ProductDto productDto)
             throws ItemNotFoundException {
+        sellerRepository.findById(productDto.getSellerId());
         Product product = productFactory.createProduct(productDto);
-
-        Seller seller = sellerRepository.findById(productDto.getSellerId());
 
         productRepository.save(product);
         return product.getId();
