@@ -5,6 +5,6 @@ import ulaval.glo2003.app.domain.Amount;
 public class ProductRequest {
     public String title;
     public String description;
-    public Amount suggestedPrice;
+    public Number suggestedPrice;
     public String category;
 }
