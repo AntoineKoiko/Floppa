@@ -31,6 +31,6 @@ public class SellerRepositoryInMemoryImpl implements SellerRepository {
       .stream()
       .filter(seller -> seller.getId().equals(id))
       .findFirst()
-      .orElseThrow(() -> new RuntimeException("Unknown seller"));
+      .orElseThrow(() -> new ItemNotFoundException("Unknown seller"));
   }
 }
