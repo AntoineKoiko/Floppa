@@ -15,11 +15,11 @@ public class FieldValidationUtil {
 
   private static final String PHONE_NUMBER_PATTERN = "\\d{11}";
   private static final String EMAIL_PATTERN =
-    "^[a-zA-Z0-9_+&*-]+(?:\\.[a-zA-Z0-9_+&*-]+)*@(?:[a-zA-Z0-9-]+\\.)+[a-zA-Z]{1,7}$";
+          "^[a-zA-Z0-9_+&*-]+(?:\\.[a-zA-Z0-9_+&*-]+)*@(?:[a-zA-Z0-9-]+\\.)+[a-zA-Z]{1,7}$";
   private static final String DATE_PATTERN =
-    "^(19\\d{2}|20[0-9][0-9])-(0[1-9]|1[012])-(0[1-9]|[12][0-9]|3[01])$";
+          "^(19\\d{2}|20[0-9][0-9])-(0[1-9]|1[012])-(0[1-9]|[12][0-9]|3[01])$";
   private static final String DATETIME_PATTERN =
-    "^(\\d{4}(-?\\d\\d){2})[tT]?((\\d\\d:?){1,2}(\\d\\d)?(.\\d{3})?([zZ]|[+-](\\d\\d):?(\\d\\d)))?$";
+          "^(\\d{4}(-?\\d\\d){2})[tT]?((\\d\\d:?){1,2}(\\d\\d)?(.\\d{3})?([zZ]|[+-](\\d\\d):?(\\d\\d)))?$";
   private static final String AMOUNT_PATTERN = "^[1-9](\\d)*$|^[1-9]\\d*(?:.\\d\\d)$";
 
   private static final int MINIMAL_AGE = 18;
@@ -27,15 +27,15 @@ public class FieldValidationUtil {
   private FieldValidationUtil() {}
 
   public static String validateNotEmptyNotNullString(String value)
-    throws InvalidParameterException {
+          throws InvalidParameterException {
     return Optional
-      .ofNullable(value)
-      .filter(v -> !v.isBlank())
-      .orElseThrow(() -> new InvalidParameterException("Empty value"));
+            .ofNullable(value)
+            .filter(v -> !v.isBlank())
+            .orElseThrow(() -> new InvalidParameterException("Empty value"));
   }
 
   public static PhoneNumber validatePhoneNumber(String value)
-    throws InvalidParameterException {
+          throws InvalidParameterException {
     String validateString = validateNotEmptyNotNullString(value);
 
     if (!validateString.matches(PHONE_NUMBER_PATTERN)) {
@@ -77,7 +77,7 @@ public class FieldValidationUtil {
   }
 
   public static DateTime validateDateTimeFormat(String value)
-    throws InvalidParameterException {
+          throws InvalidParameterException {
     String validateString = validateNotEmptyNotNullString(value);
 
     if (!validateString.matches(DATETIME_PATTERN)) {
@@ -87,7 +87,7 @@ public class FieldValidationUtil {
   }
 
   public static Amount validateAmountFormat(String value)
-    throws InvalidParameterException {
+          throws InvalidParameterException {
     String validateString = validateNotEmptyNotNullString(value);
 
     if (!validateString.matches(AMOUNT_PATTERN)) {
@@ -97,8 +97,7 @@ public class FieldValidationUtil {
     return new Amount(Amount);
   }
 
-  public static ProductCategory validateProductCategory(String value)
-    throws InvalidParameterException {
+  public static ProductCategory validateProductCategory(String value) throws InvalidParameterException {
     String validateString = validateNotEmptyNotNullString(value);
 
     if (!ProductCategory.isProductCategory(validateString)) {
@@ -108,11 +107,10 @@ public class FieldValidationUtil {
     return ProductCategory.getProductCategoryFromString(validateString);
   }
 
-  public static Number validateMinimumPrice(Number value)
-    throws InvalidParameterException {
-    Number minimum = 1.0;
+  public static Amount validateMinimumPrice(Amount value) throws InvalidParameterException {
+    Amount minimum = new Amount(1);
 
-    if (value.doubleValue() < minimum.doubleValue()) {
+    if (value.getAmount() < minimum.getAmount()) {
       throw new InvalidParameterException("Price must be 1$ or above");
     }
 
