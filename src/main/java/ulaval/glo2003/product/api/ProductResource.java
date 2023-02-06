@@ -8,6 +8,7 @@ import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 import java.util.UUID;
 import ulaval.glo2003.app.exceptions.InvalidParameterException;
+import ulaval.glo2003.app.exceptions.ItemNotFoundException;
 import ulaval.glo2003.product.domain.ProductDto;
 import ulaval.glo2003.product.service.ProductService;
 
@@ -31,7 +32,7 @@ public class ProductResource {
   public Response saveProduct(
     ProductRequest productRequest,
     @HeaderParam("X-Seller-Id") UUID sellerId
-  ) throws InvalidParameterException {
+  ) throws InvalidParameterException, ItemNotFoundException {
     ProductDto productDto = productAssembler.toDto(productRequest, sellerId);
     productService.saveProduct(productDto);
     return Response.status(Response.Status.CREATED).build();

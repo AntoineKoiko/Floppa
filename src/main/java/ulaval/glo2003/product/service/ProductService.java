@@ -3,6 +3,7 @@ package ulaval.glo2003.product.service;
 import java.util.List;
 import java.util.UUID;
 import ulaval.glo2003.app.exceptions.InvalidParameterException;
+import ulaval.glo2003.app.exceptions.ItemNotFoundException;
 import ulaval.glo2003.product.domain.Product;
 import ulaval.glo2003.product.domain.ProductDto;
 import ulaval.glo2003.product.domain.ProductFactory;
@@ -26,7 +27,7 @@ public class ProductService {
     this.productRepository = productRepository;
   }
 
-  public void saveProduct(ProductDto productDto) throws InvalidParameterException {
+  public void saveProduct(ProductDto productDto) throws InvalidParameterException, ItemNotFoundException {
     Product product = productFactory.createProduct(productDto);
 
     Seller seller = sellerRepository.findById(productDto.getSellerId());

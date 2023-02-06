@@ -68,10 +68,12 @@ public class Main {
     GlobalExceptionMapper globalExceptionMapper = new GlobalExceptionMapper();
     InvalidParameterExceptionMapper invalidParameterExceptionMapper = new InvalidParameterExceptionMapper();
     MissingParameterExceptionMapper missingParameterExceptionMapper = new MissingParameterExceptionMapper();
+    ItemNotFoundExceptionMapper itemNotFoundExceptionMapper = new ItemNotFoundExceptionMapper();
 
     resourceConfig.register(globalExceptionMapper);
     resourceConfig.register(invalidParameterExceptionMapper);
     resourceConfig.register(missingParameterExceptionMapper);
+    resourceConfig.register(itemNotFoundExceptionMapper);
 
     AppResource appResource = new AppResource();
     ProductResource productResource = setupProductResource();

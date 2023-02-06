@@ -2,6 +2,8 @@ package ulaval.glo2003.seller.infra;
 
 import java.util.List;
 import java.util.UUID;
+
+import ulaval.glo2003.app.exceptions.ItemNotFoundException;
 import ulaval.glo2003.seller.domain.Seller;
 import ulaval.glo2003.seller.domain.SellerRepository;
 
@@ -24,11 +26,11 @@ public class SellerRepositoryInMemoryImpl implements SellerRepository {
   }
 
   @Override
-  public Seller findById(UUID id) throws RuntimeException {
+  public Seller findById(UUID id) throws ItemNotFoundException {
     return sellers
       .stream()
       .filter(seller -> seller.getId().equals(id))
       .findFirst()
-      .orElseThrow(() -> new RuntimeException("Unknown seller"));
+      .orElseThrow(() -> new ItemNotFoundException("Unknown seller"));
   }
 }
