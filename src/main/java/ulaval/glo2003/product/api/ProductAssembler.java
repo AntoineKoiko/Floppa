@@ -20,7 +20,7 @@ public class ProductAssembler {
                 productRequest.category
         );
         Amount suggestedPrice = FieldValidationUtil.validateMinimumPrice(
-                productRequest.suggestedPrice
+                new Amount(productRequest.suggestedPrice.doubleValue())
         );
 
     return new ProductDto(title, description, suggestedPrice, productCategory, sellerId);

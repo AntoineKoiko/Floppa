@@ -1,5 +1,7 @@
 package ulaval.glo2003.seller.domain;
 
+import ulaval.glo2003.app.exceptions.ItemNotFoundException;
+
 import java.util.List;
 import java.util.UUID;
 
@@ -8,5 +10,5 @@ public interface SellerRepository {
 
   public List<Seller> fetchAll();
 
-  public Seller findById(UUID id);
+  public Seller findById(UUID id) throws ItemNotFoundException;
 }
