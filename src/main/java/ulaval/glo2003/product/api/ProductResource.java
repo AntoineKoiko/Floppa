@@ -35,7 +35,6 @@ public class ProductResource {
     )
             throws InvalidParameterException, ItemNotFoundException {
         ProductDto productDto = productAssembler.toDto(productRequest, sellerId);
-        productService.saveProduct(productDto);
         UUID productId = productService.saveProduct(productDto);
         String productLocation = String.format("products/%s", productId.toString());
         return Response

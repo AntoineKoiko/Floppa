@@ -32,9 +32,6 @@ public class ProductService {
         Product product = productFactory.createProduct(productDto);
 
         Seller seller = sellerRepository.findById(productDto.getSellerId());
-        if (seller == null) {
-            throw new ItemNotFoundException("Unknown seller");
-        }
 
         productRepository.save(product);
         return product.getId();
