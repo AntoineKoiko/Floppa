@@ -1,16 +1,14 @@
 package ulaval.glo2003.product.infra;
 
-import java.util.ArrayList;
+
 import java.util.Collections;
 import java.util.List;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
 import ulaval.glo2003.product.domain.Product;
-import ulaval.glo2003.product.domain.Product;
 import ulaval.glo2003.product.domain.ProductDto;
 import ulaval.glo2003.product.domain.ProductDtoMapper;
-import ulaval.glo2003.product.domain.ProductRepository;
 import ulaval.glo2003.product.domain.ProductRepository;
 
 public class ProductRepositoryInMemoryImpl implements ProductRepository {

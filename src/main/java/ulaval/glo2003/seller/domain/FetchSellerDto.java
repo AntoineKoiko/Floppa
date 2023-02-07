@@ -6,7 +6,6 @@ import java.util.List;
 import java.util.UUID;
 
 import ulaval.glo2003.app.domain.DateTime;
-import ulaval.glo2003.app.domain.Email;
 import ulaval.glo2003.product.domain.ProductDto;
 
 public class FetchSellerDto {

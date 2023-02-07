@@ -1,9 +1,7 @@
 package ulaval.glo2003.seller.domain;
 
 import java.util.List;
-import java.util.stream.Collectors;
 
-import ulaval.glo2003.product.domain.Product;
 import ulaval.glo2003.product.domain.ProductDto;
 
 public class SellerDtoMapper {

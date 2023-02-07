@@ -1,13 +1,12 @@
 package ulaval.glo2003.common;
 
-import java.text.DecimalFormat;
+
 import java.time.LocalDate;
 import java.time.Period;
 import java.util.Optional;
 
 import ulaval.glo2003.app.domain.Amount;
 import ulaval.glo2003.app.domain.Date;
-import ulaval.glo2003.app.domain.DateTime;
 import ulaval.glo2003.app.domain.Email;
 import ulaval.glo2003.app.domain.PhoneNumber;
 import ulaval.glo2003.app.exceptions.InvalidParameterException;

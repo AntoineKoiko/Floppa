@@ -1,7 +1,6 @@
 package ulaval.glo2003.seller.api;
 
 
-import ulaval.glo2003.app.domain.Date;
 
 public class RegisterSellerRequest {
 
