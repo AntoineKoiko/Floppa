@@ -8,6 +8,7 @@ import ulaval.glo2003.app.domain.Date;
 import ulaval.glo2003.app.domain.Email;
 import ulaval.glo2003.app.domain.PhoneNumber;
 import ulaval.glo2003.app.exceptions.InvalidParameterException;
+import ulaval.glo2003.app.exceptions.MissingParameterException;
 import ulaval.glo2003.common.FieldValidationUtil;
 import ulaval.glo2003.seller.domain.RegisterSellerDto;
 import ulaval.glo2003.seller.domain.Seller;
@@ -15,8 +16,9 @@ import ulaval.glo2003.seller.domain.Seller;
 public class SellerAssembler {
 
   public RegisterSellerDto toDto(RegisterSellerRequest registerSellerRequest)
-    throws InvalidParameterException {
-    //TODO: validate data here
+          throws InvalidParameterException, MissingParameterException {
+    String name = FieldValidationUtil.validateName(registerSellerRequest.name);
+    String bio = FieldValidationUtil.validateBio(registerSellerRequest.bio);
     Email email = FieldValidationUtil.validateEmail(registerSellerRequest.email);
     PhoneNumber phoneNumber = FieldValidationUtil.validatePhoneNumber(
       registerSellerRequest.phoneNumber
@@ -24,11 +26,11 @@ public class SellerAssembler {
     Date birthDate = FieldValidationUtil.validateBirthDate(registerSellerRequest.birthdate);
 
     return new RegisterSellerDto(
-      registerSellerRequest.name,
+      name,
       birthDate,
       email,
       phoneNumber,
-      registerSellerRequest.bio
+      bio
     );
   }
 

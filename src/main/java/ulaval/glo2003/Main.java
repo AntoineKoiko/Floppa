@@ -41,10 +41,8 @@ public class Main {
         return sellerResource;
     }
 
-
     private static ProductResource setupProductResource(ProductService productService) {
         ProductAssembler productAssembler = new ProductAssembler();
-
         return new ProductResource(productAssembler, productService);
     }
 

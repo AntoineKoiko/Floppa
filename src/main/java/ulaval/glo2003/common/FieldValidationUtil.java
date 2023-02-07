@@ -1,5 +1,6 @@
 package ulaval.glo2003.common;
 
+import java.text.DecimalFormat;
 import java.time.LocalDate;
 import java.time.Period;
 import java.util.Optional;
@@ -9,6 +10,7 @@ import ulaval.glo2003.app.domain.DateTime;
 import ulaval.glo2003.app.domain.Email;
 import ulaval.glo2003.app.domain.PhoneNumber;
 import ulaval.glo2003.app.exceptions.InvalidParameterException;
+import ulaval.glo2003.app.exceptions.MissingParameterException;
 import ulaval.glo2003.product.domain.ProductCategory;
 
 public class FieldValidationUtil {
@@ -20,7 +22,7 @@ public class FieldValidationUtil {
           "^(19\\d{2}|20[0-9][0-9])-(0[1-9]|1[012])-(0[1-9]|[12][0-9]|3[01])$";
   private static final String DATETIME_PATTERN =
           "^(\\d{4}(-?\\d\\d){2})[tT]?((\\d\\d:?){1,2}(\\d\\d)?(.\\d{3})?([zZ]|[+-](\\d\\d):?(\\d\\d)))?$";
-  private static final String AMOUNT_PATTERN = "^[1-9](\\d)*$|^[1-9]\\d*(?:.\\d\\d)$";
+  private static final String AMOUNT_PATTERN = "^\\d*$|^\\d*(?:.\\d+)$";
 
   private static final int MINIMAL_AGE = 18;
 
@@ -32,10 +34,42 @@ public class FieldValidationUtil {
             .ofNullable(value)
             .filter(v -> !v.isBlank())
             .orElseThrow(() -> new InvalidParameterException("Empty value"));
-  }
 
+  }
+  public static String validateTitle(String value) throws MissingParameterException, InvalidParameterException {
+    if(validateIsNull(value)) {
+      throw new MissingParameterException("Title missing");
+    }
+
+    return validateNotEmptyNotNullString(value);
+  }
+  public static String validateDescription(String value) throws MissingParameterException, InvalidParameterException {
+    if(validateIsNull(value)) {
+      throw new MissingParameterException("Description missing");
+    }
+
+    return validateNotEmptyNotNullString(value);
+  }
+  public static String validateName(String value) throws MissingParameterException, InvalidParameterException {
+    if(validateIsNull(value)) {
+      throw new MissingParameterException("Name missing");
+    }
+
+     return validateNotEmptyNotNullString(value);
+  }
+  public static String validateBio(String value) throws MissingParameterException, InvalidParameterException {
+    if(validateIsNull(value)) {
+      throw new MissingParameterException("Bio missing");
+    }
+
+    return validateNotEmptyNotNullString(value);
+  }
   public static PhoneNumber validatePhoneNumber(String value)
-          throws InvalidParameterException {
+          throws InvalidParameterException, MissingParameterException {
+    if(validateIsNull(value)) {
+      throw new MissingParameterException("Phone number missing");
+    }
+
     String validateString = validateNotEmptyNotNullString(value);
 
     if (!validateString.matches(PHONE_NUMBER_PATTERN)) {
@@ -45,7 +79,11 @@ public class FieldValidationUtil {
     return new PhoneNumber(validateString);
   }
 
-  public static Email validateEmail(String value) throws InvalidParameterException {
+  public static Email validateEmail(String value) throws InvalidParameterException, MissingParameterException {
+    if(validateIsNull(value)) {
+      throw new MissingParameterException("Email missing");
+    }
+
     String validateString = validateNotEmptyNotNullString(value);
 
     if (!validateString.matches(EMAIL_PATTERN)) {
@@ -55,7 +93,7 @@ public class FieldValidationUtil {
     return new Email(validateString);
   }
 
-  public static Date validateBirthDate(String value) throws InvalidParameterException {
+  public static Date validateBirthDate(String value) throws InvalidParameterException, MissingParameterException {
     Date date = validateDateFormat(value);
     LocalDate birthdate = LocalDate.parse(value);
     LocalDate now = LocalDate.now();
@@ -66,7 +104,11 @@ public class FieldValidationUtil {
     return date;
   }
 
-  public static Date validateDateFormat(String value) throws InvalidParameterException {
+  public static Date validateDateFormat(String value) throws InvalidParameterException, MissingParameterException {
+    if(validateIsNull(value)) {
+      throw new MissingParameterException("Date missing");
+    }
+
     String validateString = validateNotEmptyNotNullString(value);
 
     if (!validateString.matches(DATE_PATTERN)) {
@@ -76,28 +118,11 @@ public class FieldValidationUtil {
     return new Date(validateString);
   }
 
-  public static DateTime validateDateTimeFormat(String value)
-          throws InvalidParameterException {
-    String validateString = validateNotEmptyNotNullString(value);
-
-    if (!validateString.matches(DATETIME_PATTERN)) {
-      throw new InvalidParameterException("Not a DateTime");
+  public static ProductCategory validateProductCategory(String value) throws InvalidParameterException, MissingParameterException {
+    if(validateIsNull(value)) {
+      throw new MissingParameterException("Product category missing");
     }
-    return new DateTime(validateString);
-  }
 
-  public static Amount validateAmountFormat(String value)
-          throws InvalidParameterException {
-    String validateString = validateNotEmptyNotNullString(value);
-
-    if (!validateString.matches(AMOUNT_PATTERN)) {
-      throw new InvalidParameterException("Not an amount");
-    }
-    double Amount = Double.parseDouble(validateString);
-    return new Amount(Amount);
-  }
-
-  public static ProductCategory validateProductCategory(String value) throws InvalidParameterException {
     String validateString = validateNotEmptyNotNullString(value);
 
     if (!ProductCategory.isProductCategory(validateString)) {
@@ -107,13 +132,22 @@ public class FieldValidationUtil {
     return ProductCategory.getProductCategoryFromString(validateString);
   }
 
-  public static Amount validateMinimumPrice(Amount value) throws InvalidParameterException {
+  public static Amount validateMinimumPrice(Number value) throws InvalidParameterException, MissingParameterException {
+    if(validateIsNull(value)) {
+      throw new MissingParameterException("Amount missing");
+    }
+
+    Amount amount = new Amount(value.doubleValue());
     Amount minimum = new Amount(1);
 
-    if (value.getAmount() < minimum.getAmount()) {
+    if (amount.getAmount() < minimum.getAmount()) {
       throw new InvalidParameterException("Price must be 1$ or above");
     }
 
-    return value;
+    return amount;
+  }
+
+  private static boolean validateIsNull(Object value) {
+    return value == null;
   }
 }

@@ -17,15 +17,15 @@ public class ProductService {
     private final SellerRepository sellerRepository;
     private final ProductFactory productFactory;
 
-    public ProductService(
-            ProductRepository productRepository,
-            SellerRepository sellerRepository,
-            ProductFactory productFactory
-    ) {
-        this.productFactory = productFactory;
-        this.sellerRepository = sellerRepository;
-        this.productRepository = productRepository;
-    }
+  public ProductService(
+    ProductRepository productRepository,
+    SellerRepository sellerRepository,
+    ProductFactory productFactory
+  ) {
+    this.productFactory = productFactory;
+    this.sellerRepository = sellerRepository;
+    this.productRepository = productRepository;
+  }
 
     public UUID saveProduct(ProductDto productDto)
             throws ItemNotFoundException {
