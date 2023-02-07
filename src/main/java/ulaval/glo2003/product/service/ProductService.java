@@ -13,9 +13,9 @@ import ulaval.glo2003.seller.domain.SellerRepository;
 
 public class ProductService {
 
-  private final ProductRepository productRepository;
-  private final SellerRepository sellerRepository;
-  private final ProductFactory productFactory;
+    private final ProductRepository productRepository;
+    private final SellerRepository sellerRepository;
+    private final ProductFactory productFactory;
 
   public ProductService(
     ProductRepository productRepository,
@@ -27,18 +27,16 @@ public class ProductService {
     this.productRepository = productRepository;
   }
 
-  public void saveProduct(ProductDto productDto) throws InvalidParameterException, ItemNotFoundException {
-    Product product = productFactory.createProduct(productDto);
+    public UUID saveProduct(ProductDto productDto)
+            throws ItemNotFoundException {
+        sellerRepository.findById(productDto.getSellerId());
+        Product product = productFactory.createProduct(productDto);
 
-    Seller seller = sellerRepository.findById(productDto.getSellerId());
-    if (seller == null) {
-      throw new InvalidParameterException("Unknown seller");
+        productRepository.save(product);
+        return product.getId();
     }
 
-    productRepository.save(product);
-  }
-
-  public List<ProductDto> fetchSellerProduct(UUID sellerId) {
-    return productRepository.findBySeller(sellerId);
-  }
+    public List<ProductDto> fetchSellerProduct(UUID sellerId) {
+        return productRepository.findBySeller(sellerId);
+    }
 }
