@@ -1,6 +1,7 @@
 package ulaval.glo2003.product.api;
 
 import java.util.UUID;
+
 import ulaval.glo2003.app.domain.Amount;
 import ulaval.glo2003.app.exceptions.InvalidParameterException;
 import ulaval.glo2003.app.exceptions.MissingParameterException;
@@ -24,6 +25,6 @@ public class ProductAssembler {
                 productRequest.suggestedPrice
         );
 
-    return new ProductDto(title, description, suggestedPrice, productCategory, sellerId);
-  }
+        return new ProductDto(title, description, suggestedPrice, productCategory, sellerId);
+    }
 }

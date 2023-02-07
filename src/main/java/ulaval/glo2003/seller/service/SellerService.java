@@ -10,37 +10,37 @@ import ulaval.glo2003.seller.domain.*;
 
 public class SellerService {
 
-  private final SellerRepository sellerRepository;
-  private final SellerFactory sellerFactory;
-  private final ProductService productService;
-  private final SellerDtoMapper sellerDtoMapper;
+    private final SellerRepository sellerRepository;
+    private final SellerFactory sellerFactory;
+    private final ProductService productService;
+    private final SellerDtoMapper sellerDtoMapper;
 
-  public SellerService(
-    SellerRepository sellerRepository,
-    SellerFactory sellerFactory,
-    ProductService productService,
-    SellerDtoMapper sellerDtoMapper
-  ) {
-    this.sellerRepository = sellerRepository;
-    this.sellerFactory = sellerFactory;
-    this.productService = productService;
-    this.sellerDtoMapper = sellerDtoMapper;
-  }
+    public SellerService(
+            SellerRepository sellerRepository,
+            SellerFactory sellerFactory,
+            ProductService productService,
+            SellerDtoMapper sellerDtoMapper
+    ) {
+        this.sellerRepository = sellerRepository;
+        this.sellerFactory = sellerFactory;
+        this.productService = productService;
+        this.sellerDtoMapper = sellerDtoMapper;
+    }
 
-  public UUID registerSeller(RegisterSellerDto registerSellerDto) {
-    Seller seller = sellerFactory.createSeller(registerSellerDto);
-    sellerRepository.save(seller);
-    return seller.getId();
-  }
+    public UUID registerSeller(RegisterSellerDto registerSellerDto) {
+        Seller seller = sellerFactory.createSeller(registerSellerDto);
+        sellerRepository.save(seller);
+        return seller.getId();
+    }
 
-  public List<Seller> fetchAllSellers() {
-    return sellerRepository.fetchAll();
-  }
+    public List<Seller> fetchAllSellers() {
+        return sellerRepository.fetchAll();
+    }
 
-  public FetchSellerDto fetchSeller(UUID sellerId) throws ItemNotFoundException {
-    Seller seller = sellerRepository.findById(sellerId);
-    List<ProductDto> sellersProducts = productService.fetchSellerProduct(sellerId);
+    public FetchSellerDto fetchSeller(UUID sellerId) throws ItemNotFoundException {
+        Seller seller = sellerRepository.findById(sellerId);
+        List<ProductDto> sellersProducts = productService.fetchSellerProduct(sellerId);
 
-    return sellerDtoMapper.toDto(seller, sellersProducts);
-  }
+        return sellerDtoMapper.toDto(seller, sellersProducts);
+    }
 }

@@ -1,6 +1,7 @@
 package ulaval.glo2003.product.domain;
 
 import ulaval.glo2003.app.domain.Amount;
+
 import java.util.Date;
 import java.util.UUID;
 
@@ -23,13 +24,14 @@ public class ProductFactory {
                 creationDate,
                 sellerId);
     }
-  public Product createProduct(ProductDto productDto) {
-    return createProduct(
-      productDto.getTitle(),
-      productDto.getDescription(),
-      productDto.getSuggestedPrice(),
-      productDto.getCategory(),
-      productDto.getSellerId()
-    );
-  }
+
+    public Product createProduct(ProductDto productDto) {
+        return createProduct(
+                productDto.getTitle(),
+                productDto.getDescription(),
+                productDto.getSuggestedPrice(),
+                productDto.getCategory(),
+                productDto.getSellerId()
+        );
+    }
 }
