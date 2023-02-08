@@ -9,28 +9,28 @@ import ulaval.glo2003.seller.domain.SellerRepository;
 
 public class SellerRepositoryInMemoryImpl implements SellerRepository {
 
-  private final List<Seller> sellers;
+    private final List<Seller> sellers;
 
-  public SellerRepositoryInMemoryImpl(List<Seller> sellers) {
-    this.sellers = sellers;
-  }
+    public SellerRepositoryInMemoryImpl(List<Seller> sellers) {
+        this.sellers = sellers;
+    }
 
-  @Override
-  public void save(Seller seller) {
-    sellers.add(seller);
-  }
+    @Override
+    public void save(Seller seller) {
+        sellers.add(seller);
+    }
 
-  @Override
-  public List<Seller> fetchAll() {
-    return sellers;
-  }
+    @Override
+    public List<Seller> fetchAll() {
+        return sellers;
+    }
 
-  @Override
-  public Seller findById(UUID id) throws ItemNotFoundException {
-    return sellers
-      .stream()
-      .filter(seller -> seller.getId().equals(id))
-      .findFirst()
-      .orElseThrow(() -> new ItemNotFoundException("Unknown seller"));
-  }
+    @Override
+    public Seller findById(UUID id) throws ItemNotFoundException {
+        return sellers
+                .stream()
+                .filter(seller -> seller.getId().equals(id))
+                .findFirst()
+                .orElseThrow(() -> new ItemNotFoundException("Unknown seller"));
+    }
 }

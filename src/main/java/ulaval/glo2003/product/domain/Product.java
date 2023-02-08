@@ -22,7 +22,7 @@ public class Product {
             ProductCategory category,
             Date createdAt,
             UUID sellerId
-    ){
+    ) {
         this.id = id;
         this.title = title;
         this.description = description;

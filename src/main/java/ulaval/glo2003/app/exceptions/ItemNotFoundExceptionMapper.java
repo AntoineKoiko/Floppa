@@ -5,13 +5,13 @@ import jakarta.ws.rs.ext.ExceptionMapper;
 import ulaval.glo2003.common.errors.ItemNotFoundErrorResponse;
 
 public class ItemNotFoundExceptionMapper
-  implements ExceptionMapper<ItemNotFoundException> {
+        implements ExceptionMapper<ItemNotFoundException> {
 
-  @Override
-  public Response toResponse(ItemNotFoundException e) {
-    ItemNotFoundErrorResponse itemNotFoundErrorResponse = new ItemNotFoundErrorResponse(
-            e.getMessage()
-    );
-    return Response.status(404).entity(itemNotFoundErrorResponse).build();
-  }
+    @Override
+    public Response toResponse(ItemNotFoundException e) {
+        ItemNotFoundErrorResponse itemNotFoundErrorResponse = new ItemNotFoundErrorResponse(
+                e.getMessage()
+        );
+        return Response.status(404).entity(itemNotFoundErrorResponse).build();
+    }
 }

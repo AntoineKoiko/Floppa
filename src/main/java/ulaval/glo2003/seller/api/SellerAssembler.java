@@ -15,38 +15,38 @@ import ulaval.glo2003.seller.domain.Seller;
 
 public class SellerAssembler {
 
-  public RegisterSellerDto toDto(RegisterSellerRequest registerSellerRequest)
-          throws InvalidParameterException, MissingParameterException {
-    String name = FieldValidationUtil.validateName(registerSellerRequest.name);
-    String bio = FieldValidationUtil.validateBio(registerSellerRequest.bio);
-    Email email = FieldValidationUtil.validateEmail(registerSellerRequest.email);
-    PhoneNumber phoneNumber = FieldValidationUtil.validatePhoneNumber(
-      registerSellerRequest.phoneNumber
-    );
-    Date birthDate = FieldValidationUtil.validateBirthDate(registerSellerRequest.birthdate);
+    public RegisterSellerDto toDto(RegisterSellerRequest registerSellerRequest)
+            throws InvalidParameterException, MissingParameterException {
+        String name = FieldValidationUtil.validateName(registerSellerRequest.name);
+        String bio = FieldValidationUtil.validateBio(registerSellerRequest.bio);
+        Email email = FieldValidationUtil.validateEmail(registerSellerRequest.email);
+        PhoneNumber phoneNumber = FieldValidationUtil.validatePhoneNumber(
+                registerSellerRequest.phoneNumber
+        );
+        Date birthDate = FieldValidationUtil.validateBirthDate(registerSellerRequest.birthdate);
 
-    return new RegisterSellerDto(
-      name,
-      birthDate,
-      email,
-      phoneNumber,
-      bio
-    );
-  }
+        return new RegisterSellerDto(
+                name,
+                birthDate,
+                email,
+                phoneNumber,
+                bio
+        );
+    }
 
-  public SellerResponseDto toResponse(Seller seller) {
-    return new SellerResponseDto(
-      seller.getId(),
-      seller.getName(),
-      seller.getBirthdate(),
-      seller.getEmail().getEmail(),
-      seller.getPhoneNumber().getNumber(),
-      seller.getBio(),
-      seller.getCreatedAt()
-    );
-  }
+    public SellerResponseDto toResponse(Seller seller) {
+        return new SellerResponseDto(
+                seller.getId(),
+                seller.getName(),
+                seller.getBirthdate(),
+                seller.getEmail().getEmail(),
+                seller.getPhoneNumber().getNumber(),
+                seller.getBio(),
+                seller.getCreatedAt()
+        );
+    }
 
-  public List<SellerResponseDto> toResponse(List<Seller> sellers) {
-    return sellers.stream().map(this::toResponse).collect(Collectors.toList());
-  }
+    public List<SellerResponseDto> toResponse(List<Seller> sellers) {
+        return sellers.stream().map(this::toResponse).collect(Collectors.toList());
+    }
 }

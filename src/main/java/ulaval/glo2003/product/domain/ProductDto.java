@@ -24,6 +24,7 @@ public class ProductDto {
         this.category = category;
         this.sellerId = sellerId;
     }
+
     public String getTitle() {
         return title;
     }
@@ -39,6 +40,7 @@ public class ProductDto {
     public void setDescription(String description) {
         this.description = description;
     }
+
     public Amount getSuggestedPrice() {
         return suggestedPrice;
     }
