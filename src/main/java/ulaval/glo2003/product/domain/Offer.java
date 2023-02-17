@@ -10,22 +10,14 @@ public class Offer {
     private String message;
     private Amount amount;
     private final UUID productId;
-    private final UUID sellerId;
+    private final String buyerUserName;
     private final DateTime createdAt;
 
-
-
-    public Offer(
-            String message,
-            Amount amount,
-            UUID productId,
-            UUID sellerId,
-            DateTime createdAt
-    ){
+    public Offer(String message, Amount amount, UUID productId, String buyerUserName, DateTime createdAt) {
         this.amount = amount;
         this.message = message;
         this.productId = productId;
-        this.sellerId = sellerId;
+        this.buyerUserName = buyerUserName;
         this.createdAt = createdAt;
     }
 
@@ -41,19 +33,19 @@ public class Offer {
         return createdAt;
     }
 
-    public UUID getSellerId() {
-        return sellerId;
+    public String getBuyerUserName() {
+        return buyerUserName;
     }
 
     public Amount getAmount() {
         return amount;
     }
 
-    public void setAmount(Amount amount){
-        this.amount= amount;
+    public void setAmount(Amount amount) {
+        this.amount = amount;
     }
 
-    public void setMessage(String message){
+    public void setMessage(String message) {
         this.message = message;
     }
 
