@@ -5,13 +5,13 @@ import jakarta.ws.rs.ext.ExceptionMapper;
 import ulaval.glo2003.common.errors.MissingParameterErrorResponse;
 
 public class MissingParameterExceptionMapper
-        implements ExceptionMapper<MissingParameterException> {
+  implements ExceptionMapper<MissingParameterException> {
 
-    @Override
-    public Response toResponse(MissingParameterException exception) {
-        MissingParameterErrorResponse missingParameterErrorResponse = new MissingParameterErrorResponse(
-                exception.getMessage()
-        );
-        return Response.status(400).entity(missingParameterErrorResponse).build();
-    }
+  @Override
+  public Response toResponse(MissingParameterException exception) {
+    MissingParameterErrorResponse missingParameterErrorResponse = new MissingParameterErrorResponse(
+      exception.getMessage()
+    );
+    return Response.status(400).entity(missingParameterErrorResponse).build();
+  }
 }
