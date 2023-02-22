@@ -7,9 +7,9 @@ import jakarta.ws.rs.core.Response;
 @Path("/")
 public class AppResource {
 
-    @GET
-    @Path("/health")
-    public Response getApiStatus() {
-        return Response.ok().build();
-    }
+  @GET
+  @Path("/health")
+  public Response getApiStatus() {
+    return Response.ok().build();
+  }
 }
