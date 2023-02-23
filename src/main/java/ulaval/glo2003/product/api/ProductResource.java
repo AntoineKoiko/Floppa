@@ -1,16 +1,16 @@
 package ulaval.glo2003.product.api;
 
-import jakarta.ws.rs.Consumes;
-import jakarta.ws.rs.HeaderParam;
-import jakarta.ws.rs.POST;
-import jakarta.ws.rs.Path;
+import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
+import java.util.Optional;
 import java.util.UUID;
+import ulaval.glo2003.app.domain.Amount;
 import ulaval.glo2003.app.exceptions.InvalidParameterException;
 import ulaval.glo2003.app.exceptions.ItemNotFoundException;
 import ulaval.glo2003.app.exceptions.MissingParameterException;
 import ulaval.glo2003.product.domain.ProductDto;
+import ulaval.glo2003.product.domain.SearchProductFilterDto;
 import ulaval.glo2003.product.service.ProductService;
 
 @Path("/products")
@@ -41,5 +41,25 @@ public class ProductResource {
       .status(Response.Status.CREATED)
       .header("Location", productLocation)
       .build();
+  }
+
+  @GET
+  @Produces(MediaType.APPLICATION_JSON)
+  @Path("/")
+  public Response getProducts(
+    @QueryParam("sellerId") Optional<UUID> sellerId,
+    @QueryParam("title") Optional<String> title,
+    @QueryParam("category") Optional<String> category,
+    @QueryParam("minimumPrice") Optional<String> minPrice,
+    @QueryParam("maximumPrice") Optional<String> maxPrice
+  ) throws InvalidParameterException, MissingParameterException {
+    SearchProductFilterDto searchProductFilterDto = productAssembler.toDto(
+      sellerId,
+      title,
+      category,
+      minPrice,
+      maxPrice
+    );
+    return Response.status(Response.Status.OK).build();
   }
 }
