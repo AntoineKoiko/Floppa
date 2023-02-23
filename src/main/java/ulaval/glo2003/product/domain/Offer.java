@@ -1,54 +1,56 @@
 package ulaval.glo2003.product.domain;
 
+import java.util.UUID;
 import ulaval.glo2003.app.domain.Amount;
-
 import ulaval.glo2003.app.domain.DateTime;
 
-import java.util.UUID;
-
 public class Offer {
-    private String message;
-    private Amount amount;
-    private final UUID productId;
-    private final String buyerUserName;
-    private final DateTime createdAt;
 
-    public Offer(String message, Amount amount, UUID productId, String buyerUserName, DateTime createdAt) {
-        this.amount = amount;
-        this.message = message;
-        this.productId = productId;
-        this.buyerUserName = buyerUserName;
-        this.createdAt = createdAt;
-    }
+  private String message;
+  private Amount amount;
+  private final UUID productId;
+  private final String buyerUserName;
+  private final DateTime createdAt;
 
-    public String getMessage() {
-        return message;
-    }
+  public Offer(
+    String message,
+    Amount amount,
+    UUID productId,
+    String buyerUserName,
+    DateTime createdAt
+  ) {
+    this.amount = amount;
+    this.message = message;
+    this.productId = productId;
+    this.buyerUserName = buyerUserName;
+    this.createdAt = createdAt;
+  }
 
-    public UUID getProductId() {
-        return productId;
-    }
+  public String getMessage() {
+    return message;
+  }
 
-    public DateTime getCreatedAt() {
-        return createdAt;
-    }
+  public UUID getProductId() {
+    return productId;
+  }
 
-    public String getBuyerUserName() {
-        return buyerUserName;
-    }
+  public DateTime getCreatedAt() {
+    return createdAt;
+  }
 
-    public Amount getAmount() {
-        return amount;
-    }
+  public String getBuyerUserName() {
+    return buyerUserName;
+  }
 
-    public void setAmount(Amount amount) {
-        this.amount = amount;
-    }
+  public Amount getAmount() {
+    return amount;
+  }
 
-    public void setMessage(String message) {
-        this.message = message;
-    }
+  public void setAmount(Amount amount) {
+    this.amount = amount;
+  }
 
-
+  public void setMessage(String message) {
+    this.message = message;
+  }
 }
-
