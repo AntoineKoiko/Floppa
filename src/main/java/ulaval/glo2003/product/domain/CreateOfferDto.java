@@ -1,7 +1,7 @@
 package ulaval.glo2003.product.domain;
 
 import java.util.UUID;
-import ulaval.glo2003.app.domain.Amount;
+import ulaval.glo2003.common.Amount;
 
 public class CreateOfferDto {
 

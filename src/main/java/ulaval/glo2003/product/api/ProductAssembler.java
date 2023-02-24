@@ -2,9 +2,9 @@ package ulaval.glo2003.product.api;
 
 import java.util.Optional;
 import java.util.UUID;
-import ulaval.glo2003.app.domain.Amount;
 import ulaval.glo2003.app.exceptions.InvalidParameterException;
 import ulaval.glo2003.app.exceptions.MissingParameterException;
+import ulaval.glo2003.common.Amount;
 import ulaval.glo2003.common.FieldValidationUtil;
 import ulaval.glo2003.product.domain.ProductCategory;
 import ulaval.glo2003.product.domain.ProductDto;
@@ -21,9 +21,11 @@ public class ProductAssembler {
     ProductCategory productCategory = FieldValidationUtil.validateProductCategory(
       productRequest.category
     );
-    Amount suggestedPrice = FieldValidationUtil.validateMinimumPrice(
-      productRequest.suggestedPrice
-    );
+    Amount suggestedPrice = new Amount(productRequest.suggestedPrice.doubleValue());
+
+    if (!suggestedPrice.greaterThanOrEq(new Amount(1))) {
+      throw new InvalidParameterException("Price must be 1$ or above");
+    }
 
     return new ProductDto(title, description, suggestedPrice, productCategory, sellerId);
   }

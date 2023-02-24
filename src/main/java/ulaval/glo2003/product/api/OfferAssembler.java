@@ -1,8 +1,8 @@
 package ulaval.glo2003.product.api;
 
 import java.util.UUID;
-import ulaval.glo2003.app.domain.Amount;
 import ulaval.glo2003.app.exceptions.InvalidParameterException;
+import ulaval.glo2003.common.Amount;
 import ulaval.glo2003.common.FieldValidationUtil;
 import ulaval.glo2003.product.domain.CreateOfferDto;
 
