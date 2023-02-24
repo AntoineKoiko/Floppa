@@ -21,9 +21,11 @@ public class ProductAssembler {
     ProductCategory productCategory = FieldValidationUtil.validateProductCategory(
       productRequest.category
     );
-    Amount suggestedPrice = FieldValidationUtil.validateMinimumPrice(
-      productRequest.suggestedPrice
-    );
+    Amount suggestedPrice = new Amount(productRequest.suggestedPrice.doubleValue());
+
+    if (suggestedPrice.getAmount() < 1.0) {
+      throw new InvalidParameterException("Price must be 1$ or above");
+    }
 
     return new ProductDto(title, description, suggestedPrice, productCategory, sellerId);
   }

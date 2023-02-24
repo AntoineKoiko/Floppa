@@ -15,9 +15,6 @@ public class FieldValidationUtil {
 
   private static final String DATE_PATTERN =
     "^(19\\d{2}|20[0-9][0-9])-(0[1-9]|1[012])-(0[1-9]|[12][0-9]|3[01])$";
-  private static final String DATETIME_PATTERN =
-    "^(\\d{4}(-?\\d\\d){2})[tT]?((\\d\\d:?){1,2}(\\d\\d)?(.\\d{3})?([zZ]|[+-](\\d\\d):?(\\d\\d)))?$";
-  private static final String AMOUNT_PATTERN = "^\\d*$|^\\d*(?:.\\d+)$";
 
   private static final int MINIMAL_AGE = 18;
 
@@ -107,22 +104,6 @@ public class FieldValidationUtil {
     }
 
     return ProductCategory.getProductCategoryFromString(validateString);
-  }
-
-  public static Amount validateMinimumPrice(Number value)
-    throws InvalidParameterException, MissingParameterException {
-    if (validateIsNull(value)) {
-      throw new MissingParameterException("Amount missing");
-    }
-
-    Amount amount = new Amount(value.doubleValue());
-    Amount minimum = new Amount(1);
-
-    if (amount.getAmount() < minimum.getAmount()) {
-      throw new InvalidParameterException("Price must be 1$ or above");
-    }
-
-    return amount;
   }
 
   private static boolean validateIsNull(Object value) {
