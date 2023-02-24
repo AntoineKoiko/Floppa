@@ -15,13 +15,16 @@ import ulaval.glo2003.product.service.ProductService;
 @Path("/products")
 public class ProductResource {
 
+  private final OfferAssembler offerAssembler;
   private final ProductAssembler productAssembler;
   private final ProductService productService;
 
   public ProductResource(
+    OfferAssembler offerAssembler,
     ProductAssembler productAssembler,
     ProductService productService
   ) {
+    this.offerAssembler = offerAssembler;
     this.productAssembler = productAssembler;
     this.productService = productService;
   }
@@ -40,6 +43,18 @@ public class ProductResource {
       .status(Response.Status.CREATED)
       .header("Location", productLocation)
       .build();
+  }
+
+  @POST
+  @Consumes(MediaType.APPLICATION_JSON)
+  @Path("/{productId}/offers")
+  public Response createOffer(
+    CreateOfferRequest createOfferRequest,
+    @PathParam("productId") UUID productId,
+    @HeaderParam("X-Buyer-Username") String buyerUsername
+  ) throws InvalidParameterException {
+    offerAssembler.toDto(createOfferRequest, buyerUsername, productId);
+    return Response.status(Response.Status.CREATED).build();
   }
 
   @GET

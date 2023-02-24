@@ -25,6 +25,13 @@ public class FieldValidationUtil {
       .orElseThrow(() -> new InvalidParameterException("Empty value"));
   }
 
+  public static void validateNotNull(Object value, String fieldName)
+    throws InvalidParameterException {
+    if (value == null) {
+      throw new InvalidParameterException("Missing " + fieldName);
+    }
+  }
+
   public static String validateTitle(String value)
     throws MissingParameterException, InvalidParameterException {
     if (validateIsNull(value)) {
