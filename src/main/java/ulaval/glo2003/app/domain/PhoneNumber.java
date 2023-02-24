@@ -2,17 +2,27 @@ package ulaval.glo2003.app.domain;
 
 public class PhoneNumber {
 
-  private String number;
+  private static final String PHONE_NUMBER_PATTERN = "\\d{11}";
+  private String phoneNumberString;
 
   public PhoneNumber(String number) {
-    this.number = number;
+    this.phoneNumberString = number;
   }
 
-  public String getNumber() {
-    return number;
+  public String getPhoneNumberString() {
+    return phoneNumberString;
   }
 
-  public void setNumber(String number) {
-    this.number = number;
+  public void setPhoneNumberString(String phoneNumberString) {
+    this.phoneNumberString = phoneNumberString;
+  }
+
+  public boolean isValid() {
+    return phoneNumberString.matches(PHONE_NUMBER_PATTERN);
+  }
+
+  @Override
+  public String toString() {
+    return phoneNumberString;
   }
 }

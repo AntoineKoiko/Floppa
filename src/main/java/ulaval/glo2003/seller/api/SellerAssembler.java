@@ -20,8 +20,8 @@ public class SellerAssembler {
     Email email = new Email(
       FieldValidationUtil.validateNotEmptyNotNullString(registerSellerRequest.email)
     );
-    PhoneNumber phoneNumber = FieldValidationUtil.validatePhoneNumber(
-      registerSellerRequest.phoneNumber
+    PhoneNumber phoneNumber = new PhoneNumber(
+      FieldValidationUtil.validateNotEmptyNotNullString(registerSellerRequest.phoneNumber)
     );
     Date birthDate = FieldValidationUtil.validateBirthDate(
       registerSellerRequest.birthdate
@@ -29,6 +29,9 @@ public class SellerAssembler {
 
     if (!email.isValid()) {
       throw new InvalidParameterException("Invalid email");
+    }
+    if (!phoneNumber.isValid()) {
+      throw new InvalidParameterException("Invalid phoneNumber");
     }
 
     return new RegisterSellerDto(name, birthDate, email, phoneNumber, bio);
@@ -40,7 +43,7 @@ public class SellerAssembler {
       seller.getName(),
       seller.getBirthdate(),
       seller.getEmail().getEmail(),
-      seller.getPhoneNumber().getNumber(),
+      seller.getPhoneNumber().getPhoneNumberString(),
       seller.getBio(),
       seller.getCreatedAt()
     );

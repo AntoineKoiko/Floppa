@@ -13,7 +13,6 @@ import ulaval.glo2003.product.domain.ProductCategory;
 
 public class FieldValidationUtil {
 
-  private static final String PHONE_NUMBER_PATTERN = "\\d{11}";
   private static final String DATE_PATTERN =
     "^(19\\d{2}|20[0-9][0-9])-(0[1-9]|1[012])-(0[1-9]|[12][0-9]|3[01])$";
   private static final String DATETIME_PATTERN =
@@ -66,21 +65,6 @@ public class FieldValidationUtil {
     }
 
     return validateNotEmptyNotNullString(value);
-  }
-
-  public static PhoneNumber validatePhoneNumber(String value)
-    throws InvalidParameterException, MissingParameterException {
-    if (validateIsNull(value)) {
-      throw new MissingParameterException("Phone number missing");
-    }
-
-    String validateString = validateNotEmptyNotNullString(value);
-
-    if (!validateString.matches(PHONE_NUMBER_PATTERN)) {
-      throw new InvalidParameterException("Not a phoneNumber");
-    }
-
-    return new PhoneNumber(validateString);
   }
 
   public static Date validateBirthDate(String value)
