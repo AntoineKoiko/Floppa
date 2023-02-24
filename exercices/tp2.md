@@ -45,11 +45,8 @@ Si on ne les considère pas, on obtient les résultats suivants :
 Quatre de nos issues sont aberrantes puisque lors de la première rencontre, on avait divisé les issues selon les quatre requis.
 
     - Health
-    
     - Création de vendeur
-    
     - Création de produit
-    
     - Obtenir un vendeur
 
 On s'est rapidement aperçu qu'on était en train de travailler sur des parties de code similaire qui se retrouvaient dans plusieurs requis. 
