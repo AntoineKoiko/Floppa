@@ -17,13 +17,19 @@ public class SellerAssembler {
     throws InvalidParameterException, MissingParameterException {
     String name = FieldValidationUtil.validateName(registerSellerRequest.name);
     String bio = FieldValidationUtil.validateBio(registerSellerRequest.bio);
-    Email email = FieldValidationUtil.validateEmail(registerSellerRequest.email);
+    Email email = new Email(
+      FieldValidationUtil.validateNotEmptyNotNullString(registerSellerRequest.email)
+    );
     PhoneNumber phoneNumber = FieldValidationUtil.validatePhoneNumber(
       registerSellerRequest.phoneNumber
     );
     Date birthDate = FieldValidationUtil.validateBirthDate(
       registerSellerRequest.birthdate
     );
+
+    if (!email.isValid()) {
+      throw new InvalidParameterException("Invalid email");
+    }
 
     return new RegisterSellerDto(name, birthDate, email, phoneNumber, bio);
   }

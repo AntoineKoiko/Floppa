@@ -2,17 +2,24 @@ package ulaval.glo2003.app.domain;
 
 public class Email {
 
-  private String email;
+  private static final String EMAIL_PATTERN =
+    "^[a-zA-Z0-9_+&*-]+(?:\\.[a-zA-Z0-9_+&*-]+)*@(?:[a-zA-Z0-9-]+\\.)+[a-zA-Z]{1,7}$";
+  private String emailString;
 
   public Email(String email) {
-    this.email = email;
+    this.emailString = email;
   }
 
   public String getEmail() {
-    return email;
+    return emailString;
   }
 
-  public void setEmail(String email) {
-    this.email = email;
+  public boolean isValid() {
+    return emailString.matches(EMAIL_PATTERN);
+  }
+
+  @Override
+  public String toString() {
+    return emailString;
   }
 }
