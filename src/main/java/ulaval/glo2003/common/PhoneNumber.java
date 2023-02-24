@@ -3,7 +3,7 @@ package ulaval.glo2003.common;
 public class PhoneNumber {
 
   private static final String PHONE_NUMBER_PATTERN = "\\d{11}";
-  private String phoneNumberString;
+  private final String phoneNumberString;
 
   public PhoneNumber(String number) {
     this.phoneNumberString = number;
