@@ -1,4 +1,4 @@
-package ulaval.glo2003.app.domain;
+package ulaval.glo2003.common;
 
 public class Email {
 

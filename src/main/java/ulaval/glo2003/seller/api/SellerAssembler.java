@@ -3,11 +3,11 @@ package ulaval.glo2003.seller.api;
 import java.util.List;
 import java.util.stream.Collectors;
 import ulaval.glo2003.app.domain.Date;
-import ulaval.glo2003.app.domain.Email;
-import ulaval.glo2003.app.domain.PhoneNumber;
 import ulaval.glo2003.app.exceptions.InvalidParameterException;
 import ulaval.glo2003.app.exceptions.MissingParameterException;
+import ulaval.glo2003.common.Email;
 import ulaval.glo2003.common.FieldValidationUtil;
+import ulaval.glo2003.common.PhoneNumber;
 import ulaval.glo2003.seller.domain.RegisterSellerDto;
 import ulaval.glo2003.seller.domain.Seller;
 
