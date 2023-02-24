@@ -23,7 +23,7 @@ public class ProductAssembler {
     );
     Amount suggestedPrice = new Amount(productRequest.suggestedPrice.doubleValue());
 
-    if (suggestedPrice.getAmount() < 1.0) {
+    if (!suggestedPrice.greaterThanOrEq(new Amount(1))) {
       throw new InvalidParameterException("Price must be 1$ or above");
     }
 

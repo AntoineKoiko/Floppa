@@ -2,17 +2,25 @@ package ulaval.glo2003.app.domain;
 
 public class Amount {
 
-  private double Amount;
+  private double dollar;
 
-  public Amount(double Amount) {
-    this.Amount = Amount;
+  public Amount(double dollar) {
+    this.dollar = dollar;
   }
 
-  public double getAmount() {
-    return Amount;
+  public double getValue() {
+    return dollar;
   }
 
-  public void setAmount(double Amount) {
-    this.Amount = Amount;
+  public boolean greaterThan(Amount otherAmount) {
+    return this.dollar > otherAmount.getValue();
+  }
+
+  public boolean greaterThanOrEq(Amount otherAmount) {
+    return this.dollar >= otherAmount.getValue();
+  }
+
+  public void setDollar(double Amount) {
+    this.dollar = Amount;
   }
 }

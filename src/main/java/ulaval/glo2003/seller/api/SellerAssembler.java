@@ -42,8 +42,8 @@ public class SellerAssembler {
       seller.getId(),
       seller.getName(),
       seller.getBirthdate(),
-      seller.getEmail().getEmail(),
-      seller.getPhoneNumber().getPhoneNumberString(),
+      seller.getEmail().toString(),
+      seller.getPhoneNumber().toString(),
       seller.getBio(),
       seller.getCreatedAt()
     );

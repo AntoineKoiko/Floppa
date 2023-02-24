@@ -9,20 +9,12 @@ public class PhoneNumber {
     this.phoneNumberString = number;
   }
 
-  public String getPhoneNumberString() {
+  @Override
+  public String toString() {
     return phoneNumberString;
-  }
-
-  public void setPhoneNumberString(String phoneNumberString) {
-    this.phoneNumberString = phoneNumberString;
   }
 
   public boolean isValid() {
     return phoneNumberString.matches(PHONE_NUMBER_PATTERN);
-  }
-
-  @Override
-  public String toString() {
-    return phoneNumberString;
   }
 }

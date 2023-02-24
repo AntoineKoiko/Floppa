@@ -10,16 +10,12 @@ public class Email {
     this.emailString = email;
   }
 
-  public String getEmail() {
+  @Override
+  public String toString() {
     return emailString;
   }
 
   public boolean isValid() {
     return emailString.matches(EMAIL_PATTERN);
-  }
-
-  @Override
-  public String toString() {
-    return emailString;
   }
 }
