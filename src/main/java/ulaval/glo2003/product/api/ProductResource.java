@@ -3,23 +3,28 @@ package ulaval.glo2003.product.api;
 import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
+import java.util.Optional;
 import java.util.UUID;
 import ulaval.glo2003.app.exceptions.InvalidParameterException;
 import ulaval.glo2003.app.exceptions.ItemNotFoundException;
 import ulaval.glo2003.app.exceptions.MissingParameterException;
 import ulaval.glo2003.product.domain.ProductDto;
+import ulaval.glo2003.product.domain.SearchProductFilterDto;
 import ulaval.glo2003.product.service.ProductService;
 
 @Path("/products")
 public class ProductResource {
 
+  private final OfferAssembler offerAssembler;
   private final ProductAssembler productAssembler;
   private final ProductService productService;
 
   public ProductResource(
+    OfferAssembler offerAssembler,
     ProductAssembler productAssembler,
     ProductService productService
   ) {
+    this.offerAssembler = offerAssembler;
     this.productAssembler = productAssembler;
     this.productService = productService;
   }
@@ -40,11 +45,35 @@ public class ProductResource {
       .build();
   }
 
+  @POST
+  @Consumes(MediaType.APPLICATION_JSON)
+  @Path("/{productId}/offers")
+  public Response createOffer(
+    CreateOfferRequest createOfferRequest,
+    @PathParam("productId") UUID productId,
+    @HeaderParam("X-Buyer-Username") String buyerUsername
+  ) throws InvalidParameterException {
+    offerAssembler.toDto(createOfferRequest, buyerUsername, productId);
+    return Response.status(Response.Status.CREATED).build();
+  }
+
   @GET
   @Produces(MediaType.APPLICATION_JSON)
-  @Path("/{productId}")
-  public Response getProduct(@PathParam("productId") UUID productId)
-    throws ItemNotFoundException {
-    return Response.ok().build();
+  @Path("/")
+  public Response getProducts(
+    @QueryParam("sellerId") Optional<UUID> sellerId,
+    @QueryParam("title") Optional<String> title,
+    @QueryParam("category") Optional<String> category,
+    @QueryParam("minimumPrice") Optional<String> minPrice,
+    @QueryParam("maximumPrice") Optional<String> maxPrice
+  ) throws InvalidParameterException, MissingParameterException {
+    SearchProductFilterDto searchProductFilterDto = productAssembler.toDto(
+      sellerId,
+      title,
+      category,
+      minPrice,
+      maxPrice
+    );
+    return Response.status(Response.Status.OK).build();
   }
 }

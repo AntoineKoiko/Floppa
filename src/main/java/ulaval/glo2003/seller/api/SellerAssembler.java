@@ -3,11 +3,11 @@ package ulaval.glo2003.seller.api;
 import java.util.List;
 import java.util.stream.Collectors;
 import ulaval.glo2003.app.domain.Date;
-import ulaval.glo2003.app.domain.Email;
-import ulaval.glo2003.app.domain.PhoneNumber;
 import ulaval.glo2003.app.exceptions.InvalidParameterException;
 import ulaval.glo2003.app.exceptions.MissingParameterException;
+import ulaval.glo2003.common.Email;
 import ulaval.glo2003.common.FieldValidationUtil;
+import ulaval.glo2003.common.PhoneNumber;
 import ulaval.glo2003.seller.domain.RegisterSellerDto;
 import ulaval.glo2003.seller.domain.Seller;
 
@@ -17,13 +17,22 @@ public class SellerAssembler {
     throws InvalidParameterException, MissingParameterException {
     String name = FieldValidationUtil.validateName(registerSellerRequest.name);
     String bio = FieldValidationUtil.validateBio(registerSellerRequest.bio);
-    Email email = FieldValidationUtil.validateEmail(registerSellerRequest.email);
-    PhoneNumber phoneNumber = FieldValidationUtil.validatePhoneNumber(
-      registerSellerRequest.phoneNumber
+    Email email = new Email(
+      FieldValidationUtil.validateNotEmptyNotNullString(registerSellerRequest.email)
+    );
+    PhoneNumber phoneNumber = new PhoneNumber(
+      FieldValidationUtil.validateNotEmptyNotNullString(registerSellerRequest.phoneNumber)
     );
     Date birthDate = FieldValidationUtil.validateBirthDate(
       registerSellerRequest.birthdate
     );
+
+    if (!email.isValid()) {
+      throw new InvalidParameterException("Invalid email");
+    }
+    if (!phoneNumber.isValid()) {
+      throw new InvalidParameterException("Invalid phoneNumber");
+    }
 
     return new RegisterSellerDto(name, birthDate, email, phoneNumber, bio);
   }
@@ -33,8 +42,8 @@ public class SellerAssembler {
       seller.getId(),
       seller.getName(),
       seller.getBirthdate(),
-      seller.getEmail().getEmail(),
-      seller.getPhoneNumber().getNumber(),
+      seller.getEmail().toString(),
+      seller.getPhoneNumber().toString(),
       seller.getBio(),
       seller.getCreatedAt()
     );

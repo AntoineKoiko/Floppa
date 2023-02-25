@@ -8,6 +8,7 @@ import org.glassfish.jersey.grizzly2.httpserver.GrizzlyHttpServerFactory;
 import org.glassfish.jersey.server.ResourceConfig;
 import ulaval.glo2003.app.api.AppResource;
 import ulaval.glo2003.app.exceptions.*;
+import ulaval.glo2003.product.api.OfferAssembler;
 import ulaval.glo2003.product.api.ProductAssembler;
 import ulaval.glo2003.product.api.ProductResource;
 import ulaval.glo2003.product.domain.ProductFactory;
@@ -46,7 +47,8 @@ public class Main {
 
   private static ProductResource setupProductResource(ProductService productService) {
     ProductAssembler productAssembler = new ProductAssembler();
-    return new ProductResource(productAssembler, productService);
+    OfferAssembler offerAssembler = new OfferAssembler();
+    return new ProductResource(offerAssembler, productAssembler, productService);
   }
 
   public static void main(String[] args) throws IOException {

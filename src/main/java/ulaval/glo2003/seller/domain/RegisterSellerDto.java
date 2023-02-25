@@ -1,8 +1,8 @@
 package ulaval.glo2003.seller.domain;
 
 import ulaval.glo2003.app.domain.Date;
-import ulaval.glo2003.app.domain.Email;
-import ulaval.glo2003.app.domain.PhoneNumber;
+import ulaval.glo2003.common.Email;
+import ulaval.glo2003.common.PhoneNumber;
 
 public class RegisterSellerDto {
 

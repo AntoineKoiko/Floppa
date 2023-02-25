@@ -10,8 +10,8 @@ public class SellerDtoMapper {
       seller.getId(),
       seller.getName(),
       seller.getBirthdate(),
-      seller.getEmail().getEmail(),
-      seller.getPhoneNumber().getNumber(),
+      seller.getEmail().toString(),
+      seller.getPhoneNumber().toString(),
       seller.getBio(),
       seller.getCreatedAt(),
       products
