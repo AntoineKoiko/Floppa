@@ -5,6 +5,7 @@ import java.util.UUID;
 
 public interface ProductRepository {
   public void save(Product product);
+  public void save(Offer offer);
 
   public List<Product> fetchAll();
 

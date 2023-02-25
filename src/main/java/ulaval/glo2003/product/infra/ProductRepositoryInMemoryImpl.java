@@ -4,24 +4,29 @@ import java.util.Collections;
 import java.util.List;
 import java.util.UUID;
 import java.util.stream.Collectors;
-import ulaval.glo2003.product.domain.Product;
-import ulaval.glo2003.product.domain.ProductDto;
-import ulaval.glo2003.product.domain.ProductDtoMapper;
-import ulaval.glo2003.product.domain.ProductRepository;
+
+import ulaval.glo2003.product.domain.*;
 
 public class ProductRepositoryInMemoryImpl implements ProductRepository {
 
   private final List<Product> products;
+  private final List<Offer> offers;
   private final ProductDtoMapper productDtoMapper;
 
-  public ProductRepositoryInMemoryImpl(List<Product> products) {
+  public ProductRepositoryInMemoryImpl(List<Product> products, List<Offer> offers) {
     this.products = products;
+    this.offers = offers;
     this.productDtoMapper = new ProductDtoMapper();
   }
 
   @Override
   public void save(Product product) {
     products.add(product);
+  }
+
+  @Override
+  public void save(Offer offer) {
+    offers.add(offer);
   }
 
   @Override

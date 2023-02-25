@@ -13,8 +13,19 @@ public class OfferFactory {
     UUID productID,
     String buyerUserName
   ) {
-    DateTime createdat = new DateTime(new Date().toString());
-    return new Offer(message, amount, productID, buyerUserName, createdat);
+    DateTime createDate = new DateTime(new Date().toString());
+    return new Offer(message, amount, productID, buyerUserName, createDate);
   }
   //TODO : Public Offer CreateOffer(OfferDto OfferDto)
+  public Offer CreateOffer(CreateOfferDto createOfferDto) {
+    DateTime createDate = new DateTime(new Date().toString());
+
+    return new Offer(
+      createOfferDto.message,
+      createOfferDto.amount,
+      createOfferDto.productId,
+      createOfferDto.buyerUserName,
+      createDate
+    );
+  }
 }

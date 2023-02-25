@@ -11,6 +11,8 @@ import ulaval.glo2003.app.exceptions.*;
 import ulaval.glo2003.product.api.OfferAssembler;
 import ulaval.glo2003.product.api.ProductAssembler;
 import ulaval.glo2003.product.api.ProductResource;
+import ulaval.glo2003.product.domain.OfferFactory;
+import ulaval.glo2003.product.service.OfferService;
 import ulaval.glo2003.product.domain.ProductFactory;
 import ulaval.glo2003.product.domain.ProductRepository;
 import ulaval.glo2003.product.infra.ProductRepositoryInMemoryImpl;
@@ -45,10 +47,11 @@ public class Main {
     return sellerResource;
   }
 
-  private static ProductResource setupProductResource(ProductService productService) {
+  private static ProductResource setupProductResource(ProductService productService, OfferService offerService) {
     ProductAssembler productAssembler = new ProductAssembler();
     OfferAssembler offerAssembler = new OfferAssembler();
-    return new ProductResource(offerAssembler, productAssembler, productService);
+
+    return new ProductResource(offerAssembler, productAssembler, productService, offerService);
   }
 
   public static void main(String[] args) throws IOException {
@@ -69,6 +72,7 @@ public class Main {
 
     ProductFactory productFactory = new ProductFactory();
     ProductRepository productRepository = new ProductRepositoryInMemoryImpl(
+      new ArrayList<>(),
       new ArrayList<>()
     );
     SellerRepository sellerRepository = new SellerRepositoryInMemoryImpl(
@@ -81,8 +85,11 @@ public class Main {
       productFactory
     );
 
+    OfferFactory offerFactory = new OfferFactory();
+    OfferService offerService = new OfferService(productRepository, offerFactory);
+
     SellerResource sellerResource = setupSellerResource(sellerRepository, productService);
-    ProductResource productResource = setupProductResource(productService);
+    ProductResource productResource = setupProductResource(productService, offerService);
 
     resourceConfig.register(appResource);
     resourceConfig.register(productResource);
