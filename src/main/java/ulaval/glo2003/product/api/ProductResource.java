@@ -60,7 +60,8 @@ public class ProductResource {
     CreateOfferRequest createOfferRequest,
     @PathParam("productId") UUID productId,
     @HeaderParam("X-Buyer-Username") String buyerUsername
-  ) throws InvalidParameterException, ItemNotFoundException, NotPermittedException {
+  )
+    throws InvalidParameterException, ItemNotFoundException, NotPermittedException, MissingParameterException {
     CreateOfferDto createOfferDto = offerAssembler.toDto(
       createOfferRequest,
       buyerUsername,

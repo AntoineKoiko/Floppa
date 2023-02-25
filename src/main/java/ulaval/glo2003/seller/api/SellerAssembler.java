@@ -1,8 +1,9 @@
 package ulaval.glo2003.seller.api;
 
+import java.time.LocalDate;
+import java.time.Period;
 import java.util.List;
 import java.util.stream.Collectors;
-import ulaval.glo2003.app.domain.Date;
 import ulaval.glo2003.app.exceptions.InvalidParameterException;
 import ulaval.glo2003.app.exceptions.MissingParameterException;
 import ulaval.glo2003.common.Email;
@@ -13,17 +14,31 @@ import ulaval.glo2003.seller.domain.Seller;
 
 public class SellerAssembler {
 
+  private static final int MINIMAL_AGE = 18;
+
   public RegisterSellerDto toDto(RegisterSellerRequest registerSellerRequest)
     throws InvalidParameterException, MissingParameterException {
-    String name = FieldValidationUtil.validateName(registerSellerRequest.name);
-    String bio = FieldValidationUtil.validateBio(registerSellerRequest.bio);
+    String name = FieldValidationUtil.validateNotEmptyNotNullString(
+      registerSellerRequest.name,
+      "name"
+    );
+    String bio = FieldValidationUtil.validateNotEmptyNotNullString(
+      registerSellerRequest.bio,
+      "bio"
+    );
     Email email = new Email(
-      FieldValidationUtil.validateNotEmptyNotNullString(registerSellerRequest.email)
+      FieldValidationUtil.validateNotEmptyNotNullString(
+        registerSellerRequest.email,
+        "email"
+      )
     );
     PhoneNumber phoneNumber = new PhoneNumber(
-      FieldValidationUtil.validateNotEmptyNotNullString(registerSellerRequest.phoneNumber)
+      FieldValidationUtil.validateNotEmptyNotNullString(
+        registerSellerRequest.phoneNumber,
+        "phoneNumber"
+      )
     );
-    Date birthDate = FieldValidationUtil.validateBirthDate(
+    LocalDate birthDate = FieldValidationUtil.validateDate(
       registerSellerRequest.birthdate
     );
 
@@ -32,6 +47,12 @@ public class SellerAssembler {
     }
     if (!phoneNumber.isValid()) {
       throw new InvalidParameterException("Invalid phoneNumber");
+    }
+
+    LocalDate now = LocalDate.now();
+    int age = Period.between(birthDate, now).getYears();
+    if (age < MINIMAL_AGE) {
+      throw new InvalidParameterException("Seller less than 18 years old.");
     }
 
     return new RegisterSellerDto(name, birthDate, email, phoneNumber, bio);

@@ -1,8 +1,8 @@
 package ulaval.glo2003.seller.domain;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.UUID;
-import ulaval.glo2003.app.domain.Date;
 import ulaval.glo2003.app.domain.DateTime;
 import ulaval.glo2003.product.domain.ProductDto;
 
@@ -10,7 +10,7 @@ public class FetchSellerDto {
 
   private final UUID id;
   private String name;
-  private Date birthdate;
+  private LocalDate birthdate;
   //TODO: use generic type Email
   private String email;
   //TODO: use generic type PhoneNumber
@@ -22,7 +22,7 @@ public class FetchSellerDto {
   public FetchSellerDto(
     UUID id,
     String name,
-    Date birthdate,
+    LocalDate birthdate,
     String email,
     String phoneNumber,
     String bio,
@@ -51,11 +51,11 @@ public class FetchSellerDto {
     this.name = name;
   }
 
-  public Date getBirthdate() {
+  public LocalDate getBirthdate() {
     return birthdate;
   }
 
-  public void setBirthdate(Date birthdate) {
+  public void setBirthdate(LocalDate birthdate) {
     this.birthdate = birthdate;
   }
 
