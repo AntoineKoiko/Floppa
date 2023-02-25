@@ -1,14 +1,14 @@
 package ulaval.glo2003.seller.api;
 
+import java.time.LocalDate;
 import java.util.UUID;
-import ulaval.glo2003.app.domain.Date;
 import ulaval.glo2003.app.domain.DateTime;
 
 public class SellerResponseDto {
 
   public final UUID id;
   public String name;
-  public Date birthdate;
+  public LocalDate birthdate;
   //TODO: use generic type Email
   public String email;
   //TODO: use generic type PhoneNumber
@@ -19,7 +19,7 @@ public class SellerResponseDto {
   public SellerResponseDto(
     UUID id,
     String name,
-    Date birthdate,
+    LocalDate birthdate,
     String email,
     String phoneNumber,
     String bio,

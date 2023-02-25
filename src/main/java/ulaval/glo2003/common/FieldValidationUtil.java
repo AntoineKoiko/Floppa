@@ -1,19 +1,14 @@
 package ulaval.glo2003.common;
 
 import java.time.LocalDate;
-import java.time.Period;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
 import java.util.Optional;
-import ulaval.glo2003.app.domain.Date;
 import ulaval.glo2003.app.exceptions.InvalidParameterException;
 import ulaval.glo2003.app.exceptions.MissingParameterException;
 import ulaval.glo2003.product.domain.ProductCategory;
 
 public class FieldValidationUtil {
-
-  private static final String DATE_PATTERN =
-    "^(19\\d{2}|20[0-9][0-9])-(0[1-9]|1[012])-(0[1-9]|[12][0-9]|3[01])$";
-
-  private static final int MINIMAL_AGE = 18;
 
   private FieldValidationUtil() {}
 
@@ -68,31 +63,14 @@ public class FieldValidationUtil {
     return validateNotEmptyNotNullString(value);
   }
 
-  public static Date validateBirthDate(String value)
-    throws InvalidParameterException, MissingParameterException {
-    Date date = validateDateFormat(value);
-    LocalDate birthdate = LocalDate.parse(value);
-    LocalDate now = LocalDate.now();
-    int age = Period.between(birthdate, now).getYears();
-    if (age < MINIMAL_AGE) {
-      throw new InvalidParameterException("Seller less than 18 years old.");
+  public static LocalDate validateDate(String value) throws InvalidParameterException {
+    String stringValidatedValue = validateNotEmptyNotNullString(value);
+
+    try {
+      return LocalDate.parse(stringValidatedValue, DateTimeFormatter.ISO_LOCAL_DATE);
+    } catch (DateTimeParseException e) {
+      throw new InvalidParameterException("Invalid date format");
     }
-    return date;
-  }
-
-  public static Date validateDateFormat(String value)
-    throws InvalidParameterException, MissingParameterException {
-    if (validateIsNull(value)) {
-      throw new MissingParameterException("Date missing");
-    }
-
-    String validateString = validateNotEmptyNotNullString(value);
-
-    if (!validateString.matches(DATE_PATTERN)) {
-      throw new InvalidParameterException("Not a date");
-    }
-
-    return new Date(validateString);
   }
 
   public static ProductCategory validateProductCategory(String value)

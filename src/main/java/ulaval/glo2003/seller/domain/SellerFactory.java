@@ -1,7 +1,7 @@
 package ulaval.glo2003.seller.domain;
 
+import java.time.LocalDate;
 import java.util.UUID;
-import ulaval.glo2003.app.domain.Date;
 import ulaval.glo2003.app.domain.DateTime;
 import ulaval.glo2003.common.Email;
 import ulaval.glo2003.common.PhoneNumber;
@@ -10,7 +10,7 @@ public class SellerFactory {
 
   public Seller createSeller(
     String name,
-    Date birthdate,
+    LocalDate birthdate,
     Email email,
     PhoneNumber phoneNumber,
     String bio
