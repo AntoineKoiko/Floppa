@@ -16,6 +16,6 @@ public class OfferService {
 
   public void saveOffer(CreateOfferDto createOfferDto) {
     Offer offer = offerFactory.CreateOffer(createOfferDto);
-    productRepository.save(offer);
+    productRepository.saveOffer(offer);
   }
 }

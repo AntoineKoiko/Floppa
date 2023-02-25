@@ -19,12 +19,12 @@ public class ProductRepositoryInMemoryImpl implements ProductRepository {
   }
 
   @Override
-  public void save(Product product) {
+  public void saveProduct(Product product) {
     products.add(product);
   }
 
   @Override
-  public void save(Offer offer) {
+  public void saveOffer(Offer offer) {
     offers.add(offer);
   }
 
