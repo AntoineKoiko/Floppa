@@ -18,13 +18,25 @@ public class SellerAssembler {
 
   public RegisterSellerDto toDto(RegisterSellerRequest registerSellerRequest)
     throws InvalidParameterException, MissingParameterException {
-    String name = FieldValidationUtil.validateName(registerSellerRequest.name);
-    String bio = FieldValidationUtil.validateBio(registerSellerRequest.bio);
+    String name = FieldValidationUtil.validateNotEmptyNotNullString(
+      registerSellerRequest.name,
+      "name"
+    );
+    String bio = FieldValidationUtil.validateNotEmptyNotNullString(
+      registerSellerRequest.bio,
+      "bio"
+    );
     Email email = new Email(
-      FieldValidationUtil.validateNotEmptyNotNullString(registerSellerRequest.email)
+      FieldValidationUtil.validateNotEmptyNotNullString(
+        registerSellerRequest.email,
+        "email"
+      )
     );
     PhoneNumber phoneNumber = new PhoneNumber(
-      FieldValidationUtil.validateNotEmptyNotNullString(registerSellerRequest.phoneNumber)
+      FieldValidationUtil.validateNotEmptyNotNullString(
+        registerSellerRequest.phoneNumber,
+        "phoneNumber"
+      )
     );
     LocalDate birthDate = FieldValidationUtil.validateDate(
       registerSellerRequest.birthdate

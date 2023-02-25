@@ -12,12 +12,16 @@ public class FieldValidationUtil {
 
   private FieldValidationUtil() {}
 
-  public static String validateNotEmptyNotNullString(String value)
-    throws InvalidParameterException {
+  public static String validateNotEmptyNotNullString(String value, String fieldName)
+    throws MissingParameterException {
     return Optional
       .ofNullable(value)
       .filter(v -> !v.isBlank())
-      .orElseThrow(() -> new InvalidParameterException("Empty value"));
+      .orElseThrow(() ->
+        new MissingParameterException(
+          String.format("field '%s' is empty or null. Update your request.", fieldName)
+        )
+      );
   }
 
   public static void validateNotNull(Object value, String fieldName)
@@ -27,44 +31,9 @@ public class FieldValidationUtil {
     }
   }
 
-  public static String validateTitle(String value)
-    throws MissingParameterException, InvalidParameterException {
-    if (validateIsNull(value)) {
-      throw new MissingParameterException("Title missing");
-    }
-
-    return validateNotEmptyNotNullString(value);
-  }
-
-  public static String validateDescription(String value)
-    throws MissingParameterException, InvalidParameterException {
-    if (validateIsNull(value)) {
-      throw new MissingParameterException("Description missing");
-    }
-
-    return validateNotEmptyNotNullString(value);
-  }
-
-  public static String validateName(String value)
-    throws MissingParameterException, InvalidParameterException {
-    if (validateIsNull(value)) {
-      throw new MissingParameterException("Name missing");
-    }
-
-    return validateNotEmptyNotNullString(value);
-  }
-
-  public static String validateBio(String value)
-    throws MissingParameterException, InvalidParameterException {
-    if (validateIsNull(value)) {
-      throw new MissingParameterException("Bio missing");
-    }
-
-    return validateNotEmptyNotNullString(value);
-  }
-
-  public static LocalDate validateDate(String value) throws InvalidParameterException {
-    String stringValidatedValue = validateNotEmptyNotNullString(value);
+  public static LocalDate validateDate(String value)
+    throws InvalidParameterException, MissingParameterException {
+    String stringValidatedValue = validateNotEmptyNotNullString(value, "date");
 
     try {
       return LocalDate.parse(stringValidatedValue, DateTimeFormatter.ISO_LOCAL_DATE);
@@ -79,7 +48,7 @@ public class FieldValidationUtil {
       throw new MissingParameterException("Product category missing");
     }
 
-    String validateString = validateNotEmptyNotNullString(value);
+    String validateString = validateNotEmptyNotNullString(value, "product category");
 
     if (!ProductCategory.isProductCategory(validateString)) {
       throw new InvalidParameterException("Invalid product category");
