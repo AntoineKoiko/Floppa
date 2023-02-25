@@ -1,6 +1,7 @@
 package ulaval.glo2003.seller.api;
 
 import java.time.LocalDate;
+import java.time.Period;
 import java.util.List;
 import java.util.stream.Collectors;
 import ulaval.glo2003.app.exceptions.InvalidParameterException;
@@ -13,6 +14,8 @@ import ulaval.glo2003.seller.domain.Seller;
 
 public class SellerAssembler {
 
+  private static final int MINIMAL_AGE = 18;
+
   public RegisterSellerDto toDto(RegisterSellerRequest registerSellerRequest)
     throws InvalidParameterException, MissingParameterException {
     String name = FieldValidationUtil.validateName(registerSellerRequest.name);
@@ -23,7 +26,7 @@ public class SellerAssembler {
     PhoneNumber phoneNumber = new PhoneNumber(
       FieldValidationUtil.validateNotEmptyNotNullString(registerSellerRequest.phoneNumber)
     );
-    LocalDate birthDate = FieldValidationUtil.validateBirthDate(
+    LocalDate birthDate = FieldValidationUtil.validateDate(
       registerSellerRequest.birthdate
     );
 
@@ -32,6 +35,12 @@ public class SellerAssembler {
     }
     if (!phoneNumber.isValid()) {
       throw new InvalidParameterException("Invalid phoneNumber");
+    }
+
+    LocalDate now = LocalDate.now();
+    int age = Period.between(birthDate, now).getYears();
+    if (age < MINIMAL_AGE) {
+      throw new InvalidParameterException("Seller less than 18 years old.");
     }
 
     return new RegisterSellerDto(name, birthDate, email, phoneNumber, bio);
