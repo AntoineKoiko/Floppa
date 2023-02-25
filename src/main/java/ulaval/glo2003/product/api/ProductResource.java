@@ -52,7 +52,7 @@ public class ProductResource {
     CreateOfferRequest createOfferRequest,
     @PathParam("productId") UUID productId,
     @HeaderParam("X-Buyer-Username") String buyerUsername
-  ) throws InvalidParameterException {
+  ) throws InvalidParameterException, MissingParameterException {
     offerAssembler.toDto(createOfferRequest, buyerUsername, productId);
     return Response.status(Response.Status.CREATED).build();
   }

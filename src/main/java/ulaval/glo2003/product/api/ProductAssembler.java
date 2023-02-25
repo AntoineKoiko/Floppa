@@ -14,9 +14,13 @@ public class ProductAssembler {
 
   public ProductDto toDto(ProductRequest productRequest, UUID sellerId)
     throws InvalidParameterException, MissingParameterException {
-    String title = FieldValidationUtil.validateTitle(productRequest.title);
-    String description = FieldValidationUtil.validateDescription(
-      productRequest.description
+    String title = FieldValidationUtil.validateNotEmptyNotNullString(
+      productRequest.title,
+      "title"
+    );
+    String description = FieldValidationUtil.validateNotEmptyNotNullString(
+      productRequest.description,
+      "description"
     );
     ProductCategory productCategory = FieldValidationUtil.validateProductCategory(
       productRequest.category
