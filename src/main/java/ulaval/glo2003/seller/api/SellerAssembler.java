@@ -1,8 +1,8 @@
 package ulaval.glo2003.seller.api;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.stream.Collectors;
-import ulaval.glo2003.app.domain.Date;
 import ulaval.glo2003.app.exceptions.InvalidParameterException;
 import ulaval.glo2003.app.exceptions.MissingParameterException;
 import ulaval.glo2003.common.Email;
@@ -23,7 +23,7 @@ public class SellerAssembler {
     PhoneNumber phoneNumber = new PhoneNumber(
       FieldValidationUtil.validateNotEmptyNotNullString(registerSellerRequest.phoneNumber)
     );
-    Date birthDate = FieldValidationUtil.validateBirthDate(
+    LocalDate birthDate = FieldValidationUtil.validateBirthDate(
       registerSellerRequest.birthdate
     );
 

@@ -1,20 +1,20 @@
 package ulaval.glo2003.seller.domain;
 
-import ulaval.glo2003.app.domain.Date;
+import java.time.LocalDate;
 import ulaval.glo2003.common.Email;
 import ulaval.glo2003.common.PhoneNumber;
 
 public class RegisterSellerDto {
 
   private String name;
-  private Date birthdate;
+  private LocalDate birthdate;
   private Email email;
   private PhoneNumber phoneNumber;
   private String bio;
 
   public RegisterSellerDto(
     String name,
-    Date birthdate,
+    LocalDate birthdate,
     Email email,
     PhoneNumber phoneNumber,
     String bio
@@ -34,11 +34,11 @@ public class RegisterSellerDto {
     this.name = name;
   }
 
-  public Date getBirthdate() {
+  public LocalDate getBirthdate() {
     return birthdate;
   }
 
-  public void setBirthdate(Date birthdate) {
+  public void setBirthdate(LocalDate birthdate) {
     this.birthdate = birthdate;
   }
 

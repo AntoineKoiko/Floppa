@@ -3,7 +3,6 @@ package ulaval.glo2003.common;
 import java.time.LocalDate;
 import java.time.Period;
 import java.util.Optional;
-import ulaval.glo2003.app.domain.Date;
 import ulaval.glo2003.app.exceptions.InvalidParameterException;
 import ulaval.glo2003.app.exceptions.MissingParameterException;
 import ulaval.glo2003.product.domain.ProductCategory;
@@ -68,19 +67,19 @@ public class FieldValidationUtil {
     return validateNotEmptyNotNullString(value);
   }
 
-  public static Date validateBirthDate(String value)
+  public static LocalDate validateBirthDate(String value)
     throws InvalidParameterException, MissingParameterException {
-    Date date = validateDateFormat(value);
+    validateNotEmptyNotNullString(value);
     LocalDate birthdate = LocalDate.parse(value);
     LocalDate now = LocalDate.now();
     int age = Period.between(birthdate, now).getYears();
     if (age < MINIMAL_AGE) {
       throw new InvalidParameterException("Seller less than 18 years old.");
     }
-    return date;
+    return birthdate;
   }
 
-  public static Date validateDateFormat(String value)
+  public static LocalDate validateDateFormat(String value)
     throws InvalidParameterException, MissingParameterException {
     if (validateIsNull(value)) {
       throw new MissingParameterException("Date missing");
@@ -92,7 +91,7 @@ public class FieldValidationUtil {
       throw new InvalidParameterException("Not a date");
     }
 
-    return new Date(validateString);
+    return LocalDate.parse(validateString);
   }
 
   public static ProductCategory validateProductCategory(String value)
