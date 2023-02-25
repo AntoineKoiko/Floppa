@@ -9,9 +9,9 @@ import ulaval.glo2003.app.exceptions.InvalidParameterException;
 import ulaval.glo2003.app.exceptions.ItemNotFoundException;
 import ulaval.glo2003.app.exceptions.MissingParameterException;
 import ulaval.glo2003.product.domain.CreateOfferDto;
-import ulaval.glo2003.product.service.OfferService;
 import ulaval.glo2003.product.domain.ProductDto;
 import ulaval.glo2003.product.domain.SearchProductFilterDto;
+import ulaval.glo2003.product.service.OfferService;
 import ulaval.glo2003.product.service.ProductService;
 
 @Path("/products")
@@ -58,8 +58,11 @@ public class ProductResource {
     @PathParam("productId") UUID productId,
     @HeaderParam("X-Buyer-Username") String buyerUsername
   ) throws InvalidParameterException {
-
-    CreateOfferDto createOfferDto = offerAssembler.toDto(createOfferRequest, buyerUsername, productId);
+    CreateOfferDto createOfferDto = offerAssembler.toDto(
+      createOfferRequest,
+      buyerUsername,
+      productId
+    );
     offerService.saveOffer(createOfferDto);
     return Response.status(Response.Status.CREATED).build();
   }
