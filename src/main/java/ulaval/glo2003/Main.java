@@ -12,10 +12,10 @@ import ulaval.glo2003.product.api.OfferAssembler;
 import ulaval.glo2003.product.api.ProductAssembler;
 import ulaval.glo2003.product.api.ProductResource;
 import ulaval.glo2003.product.domain.OfferFactory;
-import ulaval.glo2003.product.service.OfferService;
 import ulaval.glo2003.product.domain.ProductFactory;
 import ulaval.glo2003.product.domain.ProductRepository;
 import ulaval.glo2003.product.infra.ProductRepositoryInMemoryImpl;
+import ulaval.glo2003.product.service.OfferService;
 import ulaval.glo2003.product.service.ProductService;
 import ulaval.glo2003.seller.api.SellerAssembler;
 import ulaval.glo2003.seller.api.SellerResource;
@@ -47,11 +47,19 @@ public class Main {
     return sellerResource;
   }
 
-  private static ProductResource setupProductResource(ProductService productService, OfferService offerService) {
+  private static ProductResource setupProductResource(
+    ProductService productService,
+    OfferService offerService
+  ) {
     ProductAssembler productAssembler = new ProductAssembler();
     OfferAssembler offerAssembler = new OfferAssembler();
 
-    return new ProductResource(offerAssembler, productAssembler, productService, offerService);
+    return new ProductResource(
+      offerAssembler,
+      productAssembler,
+      productService,
+      offerService
+    );
   }
 
   public static void main(String[] args) throws IOException {

@@ -16,6 +16,7 @@ public class OfferFactory {
     DateTime createDate = new DateTime(new Date().toString());
     return new Offer(message, amount, productID, buyerUserName, createDate);
   }
+
   //TODO : Public Offer CreateOffer(OfferDto OfferDto)
   public Offer CreateOffer(CreateOfferDto createOfferDto) {
     DateTime createDate = new DateTime(new Date().toString());
