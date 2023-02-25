@@ -8,6 +8,7 @@ import ulaval.glo2003.product.domain.ProductRepository;
 public class OfferService {
     private final ProductRepository productRepository;
     private final OfferFactory offerFactory;
+
     public OfferService(ProductRepository productRepository, OfferFactory offerFactory) {
         this.productRepository = productRepository;
         this.offerFactory = offerFactory;
