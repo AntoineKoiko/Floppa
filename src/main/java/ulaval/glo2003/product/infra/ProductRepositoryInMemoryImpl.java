@@ -4,7 +4,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.UUID;
 import java.util.stream.Collectors;
-import ulaval.glo2003.app.domain.Amount;
+import ulaval.glo2003.common.Amount;
 import ulaval.glo2003.product.domain.*;
 
 public class ProductRepositoryInMemoryImpl implements ProductRepository {
@@ -103,14 +103,14 @@ public class ProductRepositoryInMemoryImpl implements ProductRepository {
   private List<Product> filterByMinPrice(List<Product> products, Amount minPrice) {
     return products
       .stream()
-      .filter(product -> product.getSuggestedPrice().getAmount() >= minPrice.getAmount())
+      .filter(product -> product.getSuggestedPrice().greaterThanOrEq(minPrice))
       .collect(Collectors.toList());
   }
 
   private List<Product> filterByMaxPrice(List<Product> products, Amount maxPrice) {
     return products
       .stream()
-      .filter(product -> product.getSuggestedPrice().getAmount() <= maxPrice.getAmount())
+      .filter(product -> !product.getSuggestedPrice().greaterThan(maxPrice))
       .collect(Collectors.toList());
   }
 }
