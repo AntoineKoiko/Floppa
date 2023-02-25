@@ -4,6 +4,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.UUID;
 import java.util.stream.Collectors;
+import ulaval.glo2003.app.exceptions.ItemNotFoundException;
 import ulaval.glo2003.common.Amount;
 import ulaval.glo2003.product.domain.*;
 
@@ -28,12 +29,12 @@ public class ProductRepositoryInMemoryImpl implements ProductRepository {
   }
 
   @Override
-  public Product findById(UUID id) {
+  public Product findById(UUID id) throws ItemNotFoundException {
     return products
       .stream()
       .filter(product -> product.getId().equals(id))
       .findFirst()
-      .orElseThrow(() -> new RuntimeException("Unknown product"));
+      .orElseThrow(() -> new ItemNotFoundException("Unknown product"));
   }
 
   @Override
@@ -42,6 +43,7 @@ public class ProductRepositoryInMemoryImpl implements ProductRepository {
       .stream()
       .filter(product -> product.getSellerId().equals(sellerId))
       .collect(Collectors.toList());
+
     if (sellerProducts.isEmpty()) {
       sellerProducts = Collections.emptyList();
     }

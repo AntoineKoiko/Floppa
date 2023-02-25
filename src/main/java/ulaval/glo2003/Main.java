@@ -8,7 +8,11 @@ import org.glassfish.jersey.grizzly2.httpserver.GrizzlyHttpServerFactory;
 import org.glassfish.jersey.server.ResourceConfig;
 import ulaval.glo2003.app.api.AppResource;
 import ulaval.glo2003.app.exceptions.*;
-import ulaval.glo2003.product.api.OfferAssembler;
+import ulaval.glo2003.offer.api.OfferAssembler;
+import ulaval.glo2003.offer.domain.OfferFactory;
+import ulaval.glo2003.offer.domain.OfferRepository;
+import ulaval.glo2003.offer.infra.OfferRepositoryInMemoryImpl;
+import ulaval.glo2003.offer.service.OfferService;
 import ulaval.glo2003.product.api.ProductAssembler;
 import ulaval.glo2003.product.api.ProductResource;
 import ulaval.glo2003.product.domain.ProductFactory;
@@ -45,10 +49,19 @@ public class Main {
     return sellerResource;
   }
 
-  private static ProductResource setupProductResource(ProductService productService) {
+  private static ProductResource setupProductResource(
+    ProductService productService,
+    OfferService offerService
+  ) {
     ProductAssembler productAssembler = new ProductAssembler();
     OfferAssembler offerAssembler = new OfferAssembler();
-    return new ProductResource(offerAssembler, productAssembler, productService);
+
+    return new ProductResource(
+      offerAssembler,
+      productAssembler,
+      productService,
+      offerService
+    );
   }
 
   public static void main(String[] args) throws IOException {
@@ -81,8 +94,16 @@ public class Main {
       productFactory
     );
 
+    OfferRepository offerRepository = new OfferRepositoryInMemoryImpl(new ArrayList<>());
+    OfferFactory offerFactory = new OfferFactory();
+    OfferService offerService = new OfferService(
+      productRepository,
+      offerRepository,
+      offerFactory
+    );
+
     SellerResource sellerResource = setupSellerResource(sellerRepository, productService);
-    ProductResource productResource = setupProductResource(productService);
+    ProductResource productResource = setupProductResource(productService, offerService);
 
     resourceConfig.register(appResource);
     resourceConfig.register(productResource);
