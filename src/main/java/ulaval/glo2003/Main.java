@@ -8,14 +8,16 @@ import org.glassfish.jersey.grizzly2.httpserver.GrizzlyHttpServerFactory;
 import org.glassfish.jersey.server.ResourceConfig;
 import ulaval.glo2003.app.api.AppResource;
 import ulaval.glo2003.app.exceptions.*;
-import ulaval.glo2003.product.api.OfferAssembler;
+import ulaval.glo2003.offer.api.OfferAssembler;
+import ulaval.glo2003.offer.domain.OfferFactory;
+import ulaval.glo2003.offer.domain.OfferRepository;
+import ulaval.glo2003.offer.infra.OfferRepositoryInMemoryImpl;
+import ulaval.glo2003.offer.service.OfferService;
 import ulaval.glo2003.product.api.ProductAssembler;
 import ulaval.glo2003.product.api.ProductResource;
-import ulaval.glo2003.product.domain.OfferFactory;
 import ulaval.glo2003.product.domain.ProductFactory;
 import ulaval.glo2003.product.domain.ProductRepository;
 import ulaval.glo2003.product.infra.ProductRepositoryInMemoryImpl;
-import ulaval.glo2003.product.service.OfferService;
 import ulaval.glo2003.product.service.ProductService;
 import ulaval.glo2003.seller.api.SellerAssembler;
 import ulaval.glo2003.seller.api.SellerResource;
@@ -80,7 +82,6 @@ public class Main {
 
     ProductFactory productFactory = new ProductFactory();
     ProductRepository productRepository = new ProductRepositoryInMemoryImpl(
-      new ArrayList<>(),
       new ArrayList<>()
     );
     SellerRepository sellerRepository = new SellerRepositoryInMemoryImpl(
@@ -93,8 +94,13 @@ public class Main {
       productFactory
     );
 
+    OfferRepository offerRepository = new OfferRepositoryInMemoryImpl(new ArrayList<>());
     OfferFactory offerFactory = new OfferFactory();
-    OfferService offerService = new OfferService(productRepository, offerFactory);
+    OfferService offerService = new OfferService(
+      productRepository,
+      offerRepository,
+      offerFactory
+    );
 
     SellerResource sellerResource = setupSellerResource(sellerRepository, productService);
     ProductResource productResource = setupProductResource(productService, offerService);

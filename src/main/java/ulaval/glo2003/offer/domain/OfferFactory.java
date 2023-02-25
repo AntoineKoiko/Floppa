@@ -1,9 +1,10 @@
-package ulaval.glo2003.product.domain;
+package ulaval.glo2003.offer.domain;
 
 import java.util.Date;
 import java.util.UUID;
 import ulaval.glo2003.app.domain.DateTime;
 import ulaval.glo2003.common.Amount;
+import ulaval.glo2003.product.domain.CreateOfferDto;
 
 public class OfferFactory {
 

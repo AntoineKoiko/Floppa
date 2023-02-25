@@ -12,6 +12,7 @@ public class MissingParameterExceptionMapper
     MissingParameterErrorResponse missingParameterErrorResponse = new MissingParameterErrorResponse(
       exception.getMessage()
     );
+
     return Response.status(400).entity(missingParameterErrorResponse).build();
   }
 }

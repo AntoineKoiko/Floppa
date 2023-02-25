@@ -8,10 +8,12 @@ import java.util.UUID;
 import ulaval.glo2003.app.exceptions.InvalidParameterException;
 import ulaval.glo2003.app.exceptions.ItemNotFoundException;
 import ulaval.glo2003.app.exceptions.MissingParameterException;
+import ulaval.glo2003.app.exceptions.NotPermittedException;
+import ulaval.glo2003.offer.api.OfferAssembler;
+import ulaval.glo2003.offer.service.OfferService;
 import ulaval.glo2003.product.domain.CreateOfferDto;
 import ulaval.glo2003.product.domain.ProductDto;
 import ulaval.glo2003.product.domain.SearchProductFilterDto;
-import ulaval.glo2003.product.service.OfferService;
 import ulaval.glo2003.product.service.ProductService;
 
 @Path("/products")
@@ -44,6 +46,7 @@ public class ProductResource {
     ProductDto productDto = productAssembler.toDto(productRequest, sellerId);
     UUID productId = productService.saveProduct(productDto);
     String productLocation = String.format("products/%s", productId.toString());
+
     return Response
       .status(Response.Status.CREATED)
       .header("Location", productLocation)
@@ -57,13 +60,15 @@ public class ProductResource {
     CreateOfferRequest createOfferRequest,
     @PathParam("productId") UUID productId,
     @HeaderParam("X-Buyer-Username") String buyerUsername
-  ) throws InvalidParameterException {
+  ) throws InvalidParameterException, ItemNotFoundException, NotPermittedException {
     CreateOfferDto createOfferDto = offerAssembler.toDto(
       createOfferRequest,
       buyerUsername,
       productId
     );
+
     offerService.saveOffer(createOfferDto);
+
     return Response.status(Response.Status.CREATED).build();
   }
 
@@ -84,6 +89,7 @@ public class ProductResource {
       minPrice,
       maxPrice
     );
+
     return Response.status(Response.Status.OK).build();
   }
 }

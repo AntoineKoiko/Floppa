@@ -29,7 +29,7 @@ public class ProductService {
     sellerRepository.findById(productDto.getSellerId());
     Product product = productFactory.createProduct(productDto);
 
-    productRepository.saveProduct(product);
+    productRepository.save(product);
     return product.getId();
   }
 
