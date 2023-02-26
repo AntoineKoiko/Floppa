@@ -2,6 +2,7 @@ package ulaval.glo2003.offer.infra;
 
 import java.util.List;
 import java.util.UUID;
+import java.util.stream.Collectors;
 import ulaval.glo2003.app.exceptions.ItemNotFoundException;
 import ulaval.glo2003.app.exceptions.NotPermittedException;
 import ulaval.glo2003.offer.domain.Offer;
@@ -29,6 +30,14 @@ public class OfferRepositoryInMemoryImpl implements OfferRepository {
       .orElseThrow(() ->
         new ItemNotFoundException("Offer is not linked to an existing product")
       );
+  }
+
+  @Override
+  public List<Offer> findOffersByProductId(UUID productId) {
+    return offers
+      .stream()
+      .filter(offer -> offer.getProductId().equals(productId))
+      .collect(Collectors.toList());
   }
 
   @Override

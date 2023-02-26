@@ -87,14 +87,15 @@ public class Main {
     SellerRepository sellerRepository = new SellerRepositoryInMemoryImpl(
       new ArrayList<>()
     );
+    OfferRepository offerRepository = new OfferRepositoryInMemoryImpl(new ArrayList<>());
 
     ProductService productService = new ProductService(
       productRepository,
       sellerRepository,
-      productFactory
+      productFactory,
+      offerRepository
     );
 
-    OfferRepository offerRepository = new OfferRepositoryInMemoryImpl(new ArrayList<>());
     OfferFactory offerFactory = new OfferFactory();
     OfferService offerService = new OfferService(
       productRepository,

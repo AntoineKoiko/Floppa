@@ -10,5 +10,7 @@ public interface OfferRepository {
 
   public Offer findByProductId(UUID productId) throws ItemNotFoundException;
 
+  public List<Offer> findOffersByProductId(UUID productId);
+
   public Offer findByBuyerUsername(String buyerUsername) throws NotPermittedException;
 }
