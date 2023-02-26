@@ -38,7 +38,7 @@ public class OfferRepositoryInMemoryImpl implements OfferRepository {
       .filter(offer -> offer.getBuyerUserName().equals(buyerUsername))
       .findFirst()
       .orElseThrow(() ->
-        new NotPermittedException("User already made an offer for this product")
+        new NotPermittedException(String.format("User %s already made an offer for this product", buyerUsername))
       );
   }
 }
