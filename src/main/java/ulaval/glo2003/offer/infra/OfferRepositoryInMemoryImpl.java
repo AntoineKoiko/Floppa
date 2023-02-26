@@ -22,7 +22,7 @@ public class OfferRepositoryInMemoryImpl implements OfferRepository {
   }
 
   @Override
-  public Offer findByProductId(UUID productId) throws ItemNotFoundException {
+  public Offer findOfferByProductId(UUID productId) throws ItemNotFoundException {
     return offers
       .stream()
       .filter(offer -> offer.getProductId().equals(productId))

@@ -97,7 +97,7 @@ public class ProductResource {
   @Path("/{productId}")
   public Response getProduct(@PathParam("productId") UUID productId)
     throws ItemNotFoundException {
-    GetProductResponse productResponse = productService.fetchProduct(productId);
+    GetProductResponseDto productResponse = productService.fetchProduct(productId);
 
     return Response.status(Response.Status.OK).entity(productResponse).build();
   }

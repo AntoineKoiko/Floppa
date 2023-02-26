@@ -1,11 +1,11 @@
 package ulaval.glo2003.product.domain;
 
 import java.util.Date;
-import ulaval.glo2003.app.domain.DateTime;
+
 import ulaval.glo2003.common.Amount;
 import ulaval.glo2003.product.api.ProductOffersResponseDto;
 
-public class GetProductResponse {
+public class GetProductResponseDto {
 
   public String id;
   public Date createdAt;
@@ -16,7 +16,7 @@ public class GetProductResponse {
   public ProductSellerDto seller;
   public ProductOffersResponseDto offers;
 
-  public GetProductResponse(
+  public GetProductResponseDto(
     String id,
     Date createdAt,
     String title,

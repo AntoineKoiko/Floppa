@@ -43,7 +43,7 @@ public class ProductService {
     return productRepository.findBySeller(sellerId);
   }
 
-  public GetProductResponse fetchProduct(UUID productId) throws ItemNotFoundException {
+  public GetProductResponseDto fetchProduct(UUID productId) throws ItemNotFoundException {
     Product foundProduct = productRepository.findById(productId);
     Seller foundSeller = sellerRepository.findById(foundProduct.getSellerId());
     List<Offer> foundOffers = offerRepository.findOffersByProductId(productId);
@@ -58,7 +58,7 @@ public class ProductService {
       getOffersAvgAmount(foundOffers)
     );
 
-    return new GetProductResponse(
+    return new GetProductResponseDto(
       foundProduct.getId().toString(),
       foundProduct.getCreatedAt(),
       foundProduct.getTitle(),
