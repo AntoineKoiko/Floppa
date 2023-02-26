@@ -1,7 +1,6 @@
 package ulaval.glo2003.product.domain;
 
 import java.util.Date;
-
 import ulaval.glo2003.common.Amount;
 import ulaval.glo2003.product.api.ProductOffersResponseDto;
 
