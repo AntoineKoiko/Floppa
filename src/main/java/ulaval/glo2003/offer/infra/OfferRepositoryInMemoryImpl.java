@@ -41,13 +41,25 @@ public class OfferRepositoryInMemoryImpl implements OfferRepository {
   }
 
   @Override
-  public Offer findByBuyerUsername(String buyerUsername) throws NotPermittedException {
+  public Offer findByBuyerUsername(String buyerUsername) throws ItemNotFoundException {
     return offers
       .stream()
       .filter(offer -> offer.getBuyerUserName().equals(buyerUsername))
       .findFirst()
       .orElseThrow(() ->
-        new NotPermittedException("User already made an offer for this product")
+        new ItemNotFoundException(
+          String.format("%s has not made any offer", buyerUsername)
+        )
+      );
+  }
+
+  @Override
+  public boolean buyerAlreadyMadeAnOfferOnProduct(UUID productId, String buyerUsername) {
+    return offers
+      .stream()
+      .anyMatch(offer ->
+        offer.getProductId().equals(productId) &&
+        offer.getBuyerUserName().equals(buyerUsername)
       );
   }
 }

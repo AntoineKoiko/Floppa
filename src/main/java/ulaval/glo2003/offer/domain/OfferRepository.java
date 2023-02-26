@@ -12,5 +12,8 @@ public interface OfferRepository {
 
   public List<Offer> findOffersByProductId(UUID productId);
 
-  public Offer findByBuyerUsername(String buyerUsername) throws NotPermittedException;
+  public Offer findByBuyerUsername(String buyerUsername)
+    throws NotPermittedException, ItemNotFoundException;
+
+  public boolean buyerAlreadyMadeAnOfferOnProduct(UUID productId, String buyerUsername);
 }
