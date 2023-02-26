@@ -38,14 +38,12 @@ public class Main {
     SellerFactory sellerFactory = new SellerFactory();
 
     SellerDtoMapper sellerDtoMapper = new SellerDtoMapper();
-    ProductDtoMapper productDtoMapper = new ProductDtoMapper();
     SellerService sellerService = new SellerService(
       sellerRepository,
       offerRepository,
       sellerFactory,
       productService,
-      sellerDtoMapper,
-      productDtoMapper
+      sellerDtoMapper
     );
 
     SellerAssembler sellerAssembler = new SellerAssembler();

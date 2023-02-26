@@ -18,22 +18,19 @@ public class SellerService {
   private final SellerFactory sellerFactory;
   private final ProductService productService;
   private final SellerDtoMapper sellerDtoMapper;
-  private final ProductDtoMapper productDtoMapper;
 
   public SellerService(
     SellerRepository sellerRepository,
     OfferRepository offerRepository,
     SellerFactory sellerFactory,
     ProductService productService,
-    SellerDtoMapper sellerDtoMapper,
-    ProductDtoMapper productDtoMapper
+    SellerDtoMapper sellerDtoMapper
   ) {
     this.sellerRepository = sellerRepository;
     this.offerRepository = offerRepository;
     this.sellerFactory = sellerFactory;
     this.productService = productService;
     this.sellerDtoMapper = sellerDtoMapper;
-    this.productDtoMapper = productDtoMapper;
   }
 
   public UUID registerSeller(RegisterSellerDto registerSellerDto) {
