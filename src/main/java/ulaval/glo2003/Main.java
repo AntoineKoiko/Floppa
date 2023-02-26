@@ -15,6 +15,7 @@ import ulaval.glo2003.offer.infra.OfferRepositoryInMemoryImpl;
 import ulaval.glo2003.offer.service.OfferService;
 import ulaval.glo2003.product.api.ProductAssembler;
 import ulaval.glo2003.product.api.ProductResource;
+import ulaval.glo2003.product.domain.ProductDtoMapper;
 import ulaval.glo2003.product.domain.ProductFactory;
 import ulaval.glo2003.product.domain.ProductRepository;
 import ulaval.glo2003.product.infra.ProductRepositoryInMemoryImpl;
@@ -31,16 +32,20 @@ public class Main {
 
   private static SellerResource setupSellerResource(
     SellerRepository sellerRepository,
+    OfferRepository offerRepository,
     ProductService productService
   ) {
     SellerFactory sellerFactory = new SellerFactory();
 
     SellerDtoMapper sellerDtoMapper = new SellerDtoMapper();
+    ProductDtoMapper productDtoMapper = new ProductDtoMapper();
     SellerService sellerService = new SellerService(
       sellerRepository,
+      offerRepository,
       sellerFactory,
       productService,
-      sellerDtoMapper
+      sellerDtoMapper,
+      productDtoMapper
     );
 
     SellerAssembler sellerAssembler = new SellerAssembler();
@@ -89,11 +94,13 @@ public class Main {
     );
     OfferRepository offerRepository = new OfferRepositoryInMemoryImpl(new ArrayList<>());
 
+    ProductDtoMapper productDtoMapper = new ProductDtoMapper();
     ProductService productService = new ProductService(
       productRepository,
       sellerRepository,
       productFactory,
-      offerRepository
+      offerRepository,
+      productDtoMapper
     );
 
     OfferFactory offerFactory = new OfferFactory();
@@ -103,7 +110,11 @@ public class Main {
       offerFactory
     );
 
-    SellerResource sellerResource = setupSellerResource(sellerRepository, productService);
+    SellerResource sellerResource = setupSellerResource(
+      sellerRepository,
+      offerRepository,
+      productService
+    );
     ProductResource productResource = setupProductResource(productService, offerService);
 
     resourceConfig.register(appResource);

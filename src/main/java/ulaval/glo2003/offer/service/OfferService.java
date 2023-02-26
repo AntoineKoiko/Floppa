@@ -1,5 +1,7 @@
 package ulaval.glo2003.offer.service;
 
+import java.util.List;
+import java.util.UUID;
 import ulaval.glo2003.app.exceptions.InvalidParameterException;
 import ulaval.glo2003.app.exceptions.ItemNotFoundException;
 import ulaval.glo2003.app.exceptions.NotPermittedException;
