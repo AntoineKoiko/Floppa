@@ -44,9 +44,7 @@ public class FieldValidationUtil {
 
   public static ProductCategory validateProductCategory(String value)
     throws InvalidParameterException, MissingParameterException {
-    if (validateIsNull(value)) {
-      throw new MissingParameterException("Product category missing");
-    }
+    validateNotNull(value, "category");
 
     String validateString = validateNotEmptyNotNullString(value, "product category");
 
@@ -55,9 +53,5 @@ public class FieldValidationUtil {
     }
 
     return ProductCategory.getProductCategoryFromString(validateString);
-  }
-
-  private static boolean validateIsNull(Object value) {
-    return value == null;
   }
 }
