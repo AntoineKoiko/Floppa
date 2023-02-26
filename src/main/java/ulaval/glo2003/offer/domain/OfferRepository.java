@@ -8,7 +8,12 @@ import ulaval.glo2003.app.exceptions.NotPermittedException;
 public interface OfferRepository {
   public void save(Offer offer);
 
-  public Offer findByProductId(UUID productId) throws ItemNotFoundException;
+  public Offer findOfferByProductId(UUID productId) throws ItemNotFoundException;
 
-  public Offer findByBuyerUsername(String buyerUsername) throws NotPermittedException;
+  public List<Offer> findOffersByProductId(UUID productId);
+
+  public Offer findByBuyerUsername(String buyerUsername)
+    throws NotPermittedException, ItemNotFoundException;
+
+  public boolean buyerAlreadyMadeAnOfferOnProduct(UUID productId, String buyerUsername);
 }

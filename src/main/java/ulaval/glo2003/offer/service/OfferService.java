@@ -26,8 +26,21 @@ public class OfferService {
 
   public void saveOffer(CreateOfferDto createOfferDto)
     throws ItemNotFoundException, NotPermittedException, InvalidParameterException {
-    offerRepository.findByBuyerUsername(createOfferDto.buyerUserName);
     Product product = productRepository.findById(createOfferDto.productId);
+
+    if (
+      offerRepository.buyerAlreadyMadeAnOfferOnProduct(
+        createOfferDto.productId,
+        createOfferDto.buyerUserName
+      )
+    ) {
+      throw new NotPermittedException(
+        String.format(
+          "User %s already made an offer for this product",
+          createOfferDto.buyerUserName
+        )
+      );
+    }
 
     if (product.getSuggestedPrice().getValue() > createOfferDto.amount.getValue()) {
       throw new InvalidParameterException(
