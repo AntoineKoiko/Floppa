@@ -1,14 +1,8 @@
 package ulaval.glo2003.seller.api;
 
-<<<<<<< Updated upstream
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.UUID;
-=======
-import java.util.UUID;
-import ulaval.glo2003.app.domain.Date;
-import ulaval.glo2003.app.domain.DateTime;
->>>>>>> Stashed changes
 
 public class SellerResponseDto {
 
@@ -25,19 +19,11 @@ public class SellerResponseDto {
   public SellerResponseDto(
     UUID id,
     String name,
-<<<<<<< Updated upstream
     LocalDate birthdate,
     String email,
     String phoneNumber,
     String bio,
     LocalDateTime createdAt
-=======
-    Date birthdate,
-    String email,
-    String phoneNumber,
-    String bio,
-    DateTime createdAt
->>>>>>> Stashed changes
   ) {
     this.id = id;
     this.name = name;

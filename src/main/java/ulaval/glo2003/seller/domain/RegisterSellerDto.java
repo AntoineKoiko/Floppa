@@ -1,14 +1,8 @@
 package ulaval.glo2003.seller.domain;
 
-<<<<<<< Updated upstream
 import java.time.LocalDate;
 import ulaval.glo2003.common.Email;
 import ulaval.glo2003.common.PhoneNumber;
-=======
-import ulaval.glo2003.app.domain.Date;
-import ulaval.glo2003.app.domain.Email;
-import ulaval.glo2003.app.domain.PhoneNumber;
->>>>>>> Stashed changes
 
 public class RegisterSellerDto {
 

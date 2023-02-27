@@ -2,13 +2,10 @@ package ulaval.glo2003.offer.service;
 
 import java.util.List;
 import java.util.UUID;
-import ulaval.glo2003.app.exceptions.InvalidParameterException;
-import ulaval.glo2003.app.exceptions.ItemNotFoundException;
-import ulaval.glo2003.app.exceptions.NotPermittedException;
 import ulaval.glo2003.offer.domain.Offer;
 import ulaval.glo2003.offer.domain.OfferFactory;
 import ulaval.glo2003.offer.domain.OfferRepository;
-import ulaval.glo2003.product.domain.*;
+import ulaval.glo2003.product.domain.CreateOfferDto;
 
 public class OfferService {
 

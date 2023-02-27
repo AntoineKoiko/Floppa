@@ -1,12 +1,8 @@
 package ulaval.glo2003.product.domain;
 
-import java.util.Date;
-import java.util.UUID;
-<<<<<<< Updated upstream
+import java.util.*;
 import ulaval.glo2003.common.Amount;
-=======
-import ulaval.glo2003.app.domain.Amount;
->>>>>>> Stashed changes
+import ulaval.glo2003.offer.domain.Offer;
 
 public class Product {
 
@@ -17,6 +13,7 @@ public class Product {
   private ProductCategory category;
   private final Date createdAt;
   private final UUID sellerId;
+  private List<Offer> offers;
 
   public Product(
     UUID id,
@@ -34,6 +31,7 @@ public class Product {
     this.category = category;
     this.createdAt = createdAt;
     this.sellerId = sellerId;
+    this.offers = new ArrayList<>();
   }
 
   public String getTitle() {
@@ -78,5 +76,35 @@ public class Product {
 
   public UUID getId() {
     return id;
+  }
+
+  public List<Offer> getOffers() {
+    return offers;
+  }
+
+  public void setOffers(List<Offer> offers) {
+    this.offers = offers;
+  }
+
+  public int getNumberOfOffers() {
+    return offers.size();
+  }
+
+  public Optional<Amount> getOffersAvgAmount() {
+    Amount offerAvgAmount = null;
+
+    if (this.getNumberOfOffers() == 0) {
+      return Optional.empty();
+    }
+
+    double totalOffersAmount = offers
+      .stream()
+      .map(offer -> offer.getAmount().getValue())
+      .reduce(Double::sum)
+      .orElse(0.0);
+
+    double averageOffersAmount = totalOffersAmount / (double) offers.size();
+    offerAvgAmount = new Amount(averageOffersAmount);
+    return Optional.of(offerAvgAmount);
   }
 }

@@ -55,10 +55,12 @@ public class ProductService {
     Seller foundSeller = sellerRepository.findById(foundProduct.getSellerId());
     List<Offer> foundOffers = offerService.getProductOffers(productId);
 
+    foundProduct.setOffers(foundOffers);
+
     ProductSellerDto productSellerDto = productDtoMapper.productSellerToDto(foundSeller);
     ProductOffersResponseDto productOffersResponseDto = productDtoMapper.productOffersToDto(
-      foundOffers.size(),
-      getOffersAvgAmount(foundOffers)
+      foundProduct.getNumberOfOffers(),
+      foundProduct.getOffersAvgAmount()
     );
 
     return productDtoMapper.toProductResponseDto(
@@ -66,23 +68,6 @@ public class ProductService {
       productSellerDto,
       productOffersResponseDto
     );
-  }
-
-  public Optional<Amount> getOffersAvgAmount(List<Offer> offers) {
-    Amount offerAvgAmount = null;
-
-    if (!offers.isEmpty()) {
-      double totalOffersAmount = offers
-        .stream()
-        .map(offer -> offer.getAmount().getValue())
-        .reduce(Double::sum)
-        .orElse(0.0);
-
-      double averageOffersAmount = totalOffersAmount / (double) offers.size();
-      offerAvgAmount = new Amount(averageOffersAmount);
-    }
-
-    return Optional.ofNullable(offerAvgAmount);
   }
 
   public Optional<Amount> getOffersMinAmount(List<Offer> offers) {
@@ -123,12 +108,14 @@ public class ProductService {
       Seller foundSeller = sellerRepository.findById(product.getSellerId());
       List<Offer> foundOffers = offerService.getProductOffers(product.getId());
 
+      product.setOffers(foundOffers);
+
       ProductSellerDto productSellerDto = productDtoMapper.productSellerToDto(
         foundSeller
       );
       ProductOffersResponseDto productOffersResponseDto = productDtoMapper.productOffersToDto(
-        foundOffers.size(),
-        getOffersAvgAmount(foundOffers)
+        product.getNumberOfOffers(),
+        product.getOffersAvgAmount()
       );
       productResponseDtos.add(
         productDtoMapper.toProductResponseDto(

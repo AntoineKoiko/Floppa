@@ -1,17 +1,9 @@
 package ulaval.glo2003.seller.api;
 
-<<<<<<< Updated upstream
 import java.time.LocalDate;
 import java.time.Period;
 import java.util.List;
 import java.util.stream.Collectors;
-=======
-import java.util.List;
-import java.util.stream.Collectors;
-import ulaval.glo2003.app.domain.Date;
-import ulaval.glo2003.app.domain.Email;
-import ulaval.glo2003.app.domain.PhoneNumber;
->>>>>>> Stashed changes
 import ulaval.glo2003.app.exceptions.InvalidParameterException;
 import ulaval.glo2003.app.exceptions.MissingParameterException;
 import ulaval.glo2003.common.Email;
@@ -22,20 +14,7 @@ import ulaval.glo2003.seller.domain.Seller;
 
 public class SellerAssembler {
 
-<<<<<<< Updated upstream
   private static final int MINIMAL_AGE = 18;
-=======
-  public RegisterSellerDto toDto(RegisterSellerRequest registerSellerRequest)
-    throws InvalidParameterException {
-    //TODO: validate data here
-    Email email = FieldValidationUtil.validateEmail(registerSellerRequest.email);
-    PhoneNumber phoneNumber = FieldValidationUtil.validatePhoneNumber(
-      registerSellerRequest.phoneNumber
-    );
-    Date birthDate = FieldValidationUtil.validateBirthDate(
-      registerSellerRequest.birthdate
-    );
->>>>>>> Stashed changes
 
   public RegisterSellerDto toDto(RegisterSellerRequest registerSellerRequest)
     throws InvalidParameterException, MissingParameterException {

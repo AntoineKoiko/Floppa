@@ -13,7 +13,6 @@ import ulaval.glo2003.seller.domain.Seller;
 public class ProductAssembler {
 
   public ProductDto toDto(ProductRequest productRequest, UUID sellerId)
-<<<<<<< Updated upstream
     throws InvalidParameterException, MissingParameterException {
     String title = FieldValidationUtil.validateNotEmptyNotNullString(
       productRequest.title,
@@ -32,21 +31,6 @@ public class ProductAssembler {
     if (!suggestedPrice.greaterThanOrEq(new Amount(1))) {
       throw new InvalidParameterException("Field suggestedPrice must be 1$ or above");
     }
-=======
-    throws InvalidParameterException {
-    String title = FieldValidationUtil.validateNotEmptyNotNullString(
-      productRequest.title
-    );
-    String description = FieldValidationUtil.validateNotEmptyNotNullString(
-      productRequest.description
-    );
-    ProductCategory productCategory = FieldValidationUtil.validateProductCategory(
-      productRequest.category
-    );
-    Amount suggestedPrice = FieldValidationUtil.validateMinimumPrice(
-      productRequest.suggestedPrice
-    );
->>>>>>> Stashed changes
 
     return new ProductDto(title, description, suggestedPrice, productCategory, sellerId);
   }
