@@ -1,17 +1,17 @@
 package ulaval.glo2003.seller.domain;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.Date;
 import java.util.List;
 import java.util.UUID;
-import ulaval.glo2003.app.domain.DateTime;
 import ulaval.glo2003.common.Email;
 import ulaval.glo2003.common.PhoneNumber;
 
 public class FetchSellerResponseDto {
 
   public final UUID id;
-  public final DateTime createdAt;
+  public final LocalDateTime createdAt;
   public String name;
   public LocalDate birthdate;
   public Email email;
@@ -21,7 +21,7 @@ public class FetchSellerResponseDto {
 
   public FetchSellerResponseDto(
     UUID id,
-    DateTime createdAt,
+    LocalDateTime createdAt,
     String name,
     LocalDate birthdate,
     Email email,

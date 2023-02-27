@@ -1,8 +1,8 @@
 package ulaval.glo2003.seller.domain;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.UUID;
-import ulaval.glo2003.app.domain.DateTime;
 import ulaval.glo2003.common.Email;
 import ulaval.glo2003.common.PhoneNumber;
 
@@ -14,7 +14,7 @@ public class Seller {
   private Email email;
   private PhoneNumber phoneNumber;
   private String bio;
-  private final DateTime createdAt;
+  private final LocalDateTime createdAt;
 
   public Seller(
     UUID id,
@@ -23,7 +23,7 @@ public class Seller {
     Email email,
     PhoneNumber phoneNumber,
     String bio,
-    DateTime createdAt
+    LocalDateTime createdAt
   ) {
     this.id = id;
     this.name = name;
@@ -58,7 +58,7 @@ public class Seller {
     return bio;
   }
 
-  public DateTime getCreatedAt() {
+  public LocalDateTime getCreatedAt() {
     return createdAt;
   }
 }

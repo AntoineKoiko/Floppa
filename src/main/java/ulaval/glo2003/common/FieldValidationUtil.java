@@ -3,9 +3,11 @@ package ulaval.glo2003.common;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
+import java.util.Arrays;
 import java.util.Optional;
 import ulaval.glo2003.app.exceptions.InvalidParameterException;
 import ulaval.glo2003.app.exceptions.MissingParameterException;
+import ulaval.glo2003.product.domain.Product;
 import ulaval.glo2003.product.domain.ProductCategory;
 
 public class FieldValidationUtil {
@@ -31,25 +33,34 @@ public class FieldValidationUtil {
     }
   }
 
-  public static LocalDate validateDate(String value)
+  public static LocalDate validateDate(String value, String fieldName)
     throws InvalidParameterException, MissingParameterException {
-    String stringValidatedValue = validateNotEmptyNotNullString(value, "date");
+    String stringValidatedValue = validateNotEmptyNotNullString(value, fieldName);
 
     try {
       return LocalDate.parse(stringValidatedValue, DateTimeFormatter.ISO_LOCAL_DATE);
     } catch (DateTimeParseException e) {
-      throw new InvalidParameterException("Invalid date format");
+      throw new InvalidParameterException(
+        String.format(
+          "field '%s' is not a valid date. Update your request to ISO format.",
+          fieldName
+        )
+      );
     }
   }
 
-  public static ProductCategory validateProductCategory(String value)
+  public static ProductCategory validateProductCategory(String value, String fieldName)
     throws InvalidParameterException, MissingParameterException {
-    validateNotNull(value, "category");
-
-    String validateString = validateNotEmptyNotNullString(value, "product category");
+    String validateString = validateNotEmptyNotNullString(value, fieldName).toLowerCase();
 
     if (!ProductCategory.isProductCategory(validateString)) {
-      throw new InvalidParameterException("Invalid product category");
+      throw new InvalidParameterException(
+        String.format(
+          "field '%s' is not a valid category of product. Update your request. Valid categories are: %s",
+          fieldName,
+          Arrays.toString(ProductCategory.values())
+        )
+      );
     }
 
     return ProductCategory.getProductCategoryFromString(validateString);

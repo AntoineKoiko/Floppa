@@ -1,13 +1,13 @@
 package ulaval.glo2003.product.api;
 
-import ulaval.glo2003.app.domain.DateTime;
+import java.time.LocalDateTime;
 import ulaval.glo2003.common.Amount;
 import ulaval.glo2003.product.domain.ProductCategory;
 
 public class ProductResponseDto {
 
   public final String id;
-  public final DateTime createdAt;
+  public final LocalDateTime createdAt;
   public final String title;
   public final String description;
   public final Amount SuggestedPrice;
@@ -17,7 +17,7 @@ public class ProductResponseDto {
 
   public ProductResponseDto(
     String id,
-    DateTime createdAt,
+    LocalDateTime createdAt,
     String title,
     String description,
     Amount suggestedPrice,
