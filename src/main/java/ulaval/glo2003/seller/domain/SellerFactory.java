@@ -1,8 +1,8 @@
 package ulaval.glo2003.seller.domain;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.UUID;
-import ulaval.glo2003.app.domain.DateTime;
 import ulaval.glo2003.common.Email;
 import ulaval.glo2003.common.PhoneNumber;
 
@@ -17,7 +17,8 @@ public class SellerFactory {
   ) {
     UUID id = UUID.randomUUID();
     java.util.Date now = new java.util.Date();
-    DateTime creationDate = new DateTime(now.toString());
+    LocalDateTime creationDate = LocalDateTime.now();
+
     return new Seller(id, name, birthdate, email, phoneNumber, bio, creationDate);
   }
 

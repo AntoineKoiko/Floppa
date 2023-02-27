@@ -1,7 +1,7 @@
 package ulaval.glo2003.offer.domain;
 
+import java.time.LocalDateTime;
 import java.util.UUID;
-import ulaval.glo2003.app.domain.DateTime;
 import ulaval.glo2003.common.Amount;
 
 public class Offer {
@@ -10,14 +10,14 @@ public class Offer {
   private Amount amount;
   private final UUID productId;
   private final String buyerUserName;
-  private final DateTime createdAt;
+  private final LocalDateTime createdAt;
 
   public Offer(
     String message,
     Amount amount,
     UUID productId,
     String buyerUserName,
-    DateTime createdAt
+    LocalDateTime createdAt
   ) {
     this.amount = amount;
     this.message = message;
@@ -34,7 +34,7 @@ public class Offer {
     return productId;
   }
 
-  public DateTime getCreatedAt() {
+  public LocalDateTime getCreatedAt() {
     return createdAt;
   }
 

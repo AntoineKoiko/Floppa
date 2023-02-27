@@ -1,8 +1,8 @@
 package ulaval.glo2003.offer.domain;
 
+import java.time.LocalDateTime;
 import java.util.Date;
 import java.util.UUID;
-import ulaval.glo2003.app.domain.DateTime;
 import ulaval.glo2003.common.Amount;
 import ulaval.glo2003.product.domain.CreateOfferDto;
 
@@ -14,12 +14,13 @@ public class OfferFactory {
     UUID productID,
     String buyerUserName
   ) {
-    DateTime createDate = new DateTime(new Date().toString());
+    LocalDateTime createDate = LocalDateTime.now();
+
     return new Offer(message, amount, productID, buyerUserName, createDate);
   }
 
   public Offer CreateOffer(CreateOfferDto createOfferDto) {
-    DateTime createDate = new DateTime(new Date().toString());
+    LocalDateTime createDate = LocalDateTime.now();
 
     return new Offer(
       createOfferDto.message,
