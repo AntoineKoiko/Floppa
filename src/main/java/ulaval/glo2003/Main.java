@@ -92,20 +92,16 @@ public class Main {
     );
     OfferRepository offerRepository = new OfferRepositoryInMemoryImpl(new ArrayList<>());
 
+    OfferFactory offerFactory = new OfferFactory();
+    OfferService offerService = new OfferService(offerRepository, offerFactory);
+
     ProductDtoMapper productDtoMapper = new ProductDtoMapper();
     ProductService productService = new ProductService(
       productRepository,
       sellerRepository,
       productFactory,
-      offerRepository,
-      productDtoMapper
-    );
-
-    OfferFactory offerFactory = new OfferFactory();
-    OfferService offerService = new OfferService(
-      productRepository,
-      offerRepository,
-      offerFactory
+      productDtoMapper,
+      offerService
     );
 
     SellerResource sellerResource = setupSellerResource(

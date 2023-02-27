@@ -3,6 +3,7 @@ package ulaval.glo2003.product.api;
 import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 import ulaval.glo2003.app.exceptions.InvalidParameterException;
@@ -66,7 +67,7 @@ public class ProductResource {
       productId
     );
 
-    offerService.saveOffer(createOfferDto);
+    productService.addOfferToProduct(createOfferDto);
 
     return Response.status(Response.Status.CREATED).build();
   }
@@ -80,7 +81,7 @@ public class ProductResource {
     @QueryParam("category") Optional<String> category,
     @QueryParam("minimumPrice") Optional<String> minPrice,
     @QueryParam("maximumPrice") Optional<String> maxPrice
-  ) throws InvalidParameterException, MissingParameterException {
+  ) throws InvalidParameterException, MissingParameterException, ItemNotFoundException {
     SearchProductFilterDto searchProductFilterDto = productAssembler.toDto(
       sellerId,
       title,
@@ -88,8 +89,8 @@ public class ProductResource {
       minPrice,
       maxPrice
     );
-
-    return Response.status(Response.Status.OK).build();
+    List<GetProductResponseDto> products = productService.fetchAllProducts();
+    return Response.status(Response.Status.OK).entity(products).build();
   }
 
   @GET

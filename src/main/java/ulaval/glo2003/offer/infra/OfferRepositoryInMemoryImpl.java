@@ -4,7 +4,6 @@ import java.util.List;
 import java.util.UUID;
 import java.util.stream.Collectors;
 import ulaval.glo2003.app.exceptions.ItemNotFoundException;
-import ulaval.glo2003.app.exceptions.NotPermittedException;
 import ulaval.glo2003.offer.domain.Offer;
 import ulaval.glo2003.offer.domain.OfferRepository;
 

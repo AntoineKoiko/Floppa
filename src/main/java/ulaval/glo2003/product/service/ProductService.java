@@ -1,12 +1,13 @@
 package ulaval.glo2003.product.service;
 
+import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 import java.util.UUID;
+import ulaval.glo2003.app.exceptions.InvalidParameterException;
 import ulaval.glo2003.app.exceptions.ItemNotFoundException;
-import ulaval.glo2003.common.Amount;
+import ulaval.glo2003.app.exceptions.NotPermittedException;
 import ulaval.glo2003.offer.domain.Offer;
-import ulaval.glo2003.offer.domain.OfferRepository;
+import ulaval.glo2003.offer.service.OfferService;
 import ulaval.glo2003.product.api.ProductOffersResponseDto;
 import ulaval.glo2003.product.domain.*;
 import ulaval.glo2003.seller.domain.Seller;
@@ -14,24 +15,26 @@ import ulaval.glo2003.seller.domain.SellerRepository;
 
 public class ProductService {
 
+  private static final int OFFER_MIN_MSG_LENGTH = 100;
+
   private final ProductRepository productRepository;
   private final SellerRepository sellerRepository;
   private final ProductFactory productFactory;
-  private final OfferRepository offerRepository;
   private final ProductDtoMapper productDtoMapper;
+  private final OfferService offerService;
 
   public ProductService(
     ProductRepository productRepository,
     SellerRepository sellerRepository,
     ProductFactory productFactory,
-    OfferRepository offerRepository,
-    ProductDtoMapper productDtoMapper
+    ProductDtoMapper productDtoMapper,
+    OfferService offerService
   ) {
     this.productFactory = productFactory;
     this.sellerRepository = sellerRepository;
     this.productRepository = productRepository;
-    this.offerRepository = offerRepository;
     this.productDtoMapper = productDtoMapper;
+    this.offerService = offerService;
   }
 
   public UUID saveProduct(ProductDto productDto) throws ItemNotFoundException {
@@ -49,12 +52,14 @@ public class ProductService {
   public GetProductResponseDto fetchProduct(UUID productId) throws ItemNotFoundException {
     Product foundProduct = productRepository.findById(productId);
     Seller foundSeller = sellerRepository.findById(foundProduct.getSellerId());
-    List<Offer> foundOffers = offerRepository.findOffersByProductId(productId);
+    List<Offer> foundOffers = offerService.getProductOffers(productId);
+
+    foundProduct.setOffers(foundOffers);
 
     ProductSellerDto productSellerDto = productDtoMapper.productSellerToDto(foundSeller);
     ProductOffersResponseDto productOffersResponseDto = productDtoMapper.productOffersToDto(
-      foundOffers.size(),
-      getOffersAvgAmount(foundOffers)
+      foundProduct.getNumberOfOffers(),
+      foundProduct.getOffersAvgAmount()
     );
 
     return productDtoMapper.toProductResponseDto(
@@ -64,50 +69,68 @@ public class ProductService {
     );
   }
 
-  public Optional<Amount> getOffersAvgAmount(List<Offer> offers) {
-    Amount offerAvgAmount = null;
+  public List<GetProductResponseDto> fetchAllProducts() throws ItemNotFoundException {
+    List<Product> products = productRepository.fetchAll();
+    List<GetProductResponseDto> productResponseDtos = new ArrayList<>();
 
-    if (!offers.isEmpty()) {
-      double totalOffersAmount = offers
-        .stream()
-        .map(offer -> offer.getAmount().getValue())
-        .reduce(Double::sum)
-        .orElse(0.0);
+    for (Product product : products) {
+      Seller foundSeller = sellerRepository.findById(product.getSellerId());
+      List<Offer> foundOffers = offerService.getProductOffers(product.getId());
 
-      double averageOffersAmount = totalOffersAmount / (double) offers.size();
-      offerAvgAmount = new Amount(averageOffersAmount);
+      product.setOffers(foundOffers);
+
+      ProductSellerDto productSellerDto = productDtoMapper.productSellerToDto(
+        foundSeller
+      );
+      ProductOffersResponseDto productOffersResponseDto = productDtoMapper.productOffersToDto(
+        product.getNumberOfOffers(),
+        product.getOffersAvgAmount()
+      );
+      productResponseDtos.add(
+        productDtoMapper.toProductResponseDto(
+          product,
+          productSellerDto,
+          productOffersResponseDto
+        )
+      );
     }
 
-    return Optional.ofNullable(offerAvgAmount);
+    return productResponseDtos;
   }
 
-  public Optional<Amount> getOffersMinAmount(List<Offer> offers) {
-    Amount offerMinAmount = null;
+  public void addOfferToProduct(CreateOfferDto createOfferDto)
+    throws ItemNotFoundException, NotPermittedException, InvalidParameterException {
+    Product product = productRepository.findById(createOfferDto.productId);
+    List<Offer> offers = offerService.getProductOffers(createOfferDto.productId);
+    product.setOffers(offers);
 
-    if (!offers.isEmpty()) {
-      double minAmount = offers
-        .stream()
-        .map(offer -> offer.getAmount().getValue())
-        .reduce(Double::min)
-        .orElse(0.0);
-      offerMinAmount = new Amount(minAmount);
+    if (product.hasOfferWithUsername(createOfferDto.buyerUserName)) {
+      throw new NotPermittedException(
+        String.format(
+          "User %s already made an offer for this product",
+          createOfferDto.buyerUserName
+        )
+      );
     }
 
-    return Optional.ofNullable(offerMinAmount);
-  }
-
-  public Optional<Amount> getOffersMaxAmount(List<Offer> offers) {
-    Amount offerMaxAmount = null;
-
-    if (!offers.isEmpty()) {
-      double maxAmount = offers
-        .stream()
-        .map(offer -> offer.getAmount().getValue())
-        .reduce(Double::max)
-        .orElse(0.0);
-      offerMaxAmount = new Amount(maxAmount);
+    if (!product.isPriceAcceptable(createOfferDto.amount)) {
+      throw new InvalidParameterException(
+        String.format(
+          "The amount must be above %.2f$",
+          product.getSuggestedPrice().getValue()
+        )
+      );
     }
 
-    return Optional.ofNullable(offerMaxAmount);
+    if (createOfferDto.message.length() < OFFER_MIN_MSG_LENGTH) {
+      throw new InvalidParameterException(
+        String.format(
+          "Message length must be at least %d characters long",
+          OFFER_MIN_MSG_LENGTH
+        )
+      );
+    }
+
+    offerService.createOffer(createOfferDto);
   }
 }

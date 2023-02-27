@@ -1,5 +1,7 @@
 package ulaval.glo2003.product.api;
 
+import ulaval.glo2003.common.Amount;
+
 public class ProductRequest {
 
   public String title;
