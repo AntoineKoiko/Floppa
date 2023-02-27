@@ -39,7 +39,8 @@ public class SellerAssembler {
       )
     );
     LocalDate birthDate = FieldValidationUtil.validateDate(
-      registerSellerRequest.birthdate
+      registerSellerRequest.birthdate,
+      "birthdate"
     );
 
     if (!email.isValid()) {

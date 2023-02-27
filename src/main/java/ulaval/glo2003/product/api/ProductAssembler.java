@@ -23,12 +23,13 @@ public class ProductAssembler {
       "description"
     );
     ProductCategory productCategory = FieldValidationUtil.validateProductCategory(
-      productRequest.category
+      productRequest.category,
+      "category"
     );
     Amount suggestedPrice = new Amount(productRequest.suggestedPrice.doubleValue());
 
     if (!suggestedPrice.greaterThanOrEq(new Amount(1))) {
-      throw new InvalidParameterException("Price must be 1$ or above");
+      throw new InvalidParameterException("Field suggestedPrice must be 1$ or above");
     }
 
     return new ProductDto(title, description, suggestedPrice, productCategory, sellerId);
@@ -46,7 +47,9 @@ public class ProductAssembler {
     Optional<Amount> maxPrice = Optional.empty();
 
     if (category.isPresent()) productCategory =
-      Optional.ofNullable(FieldValidationUtil.validateProductCategory(category.get()));
+      Optional.ofNullable(
+        FieldValidationUtil.validateProductCategory(category.get(), "category")
+      );
     if (minimumPrice.isPresent()) minPrice =
       Optional.of(new Amount(Double.valueOf(minimumPrice.get())));
     if (maximumPrice.isPresent()) maxPrice =
