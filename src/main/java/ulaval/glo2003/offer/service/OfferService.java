@@ -46,7 +46,7 @@ public class OfferService {
 
     if (product.getSuggestedPrice().getValue() > createOfferDto.amount.getValue()) {
       throw new InvalidParameterException(
-        String.format("The amount must be above %f$", createOfferDto.amount.getValue())
+        String.format("The amount must be above or equal to %f$", product.getSuggestedPrice())
       );
     }
 
