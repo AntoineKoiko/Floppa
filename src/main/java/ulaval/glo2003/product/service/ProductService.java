@@ -1,5 +1,6 @@
 package ulaval.glo2003.product.service;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -109,5 +110,32 @@ public class ProductService {
     }
 
     return Optional.ofNullable(offerMaxAmount);
+  }
+
+  public List<GetProductResponseDto> fetchAllProducts() throws ItemNotFoundException {
+    List<Product> products = productRepository.fetchAll();
+    List<GetProductResponseDto> productResponseDtos = new ArrayList<>();
+
+    for (Product product : products) {
+      Seller foundSeller = sellerRepository.findById(product.getSellerId());
+      List<Offer> foundOffers = offerRepository.findOffersByProductId(product.getId());
+
+      ProductSellerDto productSellerDto = productDtoMapper.productSellerToDto(
+        foundSeller
+      );
+      ProductOffersResponseDto productOffersResponseDto = productDtoMapper.productOffersToDto(
+        foundOffers.size(),
+        getOffersAvgAmount(foundOffers)
+      );
+      productResponseDtos.add(
+        productDtoMapper.toProductResponseDto(
+          product,
+          productSellerDto,
+          productOffersResponseDto
+        )
+      );
+    }
+
+    return productResponseDtos;
   }
 }

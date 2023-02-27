@@ -59,4 +59,8 @@ public class OfferService {
     Offer offer = offerFactory.CreateOffer(createOfferDto);
     offerRepository.save(offer);
   }
+
+  public List<Offer> getProductOffers(UUID productId) {
+    return offerRepository.findOffersByProductId(productId);
+  }
 }
