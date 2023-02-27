@@ -49,8 +49,8 @@ public class SellerResource {
   @Produces(MediaType.APPLICATION_JSON)
   public Response fetchSeller(@PathParam("sellerId") UUID sellerId)
     throws ItemNotFoundException {
-    FetchSellerDto fetchSellerDto = sellerService.fetchSeller(sellerId);
+    FetchSellerResponseDto fetchSellerResponseDto = sellerService.fetchSeller(sellerId);
 
-    return Response.ok(200).entity(fetchSellerDto).build();
+    return Response.ok(200).entity(fetchSellerResponseDto).build();
   }
 }

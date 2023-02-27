@@ -12,7 +12,7 @@ public interface ProductRepository {
 
   public Product findById(UUID id) throws ItemNotFoundException;
 
-  public List<ProductDto> findBySeller(UUID sellerId);
+  public List<Product> findBySeller(UUID sellerId);
 
   public List<Product> findWithFilters(SearchProductFilterDto filters);
 }

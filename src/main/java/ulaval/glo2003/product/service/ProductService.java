@@ -18,17 +18,20 @@ public class ProductService {
   private final SellerRepository sellerRepository;
   private final ProductFactory productFactory;
   private final OfferRepository offerRepository;
+  private final ProductDtoMapper productDtoMapper;
 
   public ProductService(
     ProductRepository productRepository,
     SellerRepository sellerRepository,
     ProductFactory productFactory,
-    OfferRepository offerRepository
+    OfferRepository offerRepository,
+    ProductDtoMapper productDtoMapper
   ) {
     this.productFactory = productFactory;
     this.sellerRepository = sellerRepository;
     this.productRepository = productRepository;
     this.offerRepository = offerRepository;
+    this.productDtoMapper = productDtoMapper;
   }
 
   public UUID saveProduct(ProductDto productDto) throws ItemNotFoundException {
@@ -39,7 +42,7 @@ public class ProductService {
     return product.getId();
   }
 
-  public List<ProductDto> fetchSellerProduct(UUID sellerId) {
+  public List<Product> fetchSellerProduct(UUID sellerId) {
     return productRepository.findBySeller(sellerId);
   }
 
@@ -48,39 +51,63 @@ public class ProductService {
     Seller foundSeller = sellerRepository.findById(foundProduct.getSellerId());
     List<Offer> foundOffers = offerRepository.findOffersByProductId(productId);
 
-    ProductSellerDto productSellerDto = new ProductSellerDto(
-      foundSeller.getId().toString(),
-      foundSeller.getName()
-    );
-
-    ProductOffersResponseDto productOffersResponseDto = new ProductOffersResponseDto(
+    ProductSellerDto productSellerDto = productDtoMapper.productSellerToDto(foundSeller);
+    ProductOffersResponseDto productOffersResponseDto = productDtoMapper.productOffersToDto(
       foundOffers.size(),
       getOffersAvgAmount(foundOffers)
     );
 
-    return new GetProductResponseDto(
-      foundProduct.getId().toString(),
-      foundProduct.getCreatedAt(),
-      foundProduct.getTitle(),
-      foundProduct.getDescription(),
-      foundProduct.getSuggestedPrice(),
-      foundProduct.getCategory(),
+    return productDtoMapper.toProductResponseDto(
+      foundProduct,
       productSellerDto,
       productOffersResponseDto
     );
   }
 
-  private Optional<Amount> getOffersAvgAmount(List<Offer> offers) {
-    double totalOffersAmount = offers
-      .stream()
-      .map(offer -> offer.getAmount().getValue())
-      .reduce(Double::sum)
-      .orElse(0.0);
-    double averageOffersAmount = totalOffersAmount > 0
-      ? totalOffersAmount / (double) offers.size()
-      : 0;
-    Amount amount = averageOffersAmount > 0 ? new Amount(averageOffersAmount) : null;
+  public Optional<Amount> getOffersAvgAmount(List<Offer> offers) {
+    Amount offerAvgAmount = null;
 
-    return Optional.ofNullable(amount);
+    if (!offers.isEmpty()) {
+      double totalOffersAmount = offers
+        .stream()
+        .map(offer -> offer.getAmount().getValue())
+        .reduce(Double::sum)
+        .orElse(0.0);
+
+      double averageOffersAmount = totalOffersAmount / (double) offers.size();
+      offerAvgAmount = new Amount(averageOffersAmount);
+    }
+
+    return Optional.ofNullable(offerAvgAmount);
+  }
+
+  public Optional<Amount> getOffersMinAmount(List<Offer> offers) {
+    Amount offerMinAmount = null;
+
+    if (!offers.isEmpty()) {
+      double minAmount = offers
+        .stream()
+        .map(offer -> offer.getAmount().getValue())
+        .reduce(Double::min)
+        .orElse(0.0);
+      offerMinAmount = new Amount(minAmount);
+    }
+
+    return Optional.ofNullable(offerMinAmount);
+  }
+
+  public Optional<Amount> getOffersMaxAmount(List<Offer> offers) {
+    Amount offerMaxAmount = null;
+
+    if (!offers.isEmpty()) {
+      double maxAmount = offers
+        .stream()
+        .map(offer -> offer.getAmount().getValue())
+        .reduce(Double::max)
+        .orElse(0.0);
+      offerMaxAmount = new Amount(maxAmount);
+    }
+
+    return Optional.ofNullable(offerMaxAmount);
   }
 }

@@ -38,17 +38,11 @@ public class ProductRepositoryInMemoryImpl implements ProductRepository {
   }
 
   @Override
-  public List<ProductDto> findBySeller(UUID sellerId) {
-    List<Product> sellerProducts = products
+  public List<Product> findBySeller(UUID sellerId) {
+    return products
       .stream()
       .filter(product -> product.getSellerId().equals(sellerId))
       .collect(Collectors.toList());
-
-    if (sellerProducts.isEmpty()) {
-      sellerProducts = Collections.emptyList();
-    }
-
-    return productDtoMapper.toDtos(sellerProducts);
   }
 
   @Override
