@@ -91,8 +91,6 @@ public class Product {
   }
 
   public Optional<Amount> getOffersAvgAmount() {
-    Amount offerAvgAmount = null;
-
     if (this.getNumberOfOffers() == 0) {
       return Optional.empty();
     }
@@ -104,13 +102,10 @@ public class Product {
       .orElse(0.0);
 
     double averageOffersAmount = totalOffersAmount / (double) offers.size();
-    offerAvgAmount = new Amount(averageOffersAmount);
-    return Optional.of(offerAvgAmount);
+    return Optional.of(new Amount(averageOffersAmount));
   }
 
   public Optional<Amount> getOffersMaxAmount() {
-    Amount offerMaxAmount = null;
-
     if (this.getNumberOfOffers() == 0) {
       return Optional.empty();
     }
@@ -120,14 +115,11 @@ public class Product {
       .map(offer -> offer.getAmount().getValue())
       .reduce(Double::max)
       .orElse(0.0);
-    offerMaxAmount = new Amount(maxAmount);
 
-    return Optional.of(offerMaxAmount);
+    return Optional.of(new Amount(maxAmount));
   }
 
   public Optional<Amount> getOffersMinAmount() {
-    Amount offerMinAmount = null;
-
     if (this.getNumberOfOffers() == 0) {
       return Optional.empty();
     }
@@ -137,9 +129,8 @@ public class Product {
       .map(offer -> offer.getAmount().getValue())
       .reduce(Double::min)
       .orElse(0.0);
-    offerMinAmount = new Amount(minAmount);
 
-    return Optional.of(offerMinAmount);
+    return Optional.of(new Amount(minAmount));
   }
 
   public boolean hasOfferWithUsername(String username) {
