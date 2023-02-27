@@ -59,8 +59,8 @@ public class SellerService {
       product.setOffers(productOffers);
       OfferStatistics offerStatistics = new OfferStatistics(
         product.getOffersAvgAmount(),
-        productService.getOffersMinAmount(productOffers),
-        productService.getOffersMaxAmount(productOffers)
+        product.getOffersMinAmount(),
+        product.getOffersMaxAmount()
       );
 
       SellerProductOffersDto sellerProductOffersDto = sellerDtoMapper.sellerProductOffersToDto(

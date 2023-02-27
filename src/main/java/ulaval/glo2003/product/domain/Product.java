@@ -107,4 +107,46 @@ public class Product {
     offerAvgAmount = new Amount(averageOffersAmount);
     return Optional.of(offerAvgAmount);
   }
+
+  public Optional<Amount> getOffersMaxAmount() {
+    Amount offerMaxAmount = null;
+
+    if (this.getNumberOfOffers() == 0) {
+      return Optional.empty();
+    }
+
+    double maxAmount = offers
+      .stream()
+      .map(offer -> offer.getAmount().getValue())
+      .reduce(Double::max)
+      .orElse(0.0);
+    offerMaxAmount = new Amount(maxAmount);
+
+    return Optional.of(offerMaxAmount);
+  }
+
+  public Optional<Amount> getOffersMinAmount() {
+    Amount offerMinAmount = null;
+
+    if (this.getNumberOfOffers() == 0) {
+      return Optional.empty();
+    }
+
+    double minAmount = offers
+      .stream()
+      .map(offer -> offer.getAmount().getValue())
+      .reduce(Double::min)
+      .orElse(0.0);
+    offerMinAmount = new Amount(minAmount);
+
+    return Optional.of(offerMinAmount);
+  }
+
+  public boolean hasOfferWithUsername(String username) {
+    return offers.stream().anyMatch(offer -> offer.getBuyerUserName().equals(username));
+  }
+
+  public boolean isPriceAcceptable(Amount amount) {
+    return amount.greaterThanOrEq(suggestedPrice);
+  }
 }
