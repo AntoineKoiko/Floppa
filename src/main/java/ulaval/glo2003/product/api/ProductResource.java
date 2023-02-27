@@ -67,7 +67,7 @@ public class ProductResource {
       productId
     );
 
-    offerService.saveOffer(createOfferDto);
+    productService.addOfferToProduct(createOfferDto);
 
     return Response.status(Response.Status.CREATED).build();
   }

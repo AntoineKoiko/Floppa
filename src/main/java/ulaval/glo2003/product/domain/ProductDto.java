@@ -1,7 +1,11 @@
 package ulaval.glo2003.product.domain;
 
 import java.util.UUID;
+<<<<<<< Updated upstream
 import ulaval.glo2003.common.Amount;
+=======
+import ulaval.glo2003.app.domain.Amount;
+>>>>>>> Stashed changes
 
 public class ProductDto {
 

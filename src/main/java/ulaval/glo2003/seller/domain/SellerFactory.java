@@ -1,10 +1,18 @@
 package ulaval.glo2003.seller.domain;
 
+<<<<<<< Updated upstream
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.UUID;
 import ulaval.glo2003.common.Email;
 import ulaval.glo2003.common.PhoneNumber;
+=======
+import java.util.UUID;
+import ulaval.glo2003.app.domain.Date;
+import ulaval.glo2003.app.domain.DateTime;
+import ulaval.glo2003.app.domain.Email;
+import ulaval.glo2003.app.domain.PhoneNumber;
+>>>>>>> Stashed changes
 
 public class SellerFactory {
 

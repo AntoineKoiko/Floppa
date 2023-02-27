@@ -4,10 +4,13 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
+import ulaval.glo2003.app.exceptions.InvalidParameterException;
 import ulaval.glo2003.app.exceptions.ItemNotFoundException;
+import ulaval.glo2003.app.exceptions.NotPermittedException;
 import ulaval.glo2003.common.Amount;
 import ulaval.glo2003.offer.domain.Offer;
 import ulaval.glo2003.offer.domain.OfferRepository;
+import ulaval.glo2003.offer.service.OfferService;
 import ulaval.glo2003.product.api.ProductOffersResponseDto;
 import ulaval.glo2003.product.domain.*;
 import ulaval.glo2003.seller.domain.Seller;
@@ -18,21 +21,21 @@ public class ProductService {
   private final ProductRepository productRepository;
   private final SellerRepository sellerRepository;
   private final ProductFactory productFactory;
-  private final OfferRepository offerRepository;
   private final ProductDtoMapper productDtoMapper;
+  private final OfferService offerService;
 
   public ProductService(
     ProductRepository productRepository,
     SellerRepository sellerRepository,
     ProductFactory productFactory,
-    OfferRepository offerRepository,
-    ProductDtoMapper productDtoMapper
+    ProductDtoMapper productDtoMapper,
+    OfferService offerService
   ) {
     this.productFactory = productFactory;
     this.sellerRepository = sellerRepository;
     this.productRepository = productRepository;
-    this.offerRepository = offerRepository;
     this.productDtoMapper = productDtoMapper;
+    this.offerService = offerService;
   }
 
   public UUID saveProduct(ProductDto productDto) throws ItemNotFoundException {
@@ -50,7 +53,7 @@ public class ProductService {
   public GetProductResponseDto fetchProduct(UUID productId) throws ItemNotFoundException {
     Product foundProduct = productRepository.findById(productId);
     Seller foundSeller = sellerRepository.findById(foundProduct.getSellerId());
-    List<Offer> foundOffers = offerRepository.findOffersByProductId(productId);
+    List<Offer> foundOffers = offerService.getProductOffers(productId);
 
     ProductSellerDto productSellerDto = productDtoMapper.productSellerToDto(foundSeller);
     ProductOffersResponseDto productOffersResponseDto = productDtoMapper.productOffersToDto(
@@ -118,7 +121,7 @@ public class ProductService {
 
     for (Product product : products) {
       Seller foundSeller = sellerRepository.findById(product.getSellerId());
-      List<Offer> foundOffers = offerRepository.findOffersByProductId(product.getId());
+      List<Offer> foundOffers = offerService.getProductOffers(product.getId());
 
       ProductSellerDto productSellerDto = productDtoMapper.productSellerToDto(
         foundSeller
@@ -137,5 +140,41 @@ public class ProductService {
     }
 
     return productResponseDtos;
+  }
+
+  public void addOfferToProduct(CreateOfferDto createOfferDto)
+    throws ItemNotFoundException, NotPermittedException, InvalidParameterException {
+    Product product = productRepository.findById(createOfferDto.productId);
+    List<Offer> offers = offerService.getProductOffers(createOfferDto.productId);
+
+    if (
+      offers
+        .stream()
+        .anyMatch(offer ->
+          offer.getProductId().equals(createOfferDto.productId) &&
+          offer.getBuyerUserName().equals(createOfferDto.buyerUserName)
+        )
+    ) {
+      throw new NotPermittedException(
+        String.format(
+          "User %s already made an offer for this product",
+          createOfferDto.buyerUserName
+        )
+      );
+    }
+
+    if (product.getSuggestedPrice().getValue() > createOfferDto.amount.getValue()) {
+      throw new InvalidParameterException(
+        String.format("The amount must be above %f$", createOfferDto.amount.getValue())
+      );
+    }
+
+    if (createOfferDto.message.length() < 100) {
+      throw new InvalidParameterException(
+        "Message length must be at least 100 characters long"
+      );
+    }
+
+    offerService.createOffer(createOfferDto);
   }
 }
