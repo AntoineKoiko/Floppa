@@ -72,11 +72,13 @@ public class Main {
     URI uri = URI.create("http://0.0.0.0:8080/");
 
     GlobalExceptionMapper globalExceptionMapper = new GlobalExceptionMapper();
+    InvalidRouteExceptionMapper invalidRouteExceptionMapper = new InvalidRouteExceptionMapper();
     InvalidParameterExceptionMapper invalidParameterExceptionMapper = new InvalidParameterExceptionMapper();
     MissingParameterExceptionMapper missingParameterExceptionMapper = new MissingParameterExceptionMapper();
     ItemNotFoundExceptionMapper itemNotFoundExceptionMapper = new ItemNotFoundExceptionMapper();
 
     resourceConfig.register(globalExceptionMapper);
+    resourceConfig.register(invalidRouteExceptionMapper);
     resourceConfig.register(invalidParameterExceptionMapper);
     resourceConfig.register(missingParameterExceptionMapper);
     resourceConfig.register(itemNotFoundExceptionMapper);
