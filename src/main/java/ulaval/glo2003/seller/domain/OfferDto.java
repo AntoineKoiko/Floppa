@@ -7,7 +7,7 @@ public class OfferDto {
 
   public String username;
   public LocalDateTime createdAt;
-  public Amount amount;
+  public double amount;
   public String message;
 
   public OfferDto(
@@ -18,7 +18,7 @@ public class OfferDto {
   ) {
     this.username = username;
     this.createdAt = createdAt;
-    this.amount = amount;
+    this.amount = amount.getValue();
     this.message = message;
   }
 }

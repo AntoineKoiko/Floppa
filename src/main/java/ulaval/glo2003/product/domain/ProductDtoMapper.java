@@ -44,7 +44,7 @@ public class ProductDtoMapper {
       product.getCreatedAt(),
       product.getTitle(),
       product.getDescription(),
-      product.getSuggestedPrice(),
+      product.getSuggestedPrice().getValue(),
       product.getCategory(),
       productSellerDto,
       productOffersResponseDto
