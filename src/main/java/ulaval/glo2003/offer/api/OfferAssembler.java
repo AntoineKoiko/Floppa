@@ -21,16 +21,12 @@ public class OfferAssembler {
     );
     FieldValidationUtil.validateNotNull(request.amount, "amount");
     FieldValidationUtil.validateNotNull(productId, "productId");
-    String verifiedBuyerUserName = FieldValidationUtil.validateNotEmptyNotNullString(
-      buyerUserName,
-      "X-Buyer-Username"
-    );
 
     return new CreateOfferDto(
       verifiedMessage,
       new Amount((request.amount.doubleValue())),
       productId,
-      verifiedBuyerUserName
+      buyerUserName
     );
   }
 }

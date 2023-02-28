@@ -6,10 +6,10 @@ import ulaval.glo2003.common.Amount;
 public class ProductOffersResponseDto {
 
   public final Integer count;
-  public final Optional<Amount> avgAmount;
+  public final Optional<Double> avgAmount;
 
   public ProductOffersResponseDto(Integer count, Optional<Amount> avgAmount) {
     this.count = count;
-    this.avgAmount = avgAmount;
+    this.avgAmount = avgAmount.map(Amount::getValue);
   }
 }

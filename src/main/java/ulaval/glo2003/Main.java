@@ -75,11 +75,13 @@ public class Main {
     InvalidParameterExceptionMapper invalidParameterExceptionMapper = new InvalidParameterExceptionMapper();
     MissingParameterExceptionMapper missingParameterExceptionMapper = new MissingParameterExceptionMapper();
     ItemNotFoundExceptionMapper itemNotFoundExceptionMapper = new ItemNotFoundExceptionMapper();
+    NotPermittedExceptionMapper notPermittedExceptionMapper = new NotPermittedExceptionMapper();
 
     resourceConfig.register(globalExceptionMapper);
     resourceConfig.register(invalidParameterExceptionMapper);
     resourceConfig.register(missingParameterExceptionMapper);
     resourceConfig.register(itemNotFoundExceptionMapper);
+    resourceConfig.register(notPermittedExceptionMapper);
 
     AppResource appResource = new AppResource();
 

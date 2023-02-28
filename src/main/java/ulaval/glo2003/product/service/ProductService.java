@@ -116,7 +116,7 @@ public class ProductService {
     if (!product.isPriceAcceptable(createOfferDto.amount)) {
       throw new InvalidParameterException(
         String.format(
-          "The amount must be above %.2f$",
+          "The amount must be equal to or above %.2f$",
           product.getSuggestedPrice().getValue()
         )
       );

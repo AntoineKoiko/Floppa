@@ -10,7 +10,7 @@ public class GetProductResponseDto {
   public Date createdAt;
   public String title;
   public String description;
-  public Amount suggestedPrice;
+  public double suggestedPrice;
   public ProductCategory category;
   public ProductSellerDto seller;
   public ProductOffersResponseDto offers;
@@ -20,7 +20,7 @@ public class GetProductResponseDto {
     Date createdAt,
     String title,
     String description,
-    Amount suggestedPrice,
+    double suggestedPrice,
     ProductCategory category,
     ProductSellerDto seller,
     ProductOffersResponseDto offers
