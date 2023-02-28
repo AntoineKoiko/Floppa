@@ -8,8 +8,8 @@ public class InvalidRouteExceptionMapper implements ExceptionMapper<NotFoundExce
   @Override
   public Response toResponse(NotFoundException exception) {
     return Response
-        .status(Response.Status.NOT_FOUND)
-        .entity("404")
-        .build();
+      .status(Response.Status.NOT_FOUND)
+      .entity("404")
+      .build();
   }
 }
