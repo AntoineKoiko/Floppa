@@ -20,9 +20,12 @@ public class SellerProductOffersDto {
     List<OfferDto> items
   ) {
     this.count = count;
-    this.avgAmount = avgAmount.isPresent() ? Optional.of(avgAmount.get().getValue()) : Optional.empty();
-    this.minAmount = minAmount.isPresent() ? Optional.of(minAmount.get().getValue()) : Optional.empty();
-    this.maxAmount = maxAmount.isPresent() ? Optional.of(maxAmount.get().getValue()) : Optional.empty();
+    this.avgAmount =
+      avgAmount.isPresent() ? Optional.of(avgAmount.get().getValue()) : Optional.empty();
+    this.minAmount =
+      minAmount.isPresent() ? Optional.of(minAmount.get().getValue()) : Optional.empty();
+    this.maxAmount =
+      maxAmount.isPresent() ? Optional.of(maxAmount.get().getValue()) : Optional.empty();
     this.items = items;
   }
 }

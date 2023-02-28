@@ -10,6 +10,7 @@ public class ProductOffersResponseDto {
 
   public ProductOffersResponseDto(Integer count, Optional<Amount> avgAmount) {
     this.count = count;
-    this.avgAmount = avgAmount.isPresent() ? Optional.of(avgAmount.get().getValue()) : Optional.empty();
+    this.avgAmount =
+      avgAmount.isPresent() ? Optional.of(avgAmount.get().getValue()) : Optional.empty();
   }
 }
