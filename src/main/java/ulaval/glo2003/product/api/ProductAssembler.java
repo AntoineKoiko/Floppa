@@ -50,10 +50,21 @@ public class ProductAssembler {
       Optional.ofNullable(
         FieldValidationUtil.validateProductCategory(category.get(), "category")
       );
-    if (minimumPrice.isPresent()) minPrice =
-      Optional.of(new Amount(Double.valueOf(minimumPrice.get())));
-    if (maximumPrice.isPresent()) maxPrice =
-      Optional.of(new Amount(Double.valueOf(maximumPrice.get())));
+    if (minimumPrice.isPresent()) {
+      try {
+        minPrice = Optional.of(new Amount(Double.parseDouble(minimumPrice.get())));
+      } catch (NumberFormatException e) {
+        throw new InvalidParameterException("Field minimumPrice must be a number");
+      }
+    }
+
+    if (maximumPrice.isPresent()) {
+      try {
+        maxPrice = Optional.of(new Amount(Double.parseDouble(maximumPrice.get())));
+      } catch (NumberFormatException e) {
+        throw new InvalidParameterException("Field maximumPrice must be a number");
+      }
+    }
 
     return new SearchProductFilterDto(
       sellerId,

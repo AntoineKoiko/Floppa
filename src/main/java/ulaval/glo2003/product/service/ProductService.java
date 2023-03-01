@@ -69,8 +69,9 @@ public class ProductService {
     );
   }
 
-  public List<GetProductResponseDto> fetchAllProducts() throws ItemNotFoundException {
-    List<Product> products = productRepository.fetchAll();
+  public List<GetProductResponseDto> fetchAllProducts(SearchProductFilterDto filter)
+    throws ItemNotFoundException {
+    List<Product> products = productRepository.findWithFilters(filter);
     List<GetProductResponseDto> productResponseDtos = new ArrayList<>();
 
     for (Product product : products) {
