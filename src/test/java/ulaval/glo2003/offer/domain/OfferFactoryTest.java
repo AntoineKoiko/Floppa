@@ -1,0 +1,36 @@
+package ulaval.glo2003.offer.domain;
+
+import static com.google.common.truth.Truth.assertThat;
+
+import java.util.UUID;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import ulaval.glo2003.common.Amount;
+import ulaval.glo2003.product.domain.CreateOfferDto;
+
+class OfferFactoryTest {
+
+  private OfferFactory offerFactory;
+
+  @BeforeEach
+  void setUp() {
+    offerFactory = new OfferFactory();
+  }
+
+  @Test
+  void canCreateOffer() {
+    CreateOfferDto createOfferDto = new CreateOfferDto(
+      "A message",
+      new Amount(2),
+      UUID.randomUUID(),
+      "Joe"
+    );
+
+    Offer createdOffer = offerFactory.CreateOffer(createOfferDto);
+
+    assertThat(createdOffer.getMessage()).isEqualTo(createOfferDto.message);
+    assertThat(createdOffer.getAmount()).isEqualTo(createOfferDto.amount);
+    assertThat(createdOffer.getProductId()).isEqualTo(createOfferDto.productId);
+    assertThat(createdOffer.getBuyerUserName()).isEqualTo(createOfferDto.buyerUserName);
+  }
+}
