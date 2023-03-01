@@ -2,6 +2,7 @@ package ulaval.glo2003.offer.domain;
 
 import static com.google.common.truth.Truth.assertThat;
 
+import java.time.LocalDateTime;
 import java.util.UUID;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -26,11 +27,17 @@ class OfferFactoryTest {
       "Joe"
     );
 
+    LocalDateTime dateBeforeCreation = LocalDateTime.now();
+
     Offer createdOffer = offerFactory.CreateOffer(createOfferDto);
+
+    LocalDateTime dateAfterCreation = LocalDateTime.now();
 
     assertThat(createdOffer.getMessage()).isEqualTo(createOfferDto.message);
     assertThat(createdOffer.getAmount()).isEqualTo(createOfferDto.amount);
     assertThat(createdOffer.getProductId()).isEqualTo(createOfferDto.productId);
     assertThat(createdOffer.getBuyerUserName()).isEqualTo(createOfferDto.buyerUserName);
+    assertThat(createdOffer.getCreatedAt()).isGreaterThan(dateBeforeCreation);
+    assertThat(createdOffer.getCreatedAt()).isLessThan(dateAfterCreation);
   }
 }
