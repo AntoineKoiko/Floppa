@@ -9,20 +9,6 @@ import ulaval.glo2003.seller.domain.Seller;
 
 public class ProductDtoMapper {
 
-  public List<ProductDto> toProductsDtos(List<Product> products) {
-    return products.stream().map(p -> toProductDto(p)).collect(Collectors.toList());
-  }
-
-  public ProductDto toProductDto(Product product) {
-    return new ProductDto(
-      product.getTitle(),
-      product.getDescription(),
-      product.getSuggestedPrice(),
-      product.getCategory(),
-      product.getSellerId()
-    );
-  }
-
   public ProductSellerDto productSellerToDto(Seller seller) {
     return new ProductSellerDto(seller.getId().toString(), seller.getName());
   }
