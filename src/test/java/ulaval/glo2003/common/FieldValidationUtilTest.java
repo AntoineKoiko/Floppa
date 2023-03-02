@@ -1,0 +1,87 @@
+package ulaval.glo2003.common;
+
+import com.fasterxml.jackson.annotation.JsonTypeInfo;
+import org.junit.Assert;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import ulaval.glo2003.app.exceptions.InvalidParameterException;
+import ulaval.glo2003.app.exceptions.MissingParameterException;
+
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+
+import static com.google.common.truth.Truth.assertThat;
+import static org.junit.jupiter.api.Assertions.*;
+
+class FieldValidationUtilTest {
+
+
+    private String field = "field";
+
+
+    @Test
+    void validateNotEmptyNotNullStringReturnOriginalStringIfNotBlank() throws MissingParameterException {
+        String aString = "String";
+
+        String aTester = FieldValidationUtil.validateNotEmptyNotNullString(aString,field);
+
+        assertThat(aTester).isEqualTo(aString);
+    }
+
+    @Test
+    void validateNotEmptyNotNullStringThrowsOnEmptyString() {
+        String emptyString = "";
+
+        Assert.assertThrows(MissingParameterException.class,
+                () -> FieldValidationUtil.validateNotEmptyNotNullString(emptyString,field));
+    }
+
+    @Test
+    void validateNotEmptyNotNullStringThrowsOnNull(){
+
+        Assert.assertThrows(MissingParameterException.class,
+                () -> FieldValidationUtil.validateNotEmptyNotNullString(null,field));
+
+    }
+
+    @Test
+    void validateNotNullThowsOnNull() {
+
+        Assert.assertThrows(MissingParameterException.class,
+                () -> FieldValidationUtil.validateNotNull( null, field));
+    }
+
+    @Test
+    void validateDateFormatYYYYMMDD() throws InvalidParameterException, MissingParameterException {
+        String dateString = "2001-12-12";
+        LocalDate dateValide = LocalDate.parse(dateString);
+
+        LocalDate dateATester = FieldValidationUtil.validateDate(dateString,field);
+
+        assertThat(dateATester).isEqualTo(dateValide);
+
+    }
+
+    @Test
+    void validateDateFormatYYYYMMDDTHHHHHH() throws InvalidParameterException, MissingParameterException{
+        String dateString = "2020-05-01T22:49:56.917Z";
+        LocalDate dateValide = LocalDate.parse(dateString, DateTimeFormatter.ISO_ZONED_DATE_TIME);
+
+        LocalDate dateATester = FieldValidationUtil.validateDate(dateString , field);
+
+        assertThat(dateATester).isEqualTo(dateValide);
+    }
+
+
+    @Test
+    void validateDateFormatThrowsOnInvalidDateFormat(){
+        String invalidDate = "12-24-1999";
+
+        Assert.assertThrows(InvalidParameterException.class,
+                () -> FieldValidationUtil.validateDate(invalidDate, field));
+    }
+
+    @Test
+    void validateProductCategory() {
+    }
+}

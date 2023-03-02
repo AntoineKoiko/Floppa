@@ -27,9 +27,9 @@ public class FieldValidationUtil {
   }
 
   public static void validateNotNull(Object value, String fieldName)
-    throws InvalidParameterException {
+    throws MissingParameterException {
     if (value == null) {
-      throw new InvalidParameterException("Missing " + fieldName);
+      throw new MissingParameterException("Missing " + fieldName);
     }
   }
 
@@ -40,12 +40,16 @@ public class FieldValidationUtil {
     try {
       return LocalDate.parse(stringValidatedValue, DateTimeFormatter.ISO_LOCAL_DATE);
     } catch (DateTimeParseException e) {
-      throw new InvalidParameterException(
-        String.format(
-          "field '%s' is not a valid date. Update your request to ISO format.",
-          fieldName
-        )
-      );
+      try {
+        return LocalDate.parse(stringValidatedValue, DateTimeFormatter.ISO_ZONED_DATE_TIME);
+      }catch (DateTimeParseException e2){
+        throw new InvalidParameterException(
+                String.format(
+                        "field '%s' is not a valid date. Update your request to ISO format.",
+                        fieldName
+                )
+        );
+      }
     }
   }
 
