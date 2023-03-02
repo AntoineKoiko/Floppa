@@ -36,7 +36,7 @@ class ProductFactoryTest {
   }
 
   @Test
-  public void createProduct_shouldCreatedDateBe() {
+  public void createProduct_shouldCreatedDateCorrespondToRuntimeExecution() {
     //given
     LocalDateTime before = LocalDateTime.now().minusDays(1);
 
