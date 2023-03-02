@@ -89,7 +89,9 @@ public class ProductResource {
       minPrice,
       maxPrice
     );
+
     List<GetProductResponseDto> products = productService.fetchAllProducts();
+
     return Response.status(Response.Status.OK).entity(products).build();
   }
 

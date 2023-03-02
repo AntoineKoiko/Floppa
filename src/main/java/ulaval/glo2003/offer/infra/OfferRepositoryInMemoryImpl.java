@@ -38,27 +38,4 @@ public class OfferRepositoryInMemoryImpl implements OfferRepository {
       .filter(offer -> offer.getProductId().equals(productId))
       .collect(Collectors.toList());
   }
-
-  @Override
-  public Offer findByBuyerUsername(String buyerUsername) throws ItemNotFoundException {
-    return offers
-      .stream()
-      .filter(offer -> offer.getBuyerUserName().equals(buyerUsername))
-      .findFirst()
-      .orElseThrow(() ->
-        new ItemNotFoundException(
-          String.format("%s has not made any offer", buyerUsername)
-        )
-      );
-  }
-
-  @Override
-  public boolean buyerAlreadyMadeAnOfferOnProduct(UUID productId, String buyerUsername) {
-    return offers
-      .stream()
-      .anyMatch(offer ->
-        offer.getProductId().equals(productId) &&
-        offer.getBuyerUserName().equals(buyerUsername)
-      );
-  }
 }
