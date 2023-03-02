@@ -16,6 +16,7 @@ class ProductTest {
   private final String buyerUsername1 = "buyerUsername1";
   private final Amount lowerAmount = new Amount(10);
   private final Amount higherAmount = new Amount(100);
+  private final Amount avgAmount = new Amount(55);
   private final Amount productPrice = new Amount(5);
 
   @BeforeEach
@@ -73,8 +74,7 @@ class ProductTest {
 
     //then
     assertTrue(avgAmount.isPresent());
-    assertTrue(avgAmount.get().getValue() >= lowerAmount.getValue());
-    assertTrue(avgAmount.get().getValue() <= higherAmount.getValue());
+    assertEquals(this.avgAmount.getValue(), avgAmount.get().getValue());
   }
 
   @Test
@@ -137,7 +137,7 @@ class ProductTest {
   }
 
   @Test
-  void givenOffers_whenHasOfferWithUsername_shouldReturnTrue() {
+  void givenUsername_whenHasOfferWithMatchingUsername_shouldReturnTrue() {
     //given
     product.setOffers(offers);
 
@@ -149,7 +149,7 @@ class ProductTest {
   }
 
   @Test
-  void givenInvalidUsername_whenHasOfferWithUsername_shouldReturnFalse() {
+  void givenUsername_whenHasOfferWithNotMatchingUsername_shouldReturnFalse() {
     //given
     product.setOffers(offers);
 
