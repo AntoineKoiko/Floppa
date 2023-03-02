@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test;
 class SaleStatusTest {
 
   @Test
-  public void givenValideSaleStatus_shouldReturnTrue() {
+  public void givenValidSaleStatus_shouldReturnTrue() {
     assertTrue(SaleStatus.isSaleStatus("ongoing"));
     assertTrue(SaleStatus.isSaleStatus("sold"));
   }
