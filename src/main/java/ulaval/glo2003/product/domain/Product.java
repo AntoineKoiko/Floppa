@@ -54,10 +54,6 @@ public class Product {
     return suggestedPrice;
   }
 
-  public void setSuggestedPrice(Amount suggestedPrice) {
-    this.suggestedPrice = suggestedPrice;
-  }
-
   public ProductCategory getCategory() {
     return category;
   }
@@ -76,10 +72,6 @@ public class Product {
 
   public UUID getId() {
     return id;
-  }
-
-  public List<Offer> getOffers() {
-    return offers;
   }
 
   public void setOffers(List<Offer> offers) {
