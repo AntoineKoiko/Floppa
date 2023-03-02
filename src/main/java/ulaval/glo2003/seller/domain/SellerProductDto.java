@@ -10,7 +10,7 @@ public class SellerProductDto {
   public final Date createdAt;
   public String title;
   public String description;
-  public Amount suggestedPrice;
+  public double suggestedPrice;
   public ProductCategory category;
   public SellerProductOffersDto offers;
 
@@ -27,7 +27,7 @@ public class SellerProductDto {
     this.createdAt = createdAt;
     this.title = title;
     this.description = description;
-    this.suggestedPrice = suggestedPrice;
+    this.suggestedPrice = suggestedPrice.getValue();
     this.category = category;
     this.offers = offers;
   }
