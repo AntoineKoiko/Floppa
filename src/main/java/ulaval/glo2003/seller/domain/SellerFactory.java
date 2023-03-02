@@ -8,27 +8,18 @@ import ulaval.glo2003.common.PhoneNumber;
 
 public class SellerFactory {
 
-  public Seller createSeller(
-    String name,
-    LocalDate birthdate,
-    Email email,
-    PhoneNumber phoneNumber,
-    String bio
-  ) {
+  public Seller createSeller(RegisterSellerDto registerSellerDto) {
     UUID id = UUID.randomUUID();
-    java.util.Date now = new java.util.Date();
     LocalDateTime creationDate = LocalDateTime.now();
 
-    return new Seller(id, name, birthdate, email, phoneNumber, bio, creationDate);
-  }
-
-  public Seller createSeller(RegisterSellerDto registerSellerDto) {
-    return createSeller(
+    return new Seller(
+      id,
       registerSellerDto.getName(),
       registerSellerDto.getBirthdate(),
       registerSellerDto.getEmail(),
       registerSellerDto.getPhoneNumber(),
-      registerSellerDto.getBio()
+      registerSellerDto.getBio(),
+      creationDate
     );
   }
 }
