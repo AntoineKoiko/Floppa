@@ -1,0 +1,186 @@
+package ulaval.glo2003.product.domain;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+import java.time.LocalDateTime;
+import java.util.*;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import ulaval.glo2003.common.Amount;
+import ulaval.glo2003.offer.domain.Offer;
+
+class ProductTest {
+
+  private List<Offer> offers;
+  private Product product;
+  private final String buyerUsername1 = "buyerUsername1";
+  private final Amount lowerAmount = new Amount(10);
+  private final Amount higherAmount = new Amount(100);
+  private final Amount productPrice = new Amount(5);
+
+  @BeforeEach
+  public void setup() {
+    UUID productId = UUID.randomUUID();
+    product =
+      new Product(
+        productId,
+        "description",
+        "title",
+        productPrice,
+        ProductCategory.HOUSING,
+        new Date(),
+        UUID.randomUUID()
+      );
+    offers = new ArrayList<>();
+
+    Offer offer1 = new Offer(
+      "msg",
+      lowerAmount,
+      productId,
+      buyerUsername1,
+      LocalDateTime.now()
+    );
+    Offer offer2 = new Offer(
+      "msg",
+      higherAmount,
+      productId,
+      "buyerUsername2",
+      LocalDateTime.now()
+    );
+
+    offers.add(offer1);
+    offers.add(offer2);
+  }
+
+  @Test
+  void givenNoOffers_whenGetOfferAvgAmount_shouldReturnOptionalEmpty() {
+    //given
+
+    //when
+    Optional<Amount> avgAmount = product.getOffersAvgAmount();
+
+    //then
+    assertTrue(avgAmount.isEmpty());
+  }
+
+  @Test
+  void givenOffers_whenGetOfferAvgAmount_shouldReturnAvgAmount() {
+    //given
+    product.setOffers(offers);
+
+    //when
+    Optional<Amount> avgAmount = product.getOffersAvgAmount();
+
+    //then
+    assertTrue(avgAmount.isPresent());
+    assertTrue(avgAmount.get().getValue() >= lowerAmount.getValue());
+    assertTrue(avgAmount.get().getValue() <= higherAmount.getValue());
+  }
+
+  @Test
+  void givenNoOffers_whenGetOfferMaxAmounts_shouldReturnOptionalEmpty() {
+    //given
+
+    //when
+    Optional<Amount> maxAmount = product.getOffersMaxAmount();
+
+    //then
+    assertTrue(maxAmount.isEmpty());
+  }
+
+  @Test
+  void givenNoOffers_whenGetOfferMaxAmount_shouldReturnMaxAmount() {
+    //given
+    product.setOffers(offers);
+
+    //when
+    Optional<Amount> maxAmount = product.getOffersMaxAmount();
+
+    //then
+    assertTrue(maxAmount.isPresent());
+    assertEquals(maxAmount.get().getValue(), higherAmount.getValue());
+  }
+
+  @Test
+  void givenNoOffers_whenGetOfferMinAmount_shouldReturnOptionalEmpty() {
+    //given
+
+    //when
+    Optional<Amount> minAmount = product.getOffersMinAmount();
+
+    //then
+    assertTrue(minAmount.isEmpty());
+  }
+
+  @Test
+  void givenNoOffers_whenGetOfferMinAmount_shouldReturnMinAmount() {
+    //given
+    product.setOffers(offers);
+
+    //when
+    Optional<Amount> minAmount = product.getOffersMinAmount();
+
+    //then
+    assertTrue(minAmount.isPresent());
+    assertEquals(minAmount.get().getValue(), lowerAmount.getValue());
+  }
+
+  @Test
+  void givenNoOffers_whenHasOfferWithUsername_shouldReturnFalse() {
+    //given
+
+    //when
+    boolean hasOffer = product.hasOfferWithUsername(buyerUsername1);
+
+    //then
+    assertFalse(hasOffer);
+  }
+
+  @Test
+  void givenOffers_whenHasOfferWithUsername_shouldReturnTrue() {
+    //given
+    product.setOffers(offers);
+
+    //when
+    boolean hasOffer = product.hasOfferWithUsername(buyerUsername1);
+
+    //then
+    assertTrue(hasOffer);
+  }
+
+  @Test
+  void givenInvalidUsername_whenHasOfferWithUsername_shouldReturnFalse() {
+    //given
+    product.setOffers(offers);
+
+    //when
+    boolean hasOffer = product.hasOfferWithUsername("invalidUsername");
+
+    //then
+    assertFalse(hasOffer);
+  }
+
+  @Test
+  void givenLowerPrice_whenIsPriceAcceptable_shouldReturnFalse() {
+    //given
+    Amount lowerPrice = new Amount(productPrice.getValue() - 1);
+
+    //when
+    boolean isPriceAcceptable = product.isPriceAcceptable(lowerPrice);
+
+    //then
+    assertFalse(isPriceAcceptable);
+  }
+
+  @Test
+  void givenHigherPrice_whenIsPriceAcceptable_shouldReturnTrue() {
+    //given
+    Amount higherPrice = new Amount(productPrice.getValue() + 1);
+
+    //when
+    boolean isPriceAcceptable = product.isPriceAcceptable(higherPrice);
+
+    //then
+    assertTrue(isPriceAcceptable);
+  }
+}
