@@ -17,11 +17,11 @@ class OfferAssemblerTest {
   private CreateOfferRequest createOfferRequest;
   private String buyerUsername = "Joe";
   private UUID validproductId = UUID.randomUUID();
-  private UUID invalidProductId = null;
+  private UUID missingProductId = null;
   private String validMessage = "A message";
   private String invalidMessage = "";
   private Number validAmount = 2;
-  private Number invalidAmount = null;
+  private Number missingAmount = null;
 
   @BeforeEach
   void setUp() {
@@ -48,20 +48,20 @@ class OfferAssemblerTest {
   }
 
   @Test
-  void givenInvalidProductId_whenToDto_expectThrowsMissingParameterException() {
+  void givenMissingProductId_whenToDto_expectThrowsMissingParameterException() {
     createOfferRequest.message = validMessage;
     createOfferRequest.amount = validAmount;
 
     assertThrows(
       InvalidParameterException.class,
-      () -> offerAssembler.toDto(createOfferRequest, buyerUsername, invalidProductId)
+      () -> offerAssembler.toDto(createOfferRequest, buyerUsername, missingProductId)
     );
   }
 
   @Test
-  void givenInvalidAmount_whenToDto_expectThrowsMissingParameterException() {
+  void givenMissingAmount_whenToDto_expectThrowsMissingParameterException() {
     createOfferRequest.message = validMessage;
-    createOfferRequest.amount = invalidAmount;
+    createOfferRequest.amount = missingAmount;
 
     assertThrows(
       InvalidParameterException.class,
