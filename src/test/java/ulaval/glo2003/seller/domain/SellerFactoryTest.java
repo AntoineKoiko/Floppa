@@ -29,14 +29,19 @@ class SellerFactoryTest {
   }
 
   @Test
-  void createSeller_shouldCreateSeller() {
+  void createSeller_shouldContainGivenDtoInformation() {
     //given
+    RegisterSellerDto registerSellerDto = createRegisterSellerDto();
 
     //when
-    Seller seller = sellerFactory.createSeller(createRegisterSellerDto());
+    Seller seller = sellerFactory.createSeller(registerSellerDto);
 
     //then
-    assertNotNull(seller);
+    assertEquals(registerSellerDto.getName(), seller.getName());
+    assertEquals(registerSellerDto.getBirthdate(), seller.getBirthdate());
+    assertEquals(registerSellerDto.getEmail(), seller.getEmail());
+    assertEquals(registerSellerDto.getPhoneNumber(), seller.getPhoneNumber());
+    assertEquals(registerSellerDto.getBio(), seller.getBio());
   }
 
   @Test
@@ -51,21 +56,5 @@ class SellerFactoryTest {
     //then
     assertTrue(seller.getCreatedAt().isAfter(before));
     assertTrue(seller.getCreatedAt().isBefore(after));
-  }
-
-  @Test
-  void createSeller_shouldContainGivenDtoInformation() {
-    //given
-    RegisterSellerDto registerSellerDto = createRegisterSellerDto();
-
-    //when
-    Seller seller = sellerFactory.createSeller(registerSellerDto);
-
-    //then
-    assertEquals(registerSellerDto.getName(), seller.getName());
-    assertEquals(registerSellerDto.getBirthdate(), seller.getBirthdate());
-    assertEquals(registerSellerDto.getEmail(), seller.getEmail());
-    assertEquals(registerSellerDto.getPhoneNumber(), seller.getPhoneNumber());
-    assertEquals(registerSellerDto.getBio(), seller.getBio());
   }
 }
