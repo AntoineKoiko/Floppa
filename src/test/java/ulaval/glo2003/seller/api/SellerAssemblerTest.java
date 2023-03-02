@@ -49,7 +49,7 @@ class SellerAssemblerTest {
   }
 
   @Test
-  void sellerInformationtoDTOValid()
+  void sellerInformationToDTOValid()
     throws InvalidParameterException, MissingParameterException {
     RegisterSellerDto registerSellerDto = sellerAssembler.toDto(registerSellerRequest);
 
@@ -61,7 +61,7 @@ class SellerAssemblerTest {
   }
 
   @Test
-  void sellerbirthdaveInvalidThrows() {
+  void sellerBirthdateInvalidThrows() {
     registerSellerRequest.birthdate = invalidBirthDate;
 
     Assert.assertThrows(
