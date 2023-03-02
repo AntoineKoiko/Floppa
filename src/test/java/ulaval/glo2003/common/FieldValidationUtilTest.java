@@ -1,17 +1,17 @@
 package ulaval.glo2003.common;
 
-import com.fasterxml.jackson.annotation.JsonTypeInfo;
-import org.junit.Assert;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-import ulaval.glo2003.app.exceptions.InvalidParameterException;
-import ulaval.glo2003.app.exceptions.MissingParameterException;
-
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 
+import ulaval.glo2003.app.exceptions.InvalidParameterException;
+import ulaval.glo2003.app.exceptions.MissingParameterException;
+
+import org.junit.Assert;
+import org.junit.jupiter.api.Test;
+import ulaval.glo2003.product.domain.ProductCategory;
+
 import static com.google.common.truth.Truth.assertThat;
-import static org.junit.jupiter.api.Assertions.*;
+
 
 class FieldValidationUtilTest {
 
@@ -82,6 +82,20 @@ class FieldValidationUtilTest {
     }
 
     @Test
-    void validateProductCategory() {
+    void validateProductCategoryReturnValidProductCategory() throws InvalidParameterException, MissingParameterException {
+        String category = "sports";
+
+        ProductCategory productCategory = FieldValidationUtil.validateProductCategory(category, field);
+
+        assertThat(productCategory).isEqualTo(ProductCategory.SPORTS);
+    }
+
+    @Test
+    void validateProductCategoryThrowsOnInvalidProductCategory(){
+        String invalidCategory = "clothing";
+
+        Assert.assertThrows(InvalidParameterException.class,
+                () -> FieldValidationUtil.validateProductCategory(invalidCategory,field));
+
     }
 }
