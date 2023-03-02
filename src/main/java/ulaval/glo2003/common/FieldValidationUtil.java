@@ -41,13 +41,16 @@ public class FieldValidationUtil {
       return LocalDate.parse(stringValidatedValue, DateTimeFormatter.ISO_LOCAL_DATE);
     } catch (DateTimeParseException e) {
       try {
-        return LocalDate.parse(stringValidatedValue, DateTimeFormatter.ISO_ZONED_DATE_TIME);
-      }catch (DateTimeParseException e2){
+        return LocalDate.parse(
+          stringValidatedValue,
+          DateTimeFormatter.ISO_ZONED_DATE_TIME
+        );
+      } catch (DateTimeParseException e2) {
         throw new InvalidParameterException(
-                String.format(
-                        "field '%s' is not a valid date. Update your request to ISO format.",
-                        fieldName
-                )
+          String.format(
+            "field '%s' is not a valid date. Update your request to ISO format.",
+            fieldName
+          )
         );
       }
     }

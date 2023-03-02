@@ -1,101 +1,110 @@
 package ulaval.glo2003.common;
 
-import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
-
-import ulaval.glo2003.app.exceptions.InvalidParameterException;
-import ulaval.glo2003.app.exceptions.MissingParameterException;
-
-import org.junit.Assert;
-import org.junit.jupiter.api.Test;
-import ulaval.glo2003.product.domain.ProductCategory;
-
 import static com.google.common.truth.Truth.assertThat;
 
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import org.junit.Assert;
+import org.junit.jupiter.api.Test;
+import ulaval.glo2003.app.exceptions.InvalidParameterException;
+import ulaval.glo2003.app.exceptions.MissingParameterException;
+import ulaval.glo2003.product.domain.ProductCategory;
 
 class FieldValidationUtilTest {
 
+  private String field = "field";
 
-    private String field = "field";
+  @Test
+  void validateNotEmptyNotNullStringReturnOriginalStringIfNotBlank()
+    throws MissingParameterException {
+    String aString = "String";
 
+    String aTester = FieldValidationUtil.validateNotEmptyNotNullString(aString, field);
 
-    @Test
-    void validateNotEmptyNotNullStringReturnOriginalStringIfNotBlank() throws MissingParameterException {
-        String aString = "String";
+    assertThat(aTester).isEqualTo(aString);
+  }
 
-        String aTester = FieldValidationUtil.validateNotEmptyNotNullString(aString,field);
+  @Test
+  void validateNotEmptyNotNullStringThrowsOnEmptyString() {
+    String emptyString = "";
 
-        assertThat(aTester).isEqualTo(aString);
-    }
+    Assert.assertThrows(
+      MissingParameterException.class,
+      () -> FieldValidationUtil.validateNotEmptyNotNullString(emptyString, field)
+    );
+  }
 
-    @Test
-    void validateNotEmptyNotNullStringThrowsOnEmptyString() {
-        String emptyString = "";
+  @Test
+  void validateNotEmptyNotNullStringThrowsOnNull() {
+    Assert.assertThrows(
+      MissingParameterException.class,
+      () -> FieldValidationUtil.validateNotEmptyNotNullString(null, field)
+    );
+  }
 
-        Assert.assertThrows(MissingParameterException.class,
-                () -> FieldValidationUtil.validateNotEmptyNotNullString(emptyString,field));
-    }
+  @Test
+  void validateNotNullThowsOnNull() {
+    Assert.assertThrows(
+      MissingParameterException.class,
+      () -> FieldValidationUtil.validateNotNull(null, field)
+    );
+  }
 
-    @Test
-    void validateNotEmptyNotNullStringThrowsOnNull(){
+  @Test
+  void validateDateFormatYYYYMMDD()
+    throws InvalidParameterException, MissingParameterException {
+    String dateString = "2001-12-12";
+    LocalDate dateValide = LocalDate.parse(dateString);
 
-        Assert.assertThrows(MissingParameterException.class,
-                () -> FieldValidationUtil.validateNotEmptyNotNullString(null,field));
+    LocalDate dateATester = FieldValidationUtil.validateDate(dateString, field);
 
-    }
+    assertThat(dateATester).isEqualTo(dateValide);
+  }
 
-    @Test
-    void validateNotNullThowsOnNull() {
+  @Test
+  void validateDateFormatYYYYMMDDTHHHHHH()
+    throws InvalidParameterException, MissingParameterException {
+    String dateString = "2020-05-01T22:49:56.917Z";
+    LocalDate dateValide = LocalDate.parse(
+      dateString,
+      DateTimeFormatter.ISO_ZONED_DATE_TIME
+    );
 
-        Assert.assertThrows(MissingParameterException.class,
-                () -> FieldValidationUtil.validateNotNull( null, field));
-    }
+    LocalDate dateATester = FieldValidationUtil.validateDate(dateString, field);
 
-    @Test
-    void validateDateFormatYYYYMMDD() throws InvalidParameterException, MissingParameterException {
-        String dateString = "2001-12-12";
-        LocalDate dateValide = LocalDate.parse(dateString);
+    assertThat(dateATester).isEqualTo(dateValide);
+  }
 
-        LocalDate dateATester = FieldValidationUtil.validateDate(dateString,field);
+  @Test
+  void validateDateFormatThrowsOnInvalidDateFormat() {
+    String invalidDate = "12-24-1999";
 
-        assertThat(dateATester).isEqualTo(dateValide);
+    Assert.assertThrows(
+      InvalidParameterException.class,
+      () -> FieldValidationUtil.validateDate(invalidDate, field)
+    );
+  }
 
-    }
+  @Test
+  void validateProductCategoryReturnValidProductCategory()
+    throws InvalidParameterException, MissingParameterException {
+    String category = "sports";
 
-    @Test
-    void validateDateFormatYYYYMMDDTHHHHHH() throws InvalidParameterException, MissingParameterException{
-        String dateString = "2020-05-01T22:49:56.917Z";
-        LocalDate dateValide = LocalDate.parse(dateString, DateTimeFormatter.ISO_ZONED_DATE_TIME);
+    ProductCategory productCategory = FieldValidationUtil.validateProductCategory(
+      category,
+      field
+    );
 
-        LocalDate dateATester = FieldValidationUtil.validateDate(dateString , field);
+    assertThat(productCategory).isEqualTo(ProductCategory.SPORTS);
+  }
 
-        assertThat(dateATester).isEqualTo(dateValide);
-    }
+  @Test
+  void validateProductCategoryThrowsOnInvalidProductCategory() {
+    String invalidCategory = "clothing";
 
-
-    @Test
-    void validateDateFormatThrowsOnInvalidDateFormat(){
-        String invalidDate = "12-24-1999";
-
-        Assert.assertThrows(InvalidParameterException.class,
-                () -> FieldValidationUtil.validateDate(invalidDate, field));
-    }
-
-    @Test
-    void validateProductCategoryReturnValidProductCategory() throws InvalidParameterException, MissingParameterException {
-        String category = "sports";
-
-        ProductCategory productCategory = FieldValidationUtil.validateProductCategory(category, field);
-
-        assertThat(productCategory).isEqualTo(ProductCategory.SPORTS);
-    }
-
-    @Test
-    void validateProductCategoryThrowsOnInvalidProductCategory(){
-        String invalidCategory = "clothing";
-
-        Assert.assertThrows(InvalidParameterException.class,
-                () -> FieldValidationUtil.validateProductCategory(invalidCategory,field));
-
-    }
+    Assert.assertThrows(
+      InvalidParameterException.class,
+      () -> FieldValidationUtil.validateProductCategory(invalidCategory, field)
+    );
+  }
 }
