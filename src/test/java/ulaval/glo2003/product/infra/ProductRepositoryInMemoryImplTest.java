@@ -3,9 +3,9 @@ package ulaval.glo2003.product.infra;
 import static org.junit.jupiter.api.Assertions.*;
 
 import java.util.*;
-import org.junit.Before;
-import org.junit.Test;
 import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.function.Executable;
 import ulaval.glo2003.app.exceptions.ItemNotFoundException;
 import ulaval.glo2003.common.Amount;
@@ -19,7 +19,7 @@ class ProductRepositoryInMemoryImplTest {
   private List<Product> products;
   private ProductRepository productRepository;
 
-  @Before
+  @BeforeEach
   private void setUp() {
     products = new ArrayList<>();
     productRepository = new ProductRepositoryInMemoryImpl(products);
@@ -33,15 +33,6 @@ class ProductRepositoryInMemoryImplTest {
     UUID sellerId = UUID.randomUUID();
     ProductCategory category = ProductCategory.HOUSING;
     return new Product(id, title, description, price, category, new Date(), sellerId);
-  }
-
-  private SearchProductFilterDto createEmptyProductFilter() {
-    Optional<UUID> sellerId = Optional.empty();
-    Optional<String> title = Optional.empty();
-    Optional<ProductCategory> category = Optional.empty();
-    Optional<Amount> minPrice = Optional.empty();
-    Optional<Amount> maxPrice = Optional.empty();
-    return new SearchProductFilterDto(sellerId, title, category, minPrice, maxPrice);
   }
 
   @Test
@@ -395,5 +386,31 @@ class ProductRepositoryInMemoryImplTest {
 
     //then
     Assertions.assertTrue(actualProducts.isEmpty());
+  }
+
+  @Test
+  void findWithFilters_whenNoFilters_thenReturnAllProducts() {
+    //given
+    Product product = this.createProduct();
+    products.add(product);
+
+    Optional<UUID> sellerId = Optional.empty();
+    Optional<String> title = Optional.empty();
+    Optional<ProductCategory> category = Optional.empty();
+    Optional<Amount> minPrice = Optional.empty();
+    Optional<Amount> maxPrice = Optional.empty();
+    SearchProductFilterDto filter = new SearchProductFilterDto(
+      sellerId,
+      title,
+      category,
+      minPrice,
+      maxPrice
+    );
+
+    //when
+    List<Product> actualProducts = productRepository.findWithFilters(filter);
+
+    //then
+    Assertions.assertEquals(products.size(), actualProducts.size());
   }
 }
