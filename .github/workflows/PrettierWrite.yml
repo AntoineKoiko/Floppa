@@ -1,0 +1,42 @@
+# This workflow will build a Java project with Maven, and cache/restore any dependencies to improve the workflow execution time
+# For more information see: https://docs.github.com/en/actions/automating-builds-and-tests/building-and-testing-java-with-maven
+
+# This workflow uses actions that are not certified by GitHub.
+# They are provided by a third-party and are governed by
+# separate terms of service, privacy policy, and support
+# documentation.
+
+name: Java CI with Maven
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build:
+
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v3
+      with:
+      ref: ${{ github.head_ref }}
+    - name: Set up JDK 11
+      uses: actions/setup-java@v3
+      with:
+        java-version: '11'
+        distribution: 'temurin'
+        cache: maven
+    - name: Prettier
+      run: mvn prettier:write
+    - uses: stefanzweifel/git-auto-commit-action@v4
+      with:
+        commit_message: chore (/src) Automated prettier application
+        commit_user_name: GitHub Action
+        commit_user_email: action@github.com
+    - name: Clean and Test
+      run: mvn clean test
+    - name: Build with Maven
+      run: mvn -B package --file pom.xml
