@@ -1,26 +1,26 @@
 package ulaval.glo2003.common;
 
-import org.junit.jupiter.api.Test;
-
 import static com.google.common.truth.Truth.assertThat;
 import static org.junit.jupiter.api.Assertions.*;
 
+import org.junit.jupiter.api.Test;
+
 class EmailTest {
-    private String invalidEmail = "test@test";
-    private String validEmail = "test@mail.ca";
 
-    @Test
-    void givenInvalidEmail_isValidReturnsFalse() {
-        Email email = new Email(invalidEmail);
+  private String invalidEmail = "test@test";
+  private String validEmail = "test@mail.ca";
 
-        assertThat(email.isValid()).isFalse();
-    }
+  @Test
+  void givenInvalidEmail_isValidReturnsFalse() {
+    Email email = new Email(invalidEmail);
 
-    @Test
-    void givenValidEmail_isValidReturnsTrue() {
-        Email email = new Email(validEmail);
+    assertThat(email.isValid()).isFalse();
+  }
 
-        assertThat(email.isValid()).isTrue();
-    }
+  @Test
+  void givenValidEmail_isValidReturnsTrue() {
+    Email email = new Email(validEmail);
 
+    assertThat(email.isValid()).isTrue();
+  }
 }
