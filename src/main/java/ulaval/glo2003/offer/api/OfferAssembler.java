@@ -5,8 +5,8 @@ import ulaval.glo2003.app.exceptions.InvalidParameterException;
 import ulaval.glo2003.app.exceptions.MissingParameterException;
 import ulaval.glo2003.common.Amount;
 import ulaval.glo2003.common.FieldValidationUtil;
-import ulaval.glo2003.product.api.CreateOfferRequest;
-import ulaval.glo2003.product.domain.CreateOfferDto;
+import ulaval.glo2003.product.api.request.CreateOfferRequest;
+import ulaval.glo2003.product.domain.dto.CreateOfferDto;
 
 public class OfferAssembler {
 

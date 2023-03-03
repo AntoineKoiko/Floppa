@@ -7,7 +7,7 @@ import java.util.UUID;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import ulaval.glo2003.common.Amount;
-import ulaval.glo2003.product.domain.CreateOfferDto;
+import ulaval.glo2003.product.domain.dto.CreateOfferDto;
 
 class OfferFactoryTest {
 

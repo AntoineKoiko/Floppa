@@ -1,4 +1,4 @@
-package ulaval.glo2003.seller.domain;
+package ulaval.glo2003.seller.domain.dto;
 
 import java.time.LocalDateTime;
 import ulaval.glo2003.common.Amount;

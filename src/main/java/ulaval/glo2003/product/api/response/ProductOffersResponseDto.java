@@ -1,4 +1,4 @@
-package ulaval.glo2003.product.api;
+package ulaval.glo2003.product.api.response;
 
 import java.util.Optional;
 import ulaval.glo2003.common.Amount;

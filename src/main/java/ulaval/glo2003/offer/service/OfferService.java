@@ -5,7 +5,7 @@ import java.util.UUID;
 import ulaval.glo2003.offer.domain.Offer;
 import ulaval.glo2003.offer.domain.OfferFactory;
 import ulaval.glo2003.offer.domain.OfferRepository;
-import ulaval.glo2003.product.domain.CreateOfferDto;
+import ulaval.glo2003.product.domain.dto.CreateOfferDto;
 
 public class OfferService {
 

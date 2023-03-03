@@ -1,13 +1,13 @@
 package ulaval.glo2003.product.domain;
 
-import java.util.List;
 import java.util.Optional;
-import java.util.stream.Collectors;
 import ulaval.glo2003.common.Amount;
-import ulaval.glo2003.product.api.ProductOffersResponseDto;
+import ulaval.glo2003.product.api.response.ProductOffersResponseDto;
+import ulaval.glo2003.product.domain.dto.GetProductResponseDto;
+import ulaval.glo2003.product.domain.dto.ProductSellerDto;
 import ulaval.glo2003.seller.domain.Seller;
 
-public class ProductDtoMapper {
+public class ProductDtoAssembler {
 
   public ProductSellerDto productSellerToDto(Seller seller) {
     return new ProductSellerDto(seller.getId().toString(), seller.getName());

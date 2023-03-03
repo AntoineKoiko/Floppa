@@ -1,10 +1,8 @@
 package ulaval.glo2003.seller.domain;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.UUID;
-import ulaval.glo2003.common.Email;
-import ulaval.glo2003.common.PhoneNumber;
+import ulaval.glo2003.seller.domain.dto.RegisterSellerDto;
 
 public class SellerFactory {
 

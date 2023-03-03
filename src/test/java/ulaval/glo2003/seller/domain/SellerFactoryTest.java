@@ -8,6 +8,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import ulaval.glo2003.common.Email;
 import ulaval.glo2003.common.PhoneNumber;
+import ulaval.glo2003.seller.domain.dto.RegisterSellerDto;
 
 class SellerFactoryTest {
 

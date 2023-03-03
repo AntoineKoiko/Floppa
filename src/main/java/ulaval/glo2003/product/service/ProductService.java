@@ -8,8 +8,9 @@ import ulaval.glo2003.app.exceptions.ItemNotFoundException;
 import ulaval.glo2003.app.exceptions.NotPermittedException;
 import ulaval.glo2003.offer.domain.Offer;
 import ulaval.glo2003.offer.service.OfferService;
-import ulaval.glo2003.product.api.ProductOffersResponseDto;
+import ulaval.glo2003.product.api.response.ProductOffersResponseDto;
 import ulaval.glo2003.product.domain.*;
+import ulaval.glo2003.product.domain.dto.*;
 import ulaval.glo2003.seller.domain.Seller;
 import ulaval.glo2003.seller.domain.SellerRepository;
 
@@ -20,14 +21,14 @@ public class ProductService {
   private final ProductRepository productRepository;
   private final SellerRepository sellerRepository;
   private final ProductFactory productFactory;
-  private final ProductDtoMapper productDtoMapper;
+  private final ProductDtoAssembler productDtoMapper;
   private final OfferService offerService;
 
   public ProductService(
     ProductRepository productRepository,
     SellerRepository sellerRepository,
     ProductFactory productFactory,
-    ProductDtoMapper productDtoMapper,
+    ProductDtoAssembler productDtoMapper,
     OfferService offerService
   ) {
     this.productFactory = productFactory;

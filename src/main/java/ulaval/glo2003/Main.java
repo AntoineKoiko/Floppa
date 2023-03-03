@@ -15,14 +15,14 @@ import ulaval.glo2003.offer.infra.OfferRepositoryInMemoryImpl;
 import ulaval.glo2003.offer.service.OfferService;
 import ulaval.glo2003.product.api.ProductAssembler;
 import ulaval.glo2003.product.api.ProductResource;
-import ulaval.glo2003.product.domain.ProductDtoMapper;
+import ulaval.glo2003.product.domain.ProductDtoAssembler;
 import ulaval.glo2003.product.domain.ProductFactory;
 import ulaval.glo2003.product.domain.ProductRepository;
 import ulaval.glo2003.product.infra.ProductRepositoryInMemoryImpl;
 import ulaval.glo2003.product.service.ProductService;
 import ulaval.glo2003.seller.api.SellerAssembler;
 import ulaval.glo2003.seller.api.SellerResource;
-import ulaval.glo2003.seller.domain.SellerDtoMapper;
+import ulaval.glo2003.seller.domain.SellerDtoAssembler;
 import ulaval.glo2003.seller.domain.SellerFactory;
 import ulaval.glo2003.seller.domain.SellerRepository;
 import ulaval.glo2003.seller.infra.SellerRepositoryInMemoryImpl;
@@ -37,7 +37,7 @@ public class Main {
   ) {
     SellerFactory sellerFactory = new SellerFactory();
 
-    SellerDtoMapper sellerDtoMapper = new SellerDtoMapper();
+    SellerDtoAssembler sellerDtoMapper = new SellerDtoAssembler();
     SellerService sellerService = new SellerService(
       sellerRepository,
       offerRepository,
@@ -99,7 +99,7 @@ public class Main {
     OfferFactory offerFactory = new OfferFactory();
     OfferService offerService = new OfferService(offerRepository, offerFactory);
 
-    ProductDtoMapper productDtoMapper = new ProductDtoMapper();
+    ProductDtoAssembler productDtoMapper = new ProductDtoAssembler();
     ProductService productService = new ProductService(
       productRepository,
       sellerRepository,

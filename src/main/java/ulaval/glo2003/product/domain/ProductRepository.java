@@ -3,7 +3,7 @@ package ulaval.glo2003.product.domain;
 import java.util.List;
 import java.util.UUID;
 import ulaval.glo2003.app.exceptions.ItemNotFoundException;
-import ulaval.glo2003.offer.domain.Offer;
+import ulaval.glo2003.product.domain.dto.SearchProductFilterDto;
 
 public interface ProductRepository {
   public void save(Product product);

@@ -3,6 +3,7 @@ package ulaval.glo2003.product.domain;
 import java.util.Date;
 import java.util.UUID;
 import ulaval.glo2003.common.Amount;
+import ulaval.glo2003.product.domain.dto.ProductDto;
 
 public class ProductFactory {
 

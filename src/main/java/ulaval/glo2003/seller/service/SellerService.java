@@ -9,6 +9,7 @@ import ulaval.glo2003.offer.domain.OfferRepository;
 import ulaval.glo2003.product.domain.Product;
 import ulaval.glo2003.product.service.ProductService;
 import ulaval.glo2003.seller.domain.*;
+import ulaval.glo2003.seller.domain.dto.*;
 
 public class SellerService {
 
@@ -16,14 +17,14 @@ public class SellerService {
   private final OfferRepository offerRepository;
   private final SellerFactory sellerFactory;
   private final ProductService productService;
-  private final SellerDtoMapper sellerDtoMapper;
+  private final SellerDtoAssembler sellerDtoMapper;
 
   public SellerService(
     SellerRepository sellerRepository,
     OfferRepository offerRepository,
     SellerFactory sellerFactory,
     ProductService productService,
-    SellerDtoMapper sellerDtoMapper
+    SellerDtoAssembler sellerDtoMapper
   ) {
     this.sellerRepository = sellerRepository;
     this.offerRepository = offerRepository;

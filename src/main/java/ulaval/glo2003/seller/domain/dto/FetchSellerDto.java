@@ -1,10 +1,10 @@
-package ulaval.glo2003.seller.domain;
+package ulaval.glo2003.seller.domain.dto;
 
 import java.time.LocalDateTime;
 import java.util.Date;
 import java.util.List;
 import java.util.UUID;
-import ulaval.glo2003.product.domain.ProductDto;
+import ulaval.glo2003.product.domain.dto.ProductDto;
 
 public class FetchSellerDto {
 

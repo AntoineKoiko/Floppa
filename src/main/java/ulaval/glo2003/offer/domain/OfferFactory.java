@@ -1,7 +1,7 @@
 package ulaval.glo2003.offer.domain;
 
 import java.time.LocalDateTime;
-import ulaval.glo2003.product.domain.CreateOfferDto;
+import ulaval.glo2003.product.domain.dto.CreateOfferDto;
 
 public class OfferFactory {
 

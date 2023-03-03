@@ -1,4 +1,4 @@
-package ulaval.glo2003.seller.domain;
+package ulaval.glo2003.seller.domain.dto;
 
 import java.util.List;
 import java.util.Optional;

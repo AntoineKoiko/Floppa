@@ -3,8 +3,12 @@ package ulaval.glo2003.seller.domain;
 import java.util.List;
 import ulaval.glo2003.offer.domain.Offer;
 import ulaval.glo2003.product.domain.Product;
+import ulaval.glo2003.seller.domain.dto.FetchSellerResponseDto;
+import ulaval.glo2003.seller.domain.dto.OfferDto;
+import ulaval.glo2003.seller.domain.dto.SellerProductDto;
+import ulaval.glo2003.seller.domain.dto.SellerProductOffersDto;
 
-public class SellerDtoMapper {
+public class SellerDtoAssembler {
 
   public FetchSellerResponseDto toFetchSellerResponseDto(
     Seller seller,

@@ -4,17 +4,12 @@ import static com.google.common.truth.Truth.assertThat;
 import static org.junit.jupiter.api.Assertions.*;
 
 import java.time.LocalDate;
-import java.util.Date;
 import org.junit.Assert;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import ulaval.glo2003.app.exceptions.InvalidParameterException;
 import ulaval.glo2003.app.exceptions.MissingParameterException;
-import ulaval.glo2003.common.Email;
-import ulaval.glo2003.common.PhoneNumber;
-import ulaval.glo2003.seller.api.RegisterSellerRequest;
-import ulaval.glo2003.seller.api.SellerAssembler;
-import ulaval.glo2003.seller.domain.RegisterSellerDto;
+import ulaval.glo2003.seller.domain.dto.RegisterSellerDto;
 
 class SellerAssemblerTest {
 

@@ -1,4 +1,4 @@
-package ulaval.glo2003.product.domain;
+package ulaval.glo2003.product.domain.dto;
 
 import java.util.UUID;
 import ulaval.glo2003.common.Amount;

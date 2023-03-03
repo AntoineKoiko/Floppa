@@ -8,8 +8,8 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import ulaval.glo2003.app.exceptions.InvalidParameterException;
 import ulaval.glo2003.app.exceptions.MissingParameterException;
-import ulaval.glo2003.product.api.CreateOfferRequest;
-import ulaval.glo2003.product.domain.CreateOfferDto;
+import ulaval.glo2003.product.api.request.CreateOfferRequest;
+import ulaval.glo2003.product.domain.dto.CreateOfferDto;
 
 class OfferAssemblerTest {
 

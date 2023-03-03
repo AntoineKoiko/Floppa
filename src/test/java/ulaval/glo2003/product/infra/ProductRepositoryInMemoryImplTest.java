@@ -1,7 +1,5 @@
 package ulaval.glo2003.product.infra;
 
-import static org.junit.jupiter.api.Assertions.*;
-
 import java.util.*;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
@@ -12,7 +10,7 @@ import ulaval.glo2003.common.Amount;
 import ulaval.glo2003.product.domain.Product;
 import ulaval.glo2003.product.domain.ProductCategory;
 import ulaval.glo2003.product.domain.ProductRepository;
-import ulaval.glo2003.product.domain.SearchProductFilterDto;
+import ulaval.glo2003.product.domain.dto.SearchProductFilterDto;
 
 class ProductRepositoryInMemoryImplTest {
 

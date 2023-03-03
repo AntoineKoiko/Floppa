@@ -1,21 +1,21 @@
 package ulaval.glo2003.product.infra;
 
-import java.util.Collections;
 import java.util.List;
 import java.util.UUID;
 import java.util.stream.Collectors;
 import ulaval.glo2003.app.exceptions.ItemNotFoundException;
 import ulaval.glo2003.common.Amount;
 import ulaval.glo2003.product.domain.*;
+import ulaval.glo2003.product.domain.dto.SearchProductFilterDto;
 
 public class ProductRepositoryInMemoryImpl implements ProductRepository {
 
   private final List<Product> products;
-  private final ProductDtoMapper productDtoMapper;
+  private final ProductDtoAssembler productDtoMapper;
 
   public ProductRepositoryInMemoryImpl(List<Product> products) {
     this.products = products;
-    this.productDtoMapper = new ProductDtoMapper();
+    this.productDtoMapper = new ProductDtoAssembler();
   }
 
   @Override

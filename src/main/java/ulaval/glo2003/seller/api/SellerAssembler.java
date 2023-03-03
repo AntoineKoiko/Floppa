@@ -9,8 +9,8 @@ import ulaval.glo2003.app.exceptions.MissingParameterException;
 import ulaval.glo2003.common.Email;
 import ulaval.glo2003.common.FieldValidationUtil;
 import ulaval.glo2003.common.PhoneNumber;
-import ulaval.glo2003.seller.domain.RegisterSellerDto;
 import ulaval.glo2003.seller.domain.Seller;
+import ulaval.glo2003.seller.domain.dto.RegisterSellerDto;
 
 public class SellerAssembler {
 
