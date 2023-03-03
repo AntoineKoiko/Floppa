@@ -9,9 +9,7 @@ public class SellerResponseDto {
   public final UUID id;
   public String name;
   public LocalDate birthdate;
-  //TODO: use generic type Email
   public String email;
-  //TODO: use generic type PhoneNumber
   public String phoneNumber;
   public String bio;
   public final LocalDateTime createdAt;

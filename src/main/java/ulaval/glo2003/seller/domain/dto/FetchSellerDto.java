@@ -11,9 +11,7 @@ public class FetchSellerDto {
   private final UUID id;
   private String name;
   private Date birthdate;
-  //TODO: use generic type Email
   private String email;
-  //TODO: use generic type PhoneNumber
   private String phoneNumber;
   private String bio;
   private final LocalDateTime createdAt;

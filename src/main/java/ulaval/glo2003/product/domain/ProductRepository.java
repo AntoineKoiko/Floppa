@@ -6,13 +6,13 @@ import ulaval.glo2003.app.exceptions.ItemNotFoundException;
 import ulaval.glo2003.product.domain.dto.SearchProductFilterDto;
 
 public interface ProductRepository {
-  public void save(Product product);
+  void save(Product product);
 
-  public List<Product> fetchAll();
+  List<Product> fetchAll();
 
-  public Product findById(UUID id) throws ItemNotFoundException;
+  Product findById(UUID id) throws ItemNotFoundException;
 
-  public List<Product> findBySeller(UUID sellerId);
+  List<Product> findBySeller(UUID sellerId);
 
-  public List<Product> findWithFilters(SearchProductFilterDto filters);
+  List<Product> findWithFilters(SearchProductFilterDto filters);
 }
