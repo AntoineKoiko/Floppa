@@ -8,7 +8,7 @@ import java.util.UUID;
 import ulaval.glo2003.app.exceptions.InvalidParameterException;
 import ulaval.glo2003.app.exceptions.ItemNotFoundException;
 import ulaval.glo2003.app.exceptions.MissingParameterException;
-import ulaval.glo2003.seller.domain.*;
+import ulaval.glo2003.seller.domain.Seller;
 import ulaval.glo2003.seller.domain.dto.FetchSellerResponseDto;
 import ulaval.glo2003.seller.domain.dto.RegisterSellerDto;
 import ulaval.glo2003.seller.service.SellerService;

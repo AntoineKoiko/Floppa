@@ -7,7 +7,6 @@ import java.util.Arrays;
 import java.util.Optional;
 import ulaval.glo2003.app.exceptions.InvalidParameterException;
 import ulaval.glo2003.app.exceptions.MissingParameterException;
-import ulaval.glo2003.product.domain.Product;
 import ulaval.glo2003.product.domain.ProductCategory;
 
 public class FieldValidationUtil {

@@ -5,7 +5,10 @@ import java.util.UUID;
 import java.util.stream.Collectors;
 import ulaval.glo2003.app.exceptions.ItemNotFoundException;
 import ulaval.glo2003.common.Amount;
-import ulaval.glo2003.product.domain.*;
+import ulaval.glo2003.product.domain.Product;
+import ulaval.glo2003.product.domain.ProductCategory;
+import ulaval.glo2003.product.domain.ProductDtoAssembler;
+import ulaval.glo2003.product.domain.ProductRepository;
 import ulaval.glo2003.product.domain.dto.SearchProductFilterDto;
 
 public class ProductRepositoryInMemoryImpl implements ProductRepository {

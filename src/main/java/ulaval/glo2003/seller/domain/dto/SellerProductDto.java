@@ -3,7 +3,6 @@ package ulaval.glo2003.seller.domain.dto;
 import java.util.Date;
 import ulaval.glo2003.common.Amount;
 import ulaval.glo2003.product.domain.ProductCategory;
-import ulaval.glo2003.seller.domain.dto.SellerProductOffersDto;
 
 public class SellerProductDto {
 
