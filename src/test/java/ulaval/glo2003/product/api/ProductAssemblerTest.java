@@ -6,8 +6,10 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import ulaval.glo2003.app.exceptions.InvalidParameterException;
 import ulaval.glo2003.app.exceptions.MissingParameterException;
+import ulaval.glo2003.common.Amount;
 import ulaval.glo2003.product.domain.*;
 
+import java.util.Optional;
 import java.util.UUID;
 
 
@@ -68,6 +70,7 @@ class ProductAssemblerTest {
       () -> productAssembler.toDto(productRequest, sellerId)
     );
   }
+
   @Test
   void givenMissingCategory_whenToDto_expectThrowsMissingParameterException() {
     productRequest.title = "Test Product";
@@ -93,50 +96,37 @@ class ProductAssemblerTest {
   }
 
   @Test
-  void givenNullTitle_whenToDto_expectThrowsMissingParameterException() {
-    productRequest.title = null;
+  void givenEmptyTitle_whenToDto_expectThrowsInvalidParameterException() {
+    productRequest.title = "";
     productRequest.description = "This is a test product";
     productRequest.category = "ELECTRONICS";
     productRequest.suggestedPrice = 10.0;
 
     assertThrows(
-      MissingParameterException.class,
+      InvalidParameterException.class,
       () -> productAssembler.toDto(productRequest, sellerId)
     );
   }
 
   @Test
-  void givenNullDescription_whenToDto_expectThrowsMissingParameterException() {
+  void givenEmptyDescription_whenToDto_expectThrowsInvalidParameterException() {
     productRequest.title = "Test Product";
-    productRequest.description = null;
+    productRequest.description = "";
     productRequest.category = "ELECTRONICS";
     productRequest.suggestedPrice = 10.0;
 
     assertThrows(
-      MissingParameterException.class,
+      InvalidParameterException.class,
       () -> productAssembler.toDto(productRequest, sellerId)
     );
   }
 
   @Test
-  void givenNullCategory_whenToDto_expectThrowsMissingParameterException() {
+  void givenEmptyCategory_whenToDto_expectThrowsInvalidParameterException() {
     productRequest.title = "Test Product";
     productRequest.description = "This is a test product";
-    productRequest.category = null;
+    productRequest.category = "";
     productRequest.suggestedPrice = 10.0;
-
-    assertThrows(
-      MissingParameterException.class,
-      () -> productAssembler.toDto(productRequest, sellerId)
-    );
-  }
-
-  @Test
-  void givenNullSuggestedPrice_whenToDto_expectThrowsMissingParameterException() {
-    productRequest.title = "Test Product";
-    productRequest.description = "This is a test product";
-    productRequest.category = "ELECTRONICS";
-    productRequest.suggestedPrice = null;
 
     assertThrows(
       InvalidParameterException.class,
@@ -157,4 +147,65 @@ class ProductAssemblerTest {
     );
   }
 
+  @Test
+  void givenValidInformation_whenToDto_expectSearchProductFilterDto()
+    throws InvalidParameterException, MissingParameterException {
+
+    Optional<UUID> sellerId = Optional.of(UUID.randomUUID());
+    Optional<String> title = Optional.of("test product");
+    Optional<String> category = Optional.of("ELECTRONICS");
+    Optional<String> minimumPrice = Optional.of("10.5");
+    Optional<String> maximumPrice = Optional.of("20.5");
+
+    SearchProductFilterDto searchProductFilterDto = productAssembler.toDto(sellerId, title, category, minimumPrice, maximumPrice);
+
+    assertNotNull(searchProductFilterDto);
+    assertEquals(sellerId, searchProductFilterDto.sellerId);
+    assertEquals(title, searchProductFilterDto.title);
+    assertEquals(category.toString(), searchProductFilterDto.category.toString());
+    assertEquals(
+      new Amount(Double.parseDouble(minimumPrice.orElse(""))).getValue(),
+      searchProductFilterDto.minimumPrice.orElse(new Amount(0)).getValue()
+    );
+    assertEquals(
+      new Amount(Double.parseDouble(maximumPrice.orElse(""))).getValue(),
+      searchProductFilterDto.maximumPrice.orElse(new Amount(0)).getValue()
+    );
+  }
+
+  @Test
+  void givenInvalidCategory_whenSearchProductFilterDtoToDto_expectThrowsInvalidParameterException() {
+
+    assertThrows(
+      InvalidParameterException.class,
+      () -> productAssembler.toDto(
+        Optional.empty(), Optional.empty(),
+        Optional.of("invalid_category"), Optional.empty(),
+        Optional.empty())
+    );
+  }
+
+  @Test
+  void givenInvalidMinimumPrice_whenSearchProductFilterDtoToDto_expectThrowsInvalidParameterException() {
+
+    assertThrows(
+      InvalidParameterException.class,
+      () -> productAssembler.toDto(
+        Optional.empty(), Optional.empty(),
+        Optional.empty(), Optional.of("not a number"),
+        Optional.empty())
+    );
+  }
+
+  @Test
+  void givenInvalidMaximumPrice_whenSearchProductFilterDtoToDto_expectThrowsInvalidParameterException() {
+
+    assertThrows(
+      InvalidParameterException.class,
+      () -> productAssembler.toDto(
+        Optional.empty(), Optional.empty(),
+        Optional.empty(), Optional.empty(),
+        Optional.of("\"not a number"))
+    );
+  }
 }

@@ -6,9 +6,7 @@ import ulaval.glo2003.app.exceptions.InvalidParameterException;
 import ulaval.glo2003.app.exceptions.MissingParameterException;
 import ulaval.glo2003.common.Amount;
 import ulaval.glo2003.common.FieldValidationUtil;
-import ulaval.glo2003.offer.domain.Offer;
 import ulaval.glo2003.product.domain.*;
-import ulaval.glo2003.seller.domain.Seller;
 
 public class ProductAssembler {
 
@@ -26,6 +24,9 @@ public class ProductAssembler {
       productRequest.category,
       "category"
     );
+
+    FieldValidationUtil.validateNotNull(productRequest.suggestedPrice, "suggestedPrice");
+
     Amount suggestedPrice = new Amount(productRequest.suggestedPrice.doubleValue());
 
     if (!suggestedPrice.greaterThanOrEq(new Amount(1))) {
