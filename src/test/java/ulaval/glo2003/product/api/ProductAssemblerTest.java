@@ -217,7 +217,7 @@ class ProductAssemblerTest {
           Optional.empty(),
           Optional.empty(),
           Optional.empty(),
-          Optional.of("\"not a number")
+          Optional.of("not a number")
         )
     );
   }
