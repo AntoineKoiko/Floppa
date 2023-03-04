@@ -16,7 +16,7 @@ public class FieldValidationUtil {
 
   public static String validateNotEmptyNotNullString(String value, String fieldName)
     throws InvalidParameterException, MissingParameterException {
-    validateNotNull(value,fieldName);
+    validateNotNull(value, fieldName);
     return Optional
       .ofNullable(value)
       .filter(v -> !v.isBlank())

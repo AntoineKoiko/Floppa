@@ -2,6 +2,8 @@ package ulaval.glo2003.product.api;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.util.Optional;
+import java.util.UUID;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import ulaval.glo2003.app.exceptions.InvalidParameterException;
@@ -9,11 +11,8 @@ import ulaval.glo2003.app.exceptions.MissingParameterException;
 import ulaval.glo2003.common.Amount;
 import ulaval.glo2003.product.domain.*;
 
-import java.util.Optional;
-import java.util.UUID;
-
-
 class ProductAssemblerTest {
+
   private ProductAssembler productAssembler;
   private ProductRequest productRequest;
   private UUID sellerId;
@@ -34,16 +33,16 @@ class ProductAssemblerTest {
     productRequest.category = "ELECTRONICS";
     productRequest.suggestedPrice = 10.0;
 
-    ProductDto productDto = productAssembler.toDto(
-      productRequest,
-      sellerId
-    );
+    ProductDto productDto = productAssembler.toDto(productRequest, sellerId);
 
     assertNotNull(productDto);
     assertEquals(productDto.getTitle(), productRequest.title);
     assertEquals(productDto.getDescription(), productRequest.description);
     assertEquals(productDto.getCategory().toString(), productRequest.category);
-    assertEquals(productDto.getSuggestedPrice().getValue(), productRequest.suggestedPrice);
+    assertEquals(
+      productDto.getSuggestedPrice().getValue(),
+      productRequest.suggestedPrice
+    );
     assertEquals(productDto.getSellerId(), sellerId);
   }
 
@@ -150,14 +149,19 @@ class ProductAssemblerTest {
   @Test
   void givenValidInformation_whenToDto_expectSearchProductFilterDto()
     throws InvalidParameterException, MissingParameterException {
-
     Optional<UUID> sellerId = Optional.of(UUID.randomUUID());
     Optional<String> title = Optional.of("test product");
     Optional<String> category = Optional.of("ELECTRONICS");
     Optional<String> minimumPrice = Optional.of("10.5");
     Optional<String> maximumPrice = Optional.of("20.5");
 
-    SearchProductFilterDto searchProductFilterDto = productAssembler.toDto(sellerId, title, category, minimumPrice, maximumPrice);
+    SearchProductFilterDto searchProductFilterDto = productAssembler.toDto(
+      sellerId,
+      title,
+      category,
+      minimumPrice,
+      maximumPrice
+    );
 
     assertNotNull(searchProductFilterDto);
     assertEquals(sellerId, searchProductFilterDto.sellerId);
@@ -175,37 +179,46 @@ class ProductAssemblerTest {
 
   @Test
   void givenInvalidCategory_whenSearchProductFilterDtoToDto_expectThrowsInvalidParameterException() {
-
     assertThrows(
       InvalidParameterException.class,
-      () -> productAssembler.toDto(
-        Optional.empty(), Optional.empty(),
-        Optional.of("invalid_category"), Optional.empty(),
-        Optional.empty())
+      () ->
+        productAssembler.toDto(
+          Optional.empty(),
+          Optional.empty(),
+          Optional.of("invalid_category"),
+          Optional.empty(),
+          Optional.empty()
+        )
     );
   }
 
   @Test
   void givenInvalidMinimumPrice_whenSearchProductFilterDtoToDto_expectThrowsInvalidParameterException() {
-
     assertThrows(
       InvalidParameterException.class,
-      () -> productAssembler.toDto(
-        Optional.empty(), Optional.empty(),
-        Optional.empty(), Optional.of("not a number"),
-        Optional.empty())
+      () ->
+        productAssembler.toDto(
+          Optional.empty(),
+          Optional.empty(),
+          Optional.empty(),
+          Optional.of("not a number"),
+          Optional.empty()
+        )
     );
   }
 
   @Test
   void givenInvalidMaximumPrice_whenSearchProductFilterDtoToDto_expectThrowsInvalidParameterException() {
-
     assertThrows(
       InvalidParameterException.class,
-      () -> productAssembler.toDto(
-        Optional.empty(), Optional.empty(),
-        Optional.empty(), Optional.empty(),
-        Optional.of("\"not a number"))
+      () ->
+        productAssembler.toDto(
+          Optional.empty(),
+          Optional.empty(),
+          Optional.empty(),
+          Optional.empty(),
+          Optional.of("\"not a number")
+        )
     );
   }
 }

@@ -53,7 +53,7 @@ class OfferAssemblerTest {
     createOfferRequest.amount = validAmount;
 
     assertThrows(
-      InvalidParameterException.class,
+      MissingParameterException.class,
       () -> offerAssembler.toDto(createOfferRequest, buyerUsername, missingProductId)
     );
   }
@@ -64,18 +64,18 @@ class OfferAssemblerTest {
     createOfferRequest.amount = missingAmount;
 
     assertThrows(
-      InvalidParameterException.class,
+      MissingParameterException.class,
       () -> offerAssembler.toDto(createOfferRequest, buyerUsername, validproductId)
     );
   }
 
   @Test
-  void givenInvalidMessage_whenToDto_expectThrowsMissingParameterException() {
+  void givenInvalidMessage_whenToDto_expectThrowsInvalidParameterException() {
     createOfferRequest.message = invalidMessage;
     createOfferRequest.amount = validAmount;
 
     assertThrows(
-      MissingParameterException.class,
+      InvalidParameterException.class,
       () -> offerAssembler.toDto(createOfferRequest, buyerUsername, validproductId)
     );
   }
