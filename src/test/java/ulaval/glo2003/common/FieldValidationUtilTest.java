@@ -54,25 +54,25 @@ class FieldValidationUtilTest {
   void validateDateFormatYYYYMMDD()
     throws InvalidParameterException, MissingParameterException {
     String dateString = "2001-12-12";
-    LocalDate dateValide = LocalDate.parse(dateString);
+    LocalDate validDate = LocalDate.parse(dateString);
 
-    LocalDate dateATester = FieldValidationUtil.validateDate(dateString, field);
+    LocalDate datetoTest = FieldValidationUtil.validateDate(dateString, field);
 
-    assertThat(dateATester).isEqualTo(dateValide);
+    assertThat(datetoTest).isEqualTo(validDate);
   }
 
   @Test
   void validateDateFormatYYYYMMDDTHHHHHH()
     throws InvalidParameterException, MissingParameterException {
     String dateString = "2020-05-01T22:49:56.917Z";
-    LocalDate dateValide = LocalDate.parse(
+    LocalDate validDate = LocalDate.parse(
       dateString,
       DateTimeFormatter.ISO_ZONED_DATE_TIME
     );
 
-    LocalDate dateATester = FieldValidationUtil.validateDate(dateString, field);
+    LocalDate datetoTest = FieldValidationUtil.validateDate(dateString, field);
 
-    assertThat(dateATester).isEqualTo(dateValide);
+    assertThat(datetoTest).isEqualTo(validDate);
   }
 
   @Test
