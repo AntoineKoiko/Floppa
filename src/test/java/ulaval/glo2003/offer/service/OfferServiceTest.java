@@ -1,22 +1,23 @@
 package ulaval.glo2003.offer.service;
 
+import static org.mockito.Mockito.*;
+
+import java.time.LocalDateTime;
+import java.util.UUID;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import ulaval.glo2003.common.Amount;
 import ulaval.glo2003.offer.domain.Offer;
 import ulaval.glo2003.offer.domain.OfferFactory;
 import ulaval.glo2003.offer.domain.OfferRepository;
 import ulaval.glo2003.product.domain.CreateOfferDto;
 
-import java.time.LocalDateTime;
-import java.util.UUID;
-import ulaval.glo2003.common.Amount;
-
-import static org.mockito.Mockito.*;
 @ExtendWith(MockitoExtension.class)
 class OfferServiceTest {
+
   private OfferService offerService;
   private String message;
   private Amount amount;
@@ -43,8 +44,12 @@ class OfferServiceTest {
   void givenCreateOfferDto_whenCreateOffer_expectOfferIsSaved() {
     LocalDateTime aDate = LocalDateTime.now();
 
-    CreateOfferDto createOfferDto =
-      new CreateOfferDto(message, amount, productId, buyerUserName);
+    CreateOfferDto createOfferDto = new CreateOfferDto(
+      message,
+      amount,
+      productId,
+      buyerUserName
+    );
     Offer offer = new Offer(message, amount, productId, buyerUserName, aDate);
     when(offerFactoryMock.CreateOffer(createOfferDto)).thenReturn(offer);
 
