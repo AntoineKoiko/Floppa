@@ -20,7 +20,7 @@ class ProductRepositoryInMemoryImplTest {
   private ProductRepository productRepository;
 
   @BeforeEach
-  private void setUp() {
+  void setUp() {
     products = new ArrayList<>();
     productRepository = new ProductRepositoryInMemoryImpl(products);
   }

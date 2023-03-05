@@ -83,3 +83,32 @@ et le développement future de l'application.
 
 Le troisième point à améliorer est la communication. Il est important de bien communiquer autant lors des rencontres que lors des révisions de code.
 En effet, une meilleure communication permet de réduire les conflits, de créer un meilleur environnement de travail et d'augmenter l'efficacité.
+
+
+## Planification du travail sur GitHub
+
+### GitHub Project
+
+<img width="1787" alt="Capture d’écran, le 2023-03-04 à 21 37 02" src="https://user-images.githubusercontent.com/98790014/222939203-ed256995-4427-4c7e-a0c9-a731783f9dee.png">
+
+### Milestone
+
+<img width="1787" alt="Capture d’écran, le 2023-03-04 à 21 40 43" src="https://user-images.githubusercontent.com/98790014/222939223-0873a2ed-76b1-41b1-8a43-d323de9dc71d.png">
+
+### Issues
+
+
+<img width="1787" alt="Capture d’écran, le 2023-03-04 à 21 44 37" src="https://user-images.githubusercontent.com/98790014/222939241-4c767230-73ed-426b-83df-ca934911f6c3.png">
+<img width="1787" alt="Capture d’écran, le 2023-03-04 à 21 44 50" src="https://user-images.githubusercontent.com/98790014/222939243-57104ccc-5e40-49ae-ad9e-f5f2a866ce88.png">
+<img width="1787" alt="Capture d’écran, le 2023-03-04 à 21 45 14" src="https://user-images.githubusercontent.com/98790014/222939245-66a6ad3b-586a-4ee7-b2e7-7bf163d8af6f.png">
+
+### Pull request
+
+<img width="1787" alt="Capture d’écran, le 2023-03-04 à 21 46 11" src="https://user-images.githubusercontent.com/98790014/222939309-e0c469e7-1f49-4034-8d56-1fe3192669f4.png">
+<img width="1787" alt="Capture d’écran, le 2023-03-04 à 21 47 06" src="https://user-images.githubusercontent.com/98790014/222939311-4466b7ee-cbcb-46e8-8b4c-da81fc73b215.png">
+<img width="1787" alt="Capture d’écran, le 2023-03-04 à 21 47 13" src="https://user-images.githubusercontent.com/98790014/222939312-6bfe003c-be5d-455f-b358-8029ad0a71af.png">
+<img width="1787" alt="Capture d’écran, le 2023-03-04 à 21 47 23" src="https://user-images.githubusercontent.com/98790014/222939314-0588ca59-2035-4030-a275-7b6cb0fbf65d.png">
+
+### Arbre de Commits
+
+<img width="1659" alt="Capture d’écran, le 2023-03-04 à 21 54 46" src="https://user-images.githubusercontent.com/98790014/222939324-0f375faa-84c7-43bf-8d00-fe5f589acd17.png">
