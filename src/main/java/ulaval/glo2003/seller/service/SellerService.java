@@ -35,6 +35,7 @@ public class SellerService {
   public UUID registerSeller(RegisterSellerDto registerSellerDto) {
     Seller seller = sellerFactory.createSeller(registerSellerDto);
     sellerRepository.save(seller);
+
     return seller.getId();
   }
 

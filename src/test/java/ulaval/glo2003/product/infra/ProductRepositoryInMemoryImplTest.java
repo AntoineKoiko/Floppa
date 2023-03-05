@@ -2,6 +2,7 @@ package ulaval.glo2003.product.infra;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.time.LocalDateTime;
 import java.util.*;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
@@ -32,7 +33,15 @@ class ProductRepositoryInMemoryImplTest {
     Amount price = new Amount(10);
     UUID sellerId = UUID.randomUUID();
     ProductCategory category = ProductCategory.HOUSING;
-    return new Product(id, title, description, price, category, new Date(), sellerId);
+    return new Product(
+      id,
+      title,
+      description,
+      price,
+      category,
+      LocalDateTime.now(),
+      sellerId
+    );
   }
 
   @Test
