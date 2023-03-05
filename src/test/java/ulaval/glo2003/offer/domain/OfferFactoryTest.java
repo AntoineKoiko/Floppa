@@ -27,9 +27,7 @@ class OfferFactoryTest {
       "Joe"
     );
 
-    LocalDateTime dateBeforeCreation = LocalDateTime.now();
-
-    Thread.sleep(1000);
+    LocalDateTime dateBeforeCreation = LocalDateTime.now().minusSeconds(1);
 
     Offer createdOffer = offerFactory.CreateOffer(createOfferDto);
 
