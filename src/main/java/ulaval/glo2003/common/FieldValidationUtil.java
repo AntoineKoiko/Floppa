@@ -15,21 +15,22 @@ public class FieldValidationUtil {
   private FieldValidationUtil() {}
 
   public static String validateNotEmptyNotNullString(String value, String fieldName)
-    throws MissingParameterException {
+    throws InvalidParameterException, MissingParameterException {
+    validateNotNull(value, fieldName);
     return Optional
       .ofNullable(value)
       .filter(v -> !v.isBlank())
       .orElseThrow(() ->
-        new MissingParameterException(
+        new InvalidParameterException(
           String.format("field '%s' is empty or null. Update your request.", fieldName)
         )
       );
   }
 
   public static void validateNotNull(Object value, String fieldName)
-    throws InvalidParameterException {
+    throws MissingParameterException {
     if (value == null) {
-      throw new InvalidParameterException("Missing " + fieldName);
+      throw new MissingParameterException("Missing " + fieldName);
     }
   }
 
