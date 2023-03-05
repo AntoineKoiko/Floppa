@@ -19,7 +19,7 @@ class OfferFactoryTest {
   }
 
   @Test
-  void canCreateOffer() {
+  void canCreateOffer() throws InterruptedException {
     CreateOfferDto createOfferDto = new CreateOfferDto(
       "A message",
       new Amount(2),
@@ -27,7 +27,7 @@ class OfferFactoryTest {
       "Joe"
     );
 
-    LocalDateTime dateBeforeCreation = LocalDateTime.now();
+    LocalDateTime dateBeforeCreation = LocalDateTime.now().minusSeconds(1);
 
     Offer createdOffer = offerFactory.CreateOffer(createOfferDto);
 
