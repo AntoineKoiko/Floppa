@@ -7,7 +7,6 @@ import java.util.Arrays;
 import java.util.Optional;
 import ulaval.glo2003.app.exceptions.InvalidParameterException;
 import ulaval.glo2003.app.exceptions.MissingParameterException;
-import ulaval.glo2003.product.domain.Product;
 import ulaval.glo2003.product.domain.ProductCategory;
 
 public class FieldValidationUtil {
@@ -37,16 +36,22 @@ public class FieldValidationUtil {
   public static LocalDate validateDate(String value, String fieldName)
     throws InvalidParameterException, MissingParameterException {
     String stringValidatedValue = validateNotEmptyNotNullString(value, fieldName);
-
     try {
       return LocalDate.parse(stringValidatedValue, DateTimeFormatter.ISO_LOCAL_DATE);
     } catch (DateTimeParseException e) {
-      throw new InvalidParameterException(
-        String.format(
-          "field '%s' is not a valid date. Update your request to ISO format.",
-          fieldName
-        )
-      );
+      try {
+        return LocalDate.parse(
+          stringValidatedValue,
+          DateTimeFormatter.ISO_ZONED_DATE_TIME
+        );
+      } catch (DateTimeParseException e1) {
+        throw new InvalidParameterException(
+          String.format(
+            "field '%s' is not a valid date. Update your request to ISO format.",
+            fieldName
+          )
+        );
+      }
     }
   }
 
