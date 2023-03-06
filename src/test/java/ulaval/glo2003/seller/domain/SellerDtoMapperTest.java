@@ -1,0 +1,161 @@
+package ulaval.glo2003.seller.domain;
+
+import static com.google.common.truth.Truth.assertThat;
+import static org.junit.jupiter.api.Assertions.*;
+
+import com.google.common.annotations.VisibleForTesting;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
+import java.util.*;
+import org.checkerframework.checker.units.qual.A;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import ulaval.glo2003.common.Amount;
+import ulaval.glo2003.common.Email;
+import ulaval.glo2003.common.PhoneNumber;
+import ulaval.glo2003.offer.domain.Offer;
+import ulaval.glo2003.product.domain.Product;
+import ulaval.glo2003.product.domain.ProductCategory;
+
+class SellerDtoMapperTest {
+
+  private final String message =
+    "Hodor. Hodor hodor, hodor. Hodor hodor hodor hodor hodor. Hodor. Hodor! Hodor hodor, hodor; hodor hodor hodor.";
+  private final String sellerName = "Seller Name";
+  private final LocalDate birthdate = LocalDate.now().minusYears(23);
+  private final Amount amount = new Amount(9.69);
+  private final UUID productId = UUID.randomUUID();
+  private final UUID sellerId = UUID.randomUUID();
+  private final String buyerUserName = "User Name";
+  private final Email email = new Email("email@gmail.com");
+  private final PhoneNumber phoneNumber = new PhoneNumber("14181234567");
+  private final LocalDateTime createdAt = LocalDateTime.now();
+  private final String title = "Nice hairbrush";
+  private final String description = "Pink and all.";
+  private final Amount suggestedPrice = new Amount(34.21);
+  private final ProductCategory category = ProductCategory.BEAUTY;
+  private final Date createdAtProduct = new Date();
+
+  private SellerDtoMapper sellerDtoMapper;
+
+  @BeforeEach
+  public void SetUp() {
+    sellerDtoMapper = new SellerDtoMapper();
+  }
+
+  @Test
+  void productOffertoDtoReturnOfferDto() {
+    Offer offer = new Offer(message, amount, productId, buyerUserName, createdAt);
+
+    OfferDto offerDto = sellerDtoMapper.productOfferToDto(offer);
+
+    assertThat(offerDto.message).isEqualTo(message);
+    assertThat(offerDto.username).isEqualTo(buyerUserName);
+    assertThat(offerDto.amount).isEqualTo(amount.getValue());
+    assertThat(offerDto.createdAt).isEqualTo(createdAt);
+  }
+
+  @Test
+  void toFetchSellerResponseDtoReturnFetchSellerResponseDto() {
+    Optional<Amount> optionalAmount = Optional.of(amount);
+    List<SellerProductDto> products = new ArrayList<>();
+    List<OfferDto> offers = new ArrayList<>();
+    Seller seller = new Seller(
+      sellerId,
+      sellerName,
+      birthdate,
+      email,
+      phoneNumber,
+      message,
+      createdAt
+    );
+    Offer offer = new Offer(message, amount, productId, buyerUserName, createdAt);
+    OfferDto offerDto = sellerDtoMapper.productOfferToDto(offer);
+    offers.add(offerDto);
+    SellerProductOffersDto sellerProductOffersDto = new SellerProductOffersDto(
+      1,
+      optionalAmount,
+      optionalAmount,
+      optionalAmount,
+      offers
+    );
+    products.add(
+      new SellerProductDto(
+        productId.toString(),
+        createdAtProduct,
+        title,
+        description,
+        suggestedPrice,
+        category,
+        sellerProductOffersDto
+      )
+    );
+
+    FetchSellerResponseDto fetchSellerResponseDto = sellerDtoMapper.toFetchSellerResponseDto(
+      seller,
+      products
+    );
+
+    assertThat(fetchSellerResponseDto.name).isEqualTo(sellerName);
+    assertThat(fetchSellerResponseDto.id).isEqualTo(sellerId);
+    assertThat(fetchSellerResponseDto.bio).isEqualTo(message);
+    assertThat(fetchSellerResponseDto.email).isEqualTo(email.toString());
+    assertThat(fetchSellerResponseDto.phoneNumber).isEqualTo(phoneNumber.toString());
+    assertThat(fetchSellerResponseDto.birthdate).isEqualTo(birthdate);
+    assertThat(fetchSellerResponseDto.createdAt).isEqualTo(createdAt);
+    assertThat(fetchSellerResponseDto.products).isEqualTo(products);
+  }
+
+  @Test
+  void productOfferToDtoReturnOfferDto() {
+    Offer offer = new Offer(message, amount, productId, buyerUserName, createdAt);
+
+    OfferDto offerDto = sellerDtoMapper.productOfferToDto(offer);
+
+    assertThat(offerDto.createdAt).isEqualTo(createdAt);
+    assertThat(offerDto.amount).isEqualTo(amount.getValue());
+    assertThat(offerDto.message).isEqualTo(message);
+    assertThat(offerDto.username).isEqualTo(buyerUserName);
+  }
+
+  @Test
+  void productToDtoReturnSellerProductDto() {
+    Optional<Amount> optionalAmount = Optional.of(amount);
+    List<OfferDto> offers = new ArrayList<>();
+    Offer offer = new Offer(message, amount, productId, buyerUserName, createdAt);
+    OfferDto offerDto = sellerDtoMapper.productOfferToDto(offer);
+    offers.add(offerDto);
+
+    SellerProductOffersDto sellerProductOffersDto = new SellerProductOffersDto(
+      1,
+      optionalAmount,
+      optionalAmount,
+      optionalAmount,
+      offers
+    );
+
+    Product product = new Product(
+      productId,
+      title,
+      description,
+      amount,
+      category,
+      createdAtProduct,
+      sellerId
+    );
+
+    SellerProductDto sellerProductDto = sellerDtoMapper.productToDto(
+      product,
+      sellerProductOffersDto
+    );
+
+    assertThat(sellerProductDto.category).isEqualTo(category);
+    assertThat(sellerProductDto.id).isEqualTo(productId.toString());
+    assertThat(sellerProductDto.title).isEqualTo(title);
+    assertThat(sellerProductDto.description).isEqualTo(description);
+    assertThat(sellerProductDto.createdAt).isEqualTo(createdAtProduct);
+    assertThat(sellerProductDto.suggestedPrice).isEqualTo(amount.getValue());
+    assertThat(sellerProductDto.offers).isEqualTo(sellerProductOffersDto);
+  }
+}
