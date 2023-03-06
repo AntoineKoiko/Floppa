@@ -33,7 +33,6 @@ class SellerDtoMapperTest {
   private final Amount suggestedPrice = new Amount(34.21);
   private final ProductCategory category = ProductCategory.BEAUTY;
 
-
   private SellerDtoMapper sellerDtoMapper;
 
   @BeforeEach
