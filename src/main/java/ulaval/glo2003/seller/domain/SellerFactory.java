@@ -1,10 +1,7 @@
 package ulaval.glo2003.seller.domain;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.UUID;
-import ulaval.glo2003.common.Email;
-import ulaval.glo2003.common.PhoneNumber;
 
 public class SellerFactory {
 
@@ -14,11 +11,11 @@ public class SellerFactory {
 
     return new Seller(
       id,
-      registerSellerDto.getName(),
-      registerSellerDto.getBirthdate(),
-      registerSellerDto.getEmail(),
-      registerSellerDto.getPhoneNumber(),
-      registerSellerDto.getBio(),
+      registerSellerDto.name,
+      registerSellerDto.birthdate,
+      registerSellerDto.email,
+      registerSellerDto.phoneNumber,
+      registerSellerDto.bio,
       creationDate
     );
   }
@@ -30,11 +27,11 @@ public class SellerFactory {
   ) {
     return new Seller(
       sellerId,
-      registerSellerDto.getName(),
-      registerSellerDto.getBirthdate(),
-      registerSellerDto.getEmail(),
-      registerSellerDto.getPhoneNumber(),
-      registerSellerDto.getBio(),
+      registerSellerDto.name,
+      registerSellerDto.birthdate,
+      registerSellerDto.email,
+      registerSellerDto.phoneNumber,
+      registerSellerDto.bio,
       creationDate
     );
   }

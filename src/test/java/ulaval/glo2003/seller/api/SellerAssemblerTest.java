@@ -4,16 +4,11 @@ import static com.google.common.truth.Truth.assertThat;
 import static org.junit.jupiter.api.Assertions.*;
 
 import java.time.LocalDate;
-import java.util.Date;
 import org.junit.Assert;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import ulaval.glo2003.app.exceptions.InvalidParameterException;
 import ulaval.glo2003.app.exceptions.MissingParameterException;
-import ulaval.glo2003.common.Email;
-import ulaval.glo2003.common.PhoneNumber;
-import ulaval.glo2003.seller.api.RegisterSellerRequest;
-import ulaval.glo2003.seller.api.SellerAssembler;
 import ulaval.glo2003.seller.domain.RegisterSellerDto;
 
 class SellerAssemblerTest {
@@ -53,11 +48,11 @@ class SellerAssemblerTest {
     throws InvalidParameterException, MissingParameterException {
     RegisterSellerDto registerSellerDto = sellerAssembler.toDto(registerSellerRequest);
 
-    assertThat(registerSellerDto.getBio()).isEqualTo(bio);
-    assertThat(registerSellerDto.getName()).isEqualTo(name);
-    assertThat(registerSellerDto.getEmail().toString()).isEqualTo(validEmail);
-    assertThat(registerSellerDto.getPhoneNumber().toString()).isEqualTo(phoneNumber);
-    assertThat(registerSellerDto.getBirthdate()).isEqualTo(LocalDate.parse(birthdate));
+    assertThat(registerSellerDto.bio).isEqualTo(bio);
+    assertThat(registerSellerDto.name).isEqualTo(name);
+    assertThat(registerSellerDto.email.toString()).isEqualTo(validEmail);
+    assertThat(registerSellerDto.phoneNumber.toString()).isEqualTo(phoneNumber);
+    assertThat(registerSellerDto.birthdate).isEqualTo(LocalDate.parse(birthdate));
   }
 
   @Test

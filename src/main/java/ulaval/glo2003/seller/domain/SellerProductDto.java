@@ -9,11 +9,11 @@ public class SellerProductDto {
 
   public final String id;
   public final LocalDateTime createdAt;
-  public String title;
-  public String description;
-  public double suggestedPrice;
-  public ProductCategory category;
-  public SellerProductOffersDto offers;
+  public final String title;
+  public final String description;
+  public final double suggestedPrice;
+  public final ProductCategory category;
+  public final SellerProductOffersDto offers;
 
   public SellerProductDto(
     String id,

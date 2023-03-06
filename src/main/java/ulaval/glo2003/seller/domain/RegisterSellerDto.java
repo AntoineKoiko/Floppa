@@ -6,11 +6,11 @@ import ulaval.glo2003.common.PhoneNumber;
 
 public class RegisterSellerDto {
 
-  private String name;
-  private LocalDate birthdate;
-  private Email email;
-  private PhoneNumber phoneNumber;
-  private String bio;
+  public final String name;
+  public final LocalDate birthdate;
+  public final Email email;
+  public final PhoneNumber phoneNumber;
+  public final String bio;
 
   public RegisterSellerDto(
     String name,
@@ -23,46 +23,6 @@ public class RegisterSellerDto {
     this.birthdate = birthdate;
     this.email = email;
     this.phoneNumber = phoneNumber;
-    this.bio = bio;
-  }
-
-  public String getName() {
-    return name;
-  }
-
-  public void setName(String name) {
-    this.name = name;
-  }
-
-  public LocalDate getBirthdate() {
-    return birthdate;
-  }
-
-  public void setBirthdate(LocalDate birthdate) {
-    this.birthdate = birthdate;
-  }
-
-  public Email getEmail() {
-    return email;
-  }
-
-  public void setEmail(Email email) {
-    this.email = email;
-  }
-
-  public PhoneNumber getPhoneNumber() {
-    return phoneNumber;
-  }
-
-  public void setPhoneNumber(PhoneNumber phoneNumber) {
-    this.phoneNumber = phoneNumber;
-  }
-
-  public String getBio() {
-    return bio;
-  }
-
-  public void setBio(String bio) {
     this.bio = bio;
   }
 }

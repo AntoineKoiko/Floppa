@@ -10,7 +10,6 @@ import ulaval.glo2003.app.exceptions.InvalidParameterException;
 import ulaval.glo2003.app.exceptions.ItemNotFoundException;
 import ulaval.glo2003.app.exceptions.MissingParameterException;
 import ulaval.glo2003.app.exceptions.NotPermittedException;
-import ulaval.glo2003.common.Amount;
 import ulaval.glo2003.offer.api.OfferAssembler;
 import ulaval.glo2003.offer.service.OfferService;
 import ulaval.glo2003.product.domain.*;

@@ -36,14 +36,25 @@ class ProductAssemblerTest {
     ProductDto productDto = productAssembler.toDto(productRequest, sellerId);
 
     assertNotNull(productDto);
-    assertEquals(productDto.getTitle(), productRequest.title);
-    assertEquals(productDto.getDescription(), productRequest.description);
-    assertEquals(productDto.getCategory().toString(), productRequest.category);
-    assertEquals(
-      productDto.getSuggestedPrice().getValue(),
-      productRequest.suggestedPrice
+    assertEquals(productDto.title, productRequest.title);
+    assertEquals(productDto.description, productRequest.description);
+    assertEquals(productDto.category.toString(), productRequest.category);
+    assertEquals(productDto.suggestedPrice.getValue(), productRequest.suggestedPrice);
+    assertEquals(productDto.sellerId, sellerId);
+  }
+
+  @Test
+  void givenNullSellerId_whenToDto_expectThrowsInvalidParameterException() {
+    UUID nullSellerId = null;
+    productRequest.title = "Test Product";
+    productRequest.description = "This is a test product";
+    productRequest.category = "ELECTRONICS";
+    productRequest.suggestedPrice = 10.0;
+
+    assertThrows(
+      MissingParameterException.class,
+      () -> productAssembler.toDto(productRequest, nullSellerId)
     );
-    assertEquals(productDto.getSellerId(), sellerId);
   }
 
   @Test

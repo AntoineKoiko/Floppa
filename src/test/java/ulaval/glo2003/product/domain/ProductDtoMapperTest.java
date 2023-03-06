@@ -3,6 +3,7 @@ package ulaval.glo2003.product.domain;
 import static com.google.common.truth.Truth.assertThat;
 import static com.google.common.truth.Truth8.assertThat;
 
+import java.time.LocalDateTime;
 import java.util.Date;
 import java.util.Optional;
 import java.util.UUID;
@@ -21,7 +22,7 @@ class ProductDtoMapperTest {
   private final String description = "Pink and all.";
   private final Amount suggestedPrice = new Amount(34.21);
   private final ProductCategory category = ProductCategory.BEAUTY;
-  private final Date createdAt = new Date();
+  private final LocalDateTime createdAt = LocalDateTime.now();
   private final String sellerName = "SellerName";
   private final int count = 1;
   private Amount avgAmount = new Amount(33.33);
