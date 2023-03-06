@@ -45,10 +45,6 @@ public class ProductDto {
     return suggestedPrice;
   }
 
-  public void setSuggestedPrice(Amount suggestedPrice) {
-    this.suggestedPrice = suggestedPrice;
-  }
-
   public ProductCategory getCategory() {
     return category;
   }
