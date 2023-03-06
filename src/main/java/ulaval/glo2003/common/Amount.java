@@ -19,8 +19,4 @@ public class Amount {
   public boolean greaterThanOrEq(Amount otherAmount) {
     return this.dollar >= otherAmount.getValue();
   }
-
-  public void setDollar(double Amount) {
-    this.dollar = Amount;
-  }
 }
