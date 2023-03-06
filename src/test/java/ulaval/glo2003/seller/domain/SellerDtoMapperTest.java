@@ -1,14 +1,11 @@
 package ulaval.glo2003.seller.domain;
 
 import static com.google.common.truth.Truth.assertThat;
-import static org.junit.jupiter.api.Assertions.*;
+import static com.google.common.truth.Truth8.assertThat;
 
-import com.google.common.annotations.VisibleForTesting;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.time.ZoneId;
 import java.util.*;
-import org.checkerframework.checker.units.qual.A;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import ulaval.glo2003.common.Amount;
@@ -45,7 +42,7 @@ class SellerDtoMapperTest {
   }
 
   @Test
-  void productOffertoDtoReturnOfferDto() {
+  void productOfferToDtoReturnOfferDto() {
     Offer offer = new Offer(message, amount, productId, buyerUserName, createdAt);
 
     OfferDto offerDto = sellerDtoMapper.productOfferToDto(offer);
@@ -108,15 +105,29 @@ class SellerDtoMapperTest {
   }
 
   @Test
-  void productOfferToDtoReturnOfferDto() {
+  void sellerProductOffersToDtoReturnSellerProductDto() {
+    List<OfferDto> offers = new ArrayList<>();
     Offer offer = new Offer(message, amount, productId, buyerUserName, createdAt);
-
     OfferDto offerDto = sellerDtoMapper.productOfferToDto(offer);
+    offers.add(offerDto);
+    Optional<Amount> optionalAmount = Optional.of(amount);
+    OfferStatistics offerStatistics = new OfferStatistics(
+      optionalAmount,
+      optionalAmount,
+      optionalAmount
+    );
 
-    assertThat(offerDto.createdAt).isEqualTo(createdAt);
-    assertThat(offerDto.amount).isEqualTo(amount.getValue());
-    assertThat(offerDto.message).isEqualTo(message);
-    assertThat(offerDto.username).isEqualTo(buyerUserName);
+    SellerProductOffersDto sellerProductOffersDto = sellerDtoMapper.sellerProductOffersToDto(
+      1,
+      offerStatistics,
+      offers
+    );
+
+    assertThat(sellerProductOffersDto.count).isEqualTo(1);
+    assertThat(sellerProductOffersDto.items).isEqualTo(offers);
+    assertThat(sellerProductOffersDto.avgAmount).hasValue(amount.getValue());
+    assertThat(sellerProductOffersDto.minAmount).hasValue(amount.getValue());
+    assertThat(sellerProductOffersDto.maxAmount).hasValue(amount.getValue());
   }
 
   @Test
