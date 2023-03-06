@@ -1,19 +1,18 @@
 package ulaval.glo2003.product.domain;
 
 import java.util.Date;
-import ulaval.glo2003.common.Amount;
 import ulaval.glo2003.product.api.ProductOffersResponseDto;
 
 public class GetProductResponseDto {
 
-  public String id;
-  public Date createdAt;
-  public String title;
-  public String description;
-  public double suggestedPrice;
-  public ProductCategory category;
-  public ProductSellerDto seller;
-  public ProductOffersResponseDto offers;
+  public final String id;
+  public final Date createdAt;
+  public final String title;
+  public final String description;
+  public final double suggestedPrice;
+  public final ProductCategory category;
+  public final ProductSellerDto seller;
+  public final ProductOffersResponseDto offers;
 
   public GetProductResponseDto(
     String id,

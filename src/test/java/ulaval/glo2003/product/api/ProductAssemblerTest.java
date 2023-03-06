@@ -36,14 +36,11 @@ class ProductAssemblerTest {
     ProductDto productDto = productAssembler.toDto(productRequest, sellerId);
 
     assertNotNull(productDto);
-    assertEquals(productDto.getTitle(), productRequest.title);
-    assertEquals(productDto.getDescription(), productRequest.description);
-    assertEquals(productDto.getCategory().toString(), productRequest.category);
-    assertEquals(
-      productDto.getSuggestedPrice().getValue(),
-      productRequest.suggestedPrice
-    );
-    assertEquals(productDto.getSellerId(), sellerId);
+    assertEquals(productDto.title, productRequest.title);
+    assertEquals(productDto.description, productRequest.description);
+    assertEquals(productDto.category.toString(), productRequest.category);
+    assertEquals(productDto.suggestedPrice.getValue(), productRequest.suggestedPrice);
+    assertEquals(productDto.sellerId, sellerId);
   }
 
   @Test

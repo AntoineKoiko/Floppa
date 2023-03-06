@@ -79,10 +79,10 @@ class ProductFactoryTest {
     Product product = productFactory.createProduct(productDto);
 
     //then
-    assertEquals(productDto.getTitle(), product.getTitle());
-    assertEquals(productDto.getDescription(), product.getDescription());
-    assertEquals(productDto.getSuggestedPrice(), product.getSuggestedPrice());
-    assertEquals(productDto.getCategory(), product.getCategory());
-    assertEquals(productDto.getSellerId(), product.getSellerId());
+    assertEquals(productDto.title, product.getTitle());
+    assertEquals(productDto.description, product.getDescription());
+    assertEquals(productDto.suggestedPrice, product.getSuggestedPrice());
+    assertEquals(productDto.category, product.getCategory());
+    assertEquals(productDto.sellerId, product.getSellerId());
   }
 }

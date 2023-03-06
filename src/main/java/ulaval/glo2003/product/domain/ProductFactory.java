@@ -28,11 +28,11 @@ public class ProductFactory {
 
   public Product createProduct(ProductDto productDto) {
     return createProduct(
-      productDto.getTitle(),
-      productDto.getDescription(),
-      productDto.getSuggestedPrice(),
-      productDto.getCategory(),
-      productDto.getSellerId()
+      productDto.title,
+      productDto.description,
+      productDto.suggestedPrice,
+      productDto.category,
+      productDto.sellerId
     );
   }
 }

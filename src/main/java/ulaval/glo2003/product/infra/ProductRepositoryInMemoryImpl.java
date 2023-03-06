@@ -1,6 +1,5 @@
 package ulaval.glo2003.product.infra;
 
-import java.util.Collections;
 import java.util.List;
 import java.util.UUID;
 import java.util.stream.Collectors;

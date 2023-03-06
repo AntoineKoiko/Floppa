@@ -37,11 +37,11 @@ class SellerFactoryTest {
     Seller seller = sellerFactory.createSeller(registerSellerDto);
 
     //then
-    assertEquals(registerSellerDto.getName(), seller.getName());
-    assertEquals(registerSellerDto.getBirthdate(), seller.getBirthdate());
-    assertEquals(registerSellerDto.getEmail(), seller.getEmail());
-    assertEquals(registerSellerDto.getPhoneNumber(), seller.getPhoneNumber());
-    assertEquals(registerSellerDto.getBio(), seller.getBio());
+    assertEquals(registerSellerDto.name, seller.getName());
+    assertEquals(registerSellerDto.birthdate, seller.getBirthdate());
+    assertEquals(registerSellerDto.email, seller.getEmail());
+    assertEquals(registerSellerDto.phoneNumber, seller.getPhoneNumber());
+    assertEquals(registerSellerDto.bio, seller.getBio());
   }
 
   @Test

@@ -1,7 +1,6 @@
 package ulaval.glo2003.seller.service;
 
 import static com.google.common.truth.Truth.assertThat;
-import static org.mockito.Mockito.when;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -94,7 +93,6 @@ class SellerServiceTest {
   @Test
   void givenRegisterSellerDto_whenRegisterSeller_expectSellerIsSaved()
     throws ItemNotFoundException {
-    //when(sellerFactory.createSeller(REGISTER_SELLER_DTO)).thenReturn(seller);
     Seller createdSeller = sellerFactory.createSeller(REGISTER_SELLER_DTO);
 
     sellerRepository.save(createdSeller);
