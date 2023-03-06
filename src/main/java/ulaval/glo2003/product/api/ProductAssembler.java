@@ -13,7 +13,7 @@ public class ProductAssembler {
   public ProductDto toDto(ProductRequest productRequest, UUID sellerId)
     throws InvalidParameterException, MissingParameterException {
     if (sellerId == null) {
-      throw new InvalidParameterException("Parameter X-Seller-Id is null");
+      throw new MissingParameterException("Parameter X-Seller-Id is null");
     }
 
     String title = FieldValidationUtil.validateNotEmptyNotNullString(

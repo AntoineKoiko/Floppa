@@ -52,7 +52,7 @@ class ProductAssemblerTest {
     productRequest.suggestedPrice = 10.0;
 
     assertThrows(
-      InvalidParameterException.class,
+      MissingParameterException.class,
       () -> productAssembler.toDto(productRequest, nullSellerId)
     );
   }
