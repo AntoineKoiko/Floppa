@@ -94,7 +94,9 @@ public class Product {
       .orElse(0.0);
 
     double averageOffersAmount = totalOffersAmount / (double) offers.size();
-    return Optional.of(new Amount(averageOffersAmount));
+    double truncatedAmount = truncateDoubleValueToTwoDecimals(averageOffersAmount);
+
+    return Optional.of(new Amount(truncatedAmount));
   }
 
   public Optional<Amount> getOffersMaxAmount() {
@@ -131,5 +133,13 @@ public class Product {
 
   public boolean isPriceAcceptable(Amount amount) {
     return amount.greaterThanOrEq(suggestedPrice);
+  }
+
+  private double truncateDoubleValueToTwoDecimals(double value) {
+    value = value * Math.pow(10, 2);
+    value = Math.floor(value);
+    value = value / Math.pow(10, 2);
+
+    return value;
   }
 }

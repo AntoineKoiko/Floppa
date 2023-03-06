@@ -57,6 +57,7 @@ public class SellerService {
       List<Offer> productOffers = offerRepository.findOffersByProductId(product.getId());
       List<OfferDto> productOffersDto = getProductOffersToDto(productOffers);
       product.setOffers(productOffers);
+
       OfferStatistics offerStatistics = new OfferStatistics(
         product.getOffersAvgAmount(),
         product.getOffersMinAmount(),
