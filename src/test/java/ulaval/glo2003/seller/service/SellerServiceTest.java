@@ -1,5 +1,6 @@
 package ulaval.glo2003.seller.service;
 
+import static com.google.common.truth.Truth.assertThat;
 import static org.mockito.Mockito.*;
 
 import java.time.LocalDate;

@@ -5,11 +5,11 @@ import ulaval.glo2003.common.Amount;
 
 public class ProductDto {
 
-  private String title;
-  private String description;
-  private Amount suggestedPrice;
-  private ProductCategory category;
-  private final UUID sellerId;
+  public final String title;
+  public final String description;
+  public final Amount suggestedPrice;
+  public final ProductCategory category;
+  public final UUID sellerId;
 
   public ProductDto(
     String title,
@@ -23,37 +23,5 @@ public class ProductDto {
     this.suggestedPrice = suggestedPrice;
     this.category = category;
     this.sellerId = sellerId;
-  }
-
-  public String getTitle() {
-    return title;
-  }
-
-  public void setTitle(String title) {
-    this.title = title;
-  }
-
-  public String getDescription() {
-    return description;
-  }
-
-  public void setDescription(String description) {
-    this.description = description;
-  }
-
-  public Amount getSuggestedPrice() {
-    return suggestedPrice;
-  }
-
-  public ProductCategory getCategory() {
-    return category;
-  }
-
-  public void setCategory(ProductCategory category) {
-    this.category = category;
-  }
-
-  public UUID getSellerId() {
-    return sellerId;
   }
 }

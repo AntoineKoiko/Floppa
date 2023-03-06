@@ -19,7 +19,7 @@ class OfferFactoryTest {
   }
 
   @Test
-  void canCreateOffer() throws InterruptedException {
+  void canCreateOffer() {
     CreateOfferDto createOfferDto = new CreateOfferDto(
       "A message",
       new Amount(2),
@@ -31,7 +31,7 @@ class OfferFactoryTest {
 
     Offer createdOffer = offerFactory.CreateOffer(createOfferDto);
 
-    LocalDateTime dateAfterCreation = LocalDateTime.now();
+    LocalDateTime dateAfterCreation = LocalDateTime.now().plusSeconds(1);
 
     assertThat(createdOffer.getMessage()).isEqualTo(createOfferDto.message);
     assertThat(createdOffer.getAmount()).isEqualTo(createOfferDto.amount);

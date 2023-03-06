@@ -5,10 +5,10 @@ import ulaval.glo2003.common.Amount;
 
 public class OfferDto {
 
-  public String username;
-  public LocalDateTime createdAt;
-  public double amount;
-  public String message;
+  public final String username;
+  public final LocalDateTime createdAt;
+  public final double amount;
+  public final String message;
 
   public OfferDto(
     String username,

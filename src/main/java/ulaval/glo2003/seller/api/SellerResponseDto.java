@@ -7,13 +7,11 @@ import java.util.UUID;
 public class SellerResponseDto {
 
   public final UUID id;
-  public String name;
-  public LocalDate birthdate;
-  //TODO: use generic type Email
-  public String email;
-  //TODO: use generic type PhoneNumber
-  public String phoneNumber;
-  public String bio;
+  public final String name;
+  public final LocalDate birthdate;
+  public final String email;
+  public final String phoneNumber;
+  public final String bio;
   public final LocalDateTime createdAt;
 
   public SellerResponseDto(

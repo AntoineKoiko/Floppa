@@ -6,11 +6,11 @@ import ulaval.glo2003.common.Amount;
 
 public class SellerProductOffersDto {
 
-  public int count;
-  public Optional<Double> avgAmount;
-  public Optional<Double> minAmount;
-  public Optional<Double> maxAmount;
-  public List<OfferDto> items;
+  public final int count;
+  public final Optional<Double> avgAmount;
+  public final Optional<Double> minAmount;
+  public final Optional<Double> maxAmount;
+  public final List<OfferDto> items;
 
   public SellerProductOffersDto(
     int count,
