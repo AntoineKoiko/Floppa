@@ -1,5 +1,6 @@
 package ulaval.glo2003.product.domain;
 
+import java.time.LocalDateTime;
 import java.util.*;
 import ulaval.glo2003.common.Amount;
 import ulaval.glo2003.offer.domain.Offer;
@@ -11,7 +12,7 @@ public class Product {
   private String description;
   private Amount suggestedPrice;
   private ProductCategory category;
-  private final Date createdAt;
+  private final LocalDateTime createdAt;
   private final UUID sellerId;
   private List<Offer> offers;
 
@@ -21,7 +22,7 @@ public class Product {
     String description,
     Amount suggestedPrice,
     ProductCategory category,
-    Date createdAt,
+    LocalDateTime createdAt,
     UUID sellerId
   ) {
     this.id = id;
@@ -62,7 +63,7 @@ public class Product {
     this.category = category;
   }
 
-  public Date getCreatedAt() {
+  public LocalDateTime getCreatedAt() {
     return createdAt;
   }
 
@@ -94,7 +95,9 @@ public class Product {
       .orElse(0.0);
 
     double averageOffersAmount = totalOffersAmount / (double) offers.size();
-    return Optional.of(new Amount(averageOffersAmount));
+    double truncatedAmount = truncateDoubleValueToTwoDecimals(averageOffersAmount);
+
+    return Optional.of(new Amount(truncatedAmount));
   }
 
   public Optional<Amount> getOffersMaxAmount() {
@@ -131,5 +134,13 @@ public class Product {
 
   public boolean isPriceAcceptable(Amount amount) {
     return amount.greaterThanOrEq(suggestedPrice);
+  }
+
+  private double truncateDoubleValueToTwoDecimals(double value) {
+    value = value * Math.pow(10, 2);
+    value = Math.floor(value);
+    value = value / Math.pow(10, 2);
+
+    return value;
   }
 }

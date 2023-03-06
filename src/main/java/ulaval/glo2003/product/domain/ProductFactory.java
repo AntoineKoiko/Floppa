@@ -1,5 +1,6 @@
 package ulaval.glo2003.product.domain;
 
+import java.time.LocalDateTime;
 import java.util.Date;
 import java.util.UUID;
 import ulaval.glo2003.common.Amount;
@@ -14,7 +15,7 @@ public class ProductFactory {
     UUID sellerId
   ) {
     UUID id = UUID.randomUUID();
-    Date creationDate = new Date();
+    LocalDateTime creationDate = LocalDateTime.now();
     return new Product(
       id,
       title,

@@ -19,4 +19,20 @@ public class SellerFactory {
       creationDate
     );
   }
+
+  public Seller createSeller(
+    RegisterSellerDto registerSellerDto,
+    UUID sellerId,
+    LocalDateTime creationDate
+  ) {
+    return new Seller(
+      sellerId,
+      registerSellerDto.getName(),
+      registerSellerDto.getBirthdate(),
+      registerSellerDto.getEmail(),
+      registerSellerDto.getPhoneNumber(),
+      registerSellerDto.getBio(),
+      creationDate
+    );
+  }
 }
