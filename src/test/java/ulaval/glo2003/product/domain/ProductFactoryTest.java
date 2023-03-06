@@ -51,20 +51,12 @@ class ProductFactoryTest {
     LocalDateTime after = LocalDateTime.now().plusDays(1);
 
     //then
-    assertTrue(
-      product
-        .getCreatedAt()
-        .after(Date.from(before.atZone(java.time.ZoneId.systemDefault()).toInstant()))
-    );
-    assertTrue(
-      product
-        .getCreatedAt()
-        .before(Date.from(after.atZone(java.time.ZoneId.systemDefault()).toInstant()))
-    );
+    assertTrue(product.getCreatedAt().isAfter(before));
+    assertTrue(product.getCreatedAt().isBefore(after));
   }
 
   @Test
-  public void givenProductDto_whenCreateProduct_thenIsEqualtoDto() {
+  public void givenProductDto_whenCreateProduct_thenIsEqualToDto() {
     //given
     UUID sellerId = UUID.randomUUID();
     ProductDto productDto = new ProductDto(

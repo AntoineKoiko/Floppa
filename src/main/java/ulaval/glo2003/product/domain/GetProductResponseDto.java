@@ -1,5 +1,6 @@
 package ulaval.glo2003.product.domain;
 
+import java.time.LocalDateTime;
 import java.util.Date;
 import ulaval.glo2003.common.Amount;
 import ulaval.glo2003.product.api.ProductOffersResponseDto;
@@ -7,7 +8,7 @@ import ulaval.glo2003.product.api.ProductOffersResponseDto;
 public class GetProductResponseDto {
 
   public String id;
-  public Date createdAt;
+  public LocalDateTime createdAt;
   public String title;
   public String description;
   public double suggestedPrice;
@@ -17,7 +18,7 @@ public class GetProductResponseDto {
 
   public GetProductResponseDto(
     String id,
-    Date createdAt,
+    LocalDateTime createdAt,
     String title,
     String description,
     double suggestedPrice,

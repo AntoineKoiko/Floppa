@@ -29,7 +29,7 @@ class ProductTest {
         "title",
         productPrice,
         ProductCategory.HOUSING,
-        new Date(),
+        LocalDateTime.now(),
         UUID.randomUUID()
       );
     offers = new ArrayList<>();

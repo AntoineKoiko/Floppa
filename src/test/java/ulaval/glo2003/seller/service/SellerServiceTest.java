@@ -1,105 +1,72 @@
 package ulaval.glo2003.seller.service;
 
-import static com.google.common.truth.Truth.assertThat;
-import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.*;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.util.ArrayList;
 import java.util.UUID;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import ulaval.glo2003.app.exceptions.ItemNotFoundException;
 import ulaval.glo2003.common.Email;
 import ulaval.glo2003.common.PhoneNumber;
-import ulaval.glo2003.offer.domain.OfferFactory;
-import ulaval.glo2003.offer.domain.OfferRepository;
-import ulaval.glo2003.offer.infra.OfferRepositoryInMemoryImpl;
-import ulaval.glo2003.offer.service.OfferService;
-import ulaval.glo2003.product.domain.ProductDtoMapper;
-import ulaval.glo2003.product.domain.ProductFactory;
-import ulaval.glo2003.product.infra.ProductRepositoryInMemoryImpl;
 import ulaval.glo2003.product.service.ProductService;
 import ulaval.glo2003.seller.domain.*;
-import ulaval.glo2003.seller.infra.SellerRepositoryInMemoryImpl;
 
 @ExtendWith(MockitoExtension.class)
 class SellerServiceTest {
 
-  private SellerService sellerService;
-  private String SELLER_NAME = "Joe";
-  private LocalDate SELLER_BIRTHDATE = LocalDate.now();
-  private Email SELLER_EMAIL = new Email("test@mail.ca");
-  private PhoneNumber SELLER_PHONENUMBER = new PhoneNumber("01112223333");
-  private String SELLER_BIO = "A bio";
+  private UUID SELLER_ID = UUID.randomUUID();
   private RegisterSellerDto REGISTER_SELLER_DTO = new RegisterSellerDto(
-    SELLER_NAME,
-    SELLER_BIRTHDATE,
-    SELLER_EMAIL,
-    SELLER_PHONENUMBER,
-    SELLER_BIO
+    "Joe",
+    LocalDate.now(),
+    new Email("test@mail.ca"),
+    new PhoneNumber("01112223333"),
+    "A bio"
   );
   private Seller seller = new Seller(
-    UUID.randomUUID(),
-    SELLER_NAME,
-    SELLER_BIRTHDATE,
-    SELLER_EMAIL,
-    SELLER_PHONENUMBER,
-    SELLER_BIO,
+    SELLER_ID,
+    "Joe",
+    LocalDate.now(),
+    new Email("test@mail.ca"),
+    new PhoneNumber("01112223333"),
+    "A bio",
     LocalDateTime.now()
   );
 
   @Mock
-  SellerRepository sellerRepository;
+  private SellerRepository sellerRepository;
 
   @Mock
-  OfferRepository offerRepository;
+  private SellerFactory sellerFactory;
 
   @Mock
-  SellerFactory sellerFactory;
+  private ProductService productService;
 
   @Mock
-  ProductService productService;
+  private SellerDtoMapper sellerDtoMapper;
 
-  @Mock
-  SellerDtoMapper sellerDtoMapper;
+  @InjectMocks
+  private SellerService sellerService;
 
-  @BeforeEach
-  void setUp() {
-    sellerService =
-      new SellerService(
-        sellerRepository,
-        offerRepository,
-        sellerFactory,
-        productService,
-        sellerDtoMapper
-      );
-    sellerRepository = new SellerRepositoryInMemoryImpl(new ArrayList<>());
-    offerRepository = new OfferRepositoryInMemoryImpl(new ArrayList<>());
-    sellerFactory = new SellerFactory();
-    productService =
-      new ProductService(
-        new ProductRepositoryInMemoryImpl(new ArrayList<>()),
-        sellerRepository,
-        new ProductFactory(),
-        new ProductDtoMapper(),
-        new OfferService(offerRepository, new OfferFactory())
-      );
-    sellerDtoMapper = new SellerDtoMapper();
+  @Test
+  void givenSellerId_whenRegisterSeller_expectSellerIsSaved() {
+    when(sellerFactory.createSeller(REGISTER_SELLER_DTO)).thenReturn(seller);
+
+    sellerService.registerSeller(REGISTER_SELLER_DTO);
+
+    verify(sellerRepository, times(1)).save(seller);
   }
 
   @Test
-  void givenRegisterSellerDto_whenRegisterSeller_expectSellerIsSaved()
-    throws ItemNotFoundException {
-    //when(sellerFactory.createSeller(REGISTER_SELLER_DTO)).thenReturn(seller);
-    Seller createdSeller = sellerFactory.createSeller(REGISTER_SELLER_DTO);
+  void givenSellerId_whenFetchSeller_fetchSellerProduct() throws ItemNotFoundException {
+    when(sellerRepository.findById(SELLER_ID)).thenReturn(seller);
 
-    sellerRepository.save(createdSeller);
+    sellerService.fetchSeller(seller.getId());
 
-    Seller foundSeller = sellerRepository.findById(createdSeller.getId());
-    assertThat(foundSeller.getId()).isEqualTo(createdSeller.getId());
+    verify(productService, times(1)).fetchSellerProduct(seller.getId());
   }
 }
