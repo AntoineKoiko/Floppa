@@ -47,6 +47,20 @@ class ProductAssemblerTest {
   }
 
   @Test
+  void givenNullSellerId_whenToDto_expectThrowsInvalidParameterException() {
+    UUID nullSellerId = null;
+    productRequest.title = "Test Product";
+    productRequest.description = "This is a test product";
+    productRequest.category = "ELECTRONICS";
+    productRequest.suggestedPrice = 10.0;
+
+    assertThrows(
+      InvalidParameterException.class,
+      () -> productAssembler.toDto(productRequest, nullSellerId)
+    );
+  }
+
+  @Test
   void givenMissingTitle_whenToDto_expectThrowsMissingParameterException() {
     productRequest.description = "This is a test product";
     productRequest.category = "ELECTRONICS";
