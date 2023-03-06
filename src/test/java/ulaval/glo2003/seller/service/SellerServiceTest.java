@@ -63,11 +63,19 @@ class SellerServiceTest {
   }
 
   @Test
-  void givenSellerId_whenFetchSeller_fetchSellerProduct() throws ItemNotFoundException {
+  void givenSellerId_whenFetchSeller_expectSellerProductIsFetched()
+    throws ItemNotFoundException {
     when(sellerRepository.findById(SELLER_ID)).thenReturn(seller);
 
     sellerService.fetchSeller(seller.getId());
 
     verify(productService, times(1)).fetchSellerProduct(seller.getId());
+  }
+
+  @Test
+  void whenFetchAllSeller_expectSellersAreFetched() {
+    sellerService.fetchAllSellers();
+
+    verify(sellerRepository, times(1)).fetchAll();
   }
 }

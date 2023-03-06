@@ -23,7 +23,6 @@ class SellerAssemblerTest {
   private final String invalidBirthDate = "12-24-1999";
   private final String name = "John MacDonald";
   private final String bio = "He have a farm. ";
-  private final String emptyString = "";
 
   private final String phoneNumber = "11234567890";
   private final String invalidPhoneNumber = "1234567890";

@@ -18,7 +18,6 @@ class OfferAssemblerTest {
   private String buyerUsername = "Joe";
   private UUID validproductId = UUID.randomUUID();
   private UUID missingProductId = null;
-  private String validMessage = "A message";
   private String invalidMessage = "";
   private Number validAmount = 2;
   private Number missingAmount = null;
@@ -32,7 +31,7 @@ class OfferAssemblerTest {
   @Test
   void givenValidInformation_whenToDto_expectCreateOfferDto()
     throws InvalidParameterException, MissingParameterException {
-    createOfferRequest.message = validMessage;
+    createOfferRequest.message = "A message";
     createOfferRequest.amount = validAmount;
 
     CreateOfferDto createOfferDto = offerAssembler.toDto(
@@ -49,7 +48,7 @@ class OfferAssemblerTest {
 
   @Test
   void givenMissingProductId_whenToDto_expectThrowsMissingParameterException() {
-    createOfferRequest.message = validMessage;
+    createOfferRequest.message = "A message";
     createOfferRequest.amount = validAmount;
 
     assertThrows(
@@ -60,7 +59,7 @@ class OfferAssemblerTest {
 
   @Test
   void givenMissingAmount_whenToDto_expectThrowsMissingParameterException() {
-    createOfferRequest.message = validMessage;
+    createOfferRequest.message = "A message";
     createOfferRequest.amount = missingAmount;
 
     assertThrows(
@@ -70,12 +69,12 @@ class OfferAssemblerTest {
   }
 
   @Test
-  void givenInvalidMessage_whenToDto_expectThrowsInvalidParameterException() {
-    createOfferRequest.message = invalidMessage;
+  void givenMissingMessage_whenToDto_expectThrowsInvalidParameterException() {
+    createOfferRequest.message = null;
     createOfferRequest.amount = validAmount;
 
     assertThrows(
-      InvalidParameterException.class,
+      MissingParameterException.class,
       () -> offerAssembler.toDto(createOfferRequest, buyerUsername, validproductId)
     );
   }

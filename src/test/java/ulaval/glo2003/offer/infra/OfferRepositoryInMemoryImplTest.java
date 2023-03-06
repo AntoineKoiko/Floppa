@@ -17,24 +17,18 @@ class OfferRepositoryInMemoryImplTest {
 
   private OfferRepositoryInMemoryImpl repository;
   private Offer offerA;
-  private Offer offerB;
   private UUID productId;
 
   @BeforeEach
   void setUp() {
     repository = new OfferRepositoryInMemoryImpl(new ArrayList<>());
-    String offerMessage =
-      "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard";
     productId = UUID.randomUUID();
 
-    offerA =
-      new Offer(offerMessage, new Amount(2), productId, "Joe", LocalDateTime.now());
-    offerB =
-      new Offer(offerMessage, new Amount(4), productId, "Jane", LocalDateTime.now());
+    offerA = new Offer("A message", new Amount(2), productId, "Joe", LocalDateTime.now());
   }
 
   @Test
-  void returnOfferWhenInRepository() throws ItemNotFoundException {
+  void returnOfferWhenPresentInRepository() throws ItemNotFoundException {
     repository.save(offerA);
 
     Offer foundOffer = repository.findOfferByProductId(productId);
@@ -52,6 +46,13 @@ class OfferRepositoryInMemoryImplTest {
 
   @Test
   void returnAllOffersInRepositoryGivenProductId() {
+    Offer offerB = new Offer(
+      "Another message",
+      new Amount(4),
+      productId,
+      "Jane",
+      LocalDateTime.now()
+    );
     repository.save(offerA);
     repository.save(offerB);
 
