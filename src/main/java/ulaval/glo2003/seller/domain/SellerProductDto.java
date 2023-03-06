@@ -8,7 +8,7 @@ import ulaval.glo2003.product.domain.ProductCategory;
 public class SellerProductDto {
 
   public final String id;
-  public final Date createdAt;
+  public final LocalDateTime createdAt;
   public final String title;
   public final String description;
   public final double suggestedPrice;

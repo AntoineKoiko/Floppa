@@ -5,8 +5,9 @@ import java.util.Date;
 import ulaval.glo2003.product.api.ProductOffersResponseDto;
 
 public class GetProductResponseDto {
+
   public final String id;
-  public final Date createdAt;
+  public final LocalDateTime createdAt;
   public final String title;
   public final String description;
   public final double suggestedPrice;

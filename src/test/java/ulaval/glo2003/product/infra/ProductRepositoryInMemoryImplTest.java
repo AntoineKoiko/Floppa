@@ -1,6 +1,7 @@
 package ulaval.glo2003.product.infra;
 
 import static org.junit.jupiter.api.Assertions.*;
+
 import java.time.LocalDateTime;
 import java.util.*;
 import org.junit.jupiter.api.Assertions;

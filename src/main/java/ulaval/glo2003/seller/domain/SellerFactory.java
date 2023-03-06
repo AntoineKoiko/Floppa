@@ -27,11 +27,11 @@ public class SellerFactory {
   ) {
     return new Seller(
       sellerId,
-      registerSellerDto.getName(),
-      registerSellerDto.getBirthdate(),
-      registerSellerDto.getEmail(),
-      registerSellerDto.getPhoneNumber(),
-      registerSellerDto.getBio(),
+      registerSellerDto.name,
+      registerSellerDto.birthdate,
+      registerSellerDto.email,
+      registerSellerDto.phoneNumber,
+      registerSellerDto.bio,
       creationDate
     );
   }
