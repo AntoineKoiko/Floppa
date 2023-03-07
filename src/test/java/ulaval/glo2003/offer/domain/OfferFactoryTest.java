@@ -19,7 +19,7 @@ class OfferFactoryTest {
   }
 
   @Test
-  void canCreateOffer() {
+  void canCreateOfferFromCreateOfferDto() {
     CreateOfferDto createOfferDto = new CreateOfferDto(
       "A message",
       new Amount(2),

@@ -88,8 +88,7 @@ class SellerRepositoryInMemoryImplTest {
   }
 
   @Test
-  public void fetchById_whenFetchUnknown_thenThrowException()
-    throws ItemNotFoundException {
+  public void fetchById_whenFetchUnknown_thenThrowException() {
     //given
 
     //when

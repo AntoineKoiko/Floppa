@@ -30,6 +30,13 @@ class AmountTest {
   }
 
   @Test
+  void givenLesserAmount_greaterThanOrEqReturnsTrue() {
+    Amount sixAmount = new Amount(6);
+
+    assertThat(sixAmount.greaterThanOrEq(fiveAmount)).isTrue();
+  }
+
+  @Test
   void givenGreaterAmount_greaterThanOfEqReturnsFalse() {
     Amount fourAmount = new Amount(4);
 

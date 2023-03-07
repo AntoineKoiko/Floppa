@@ -21,7 +21,7 @@ public class FieldValidationUtil {
       .filter(v -> !v.isBlank())
       .orElseThrow(() ->
         new InvalidParameterException(
-          String.format("field '%s' is empty or null. Update your request.", fieldName)
+          String.format("field '%s' is empty. Update your request.", fieldName)
         )
       );
   }
