@@ -79,8 +79,8 @@ public class ProductResource {
     @QueryParam("sellerId") Optional<UUID> sellerId,
     @QueryParam("title") Optional<String> title,
     @QueryParam("category") Optional<String> category,
-    @QueryParam("minimumPrice") Optional<String> minPrice,
-    @QueryParam("maximumPrice") Optional<String> maxPrice
+    @QueryParam("minPrice") Optional<String> minPrice,
+    @QueryParam("maxPrice") Optional<String> maxPrice
   ) throws InvalidParameterException, MissingParameterException, ItemNotFoundException {
     SearchProductFilterDto searchProductFilterDto = productAssembler.toDto(
       sellerId,
