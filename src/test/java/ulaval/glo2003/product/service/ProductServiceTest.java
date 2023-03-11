@@ -48,6 +48,7 @@ class ProductServiceTest {
     new Amount(15.69),
     ProductCategory.BEAUTY,
     LocalDateTime.now(),
+    SaleStatus.ONGOING,
     sellerId
   );
 

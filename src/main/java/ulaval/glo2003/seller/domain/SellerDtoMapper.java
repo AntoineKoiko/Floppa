@@ -42,6 +42,7 @@ public class SellerDtoMapper {
       product.getDescription(),
       product.getSuggestedPrice(),
       product.getCategory(),
+      product.getSaleStatus(),
       sellerProductOffersDto
     );
   }

@@ -14,6 +14,7 @@ public class Product {
   private ProductCategory category;
   private final LocalDateTime createdAt;
   private final UUID sellerId;
+  private final SaleStatus saleStatus;
   private List<Offer> offers;
 
   public Product(
@@ -23,6 +24,7 @@ public class Product {
     Amount suggestedPrice,
     ProductCategory category,
     LocalDateTime createdAt,
+    SaleStatus saleStatus,
     UUID sellerId
   ) {
     this.id = id;
@@ -32,6 +34,7 @@ public class Product {
     this.category = category;
     this.createdAt = createdAt;
     this.sellerId = sellerId;
+    this.saleStatus = saleStatus;
     this.offers = new ArrayList<>();
   }
 
@@ -69,6 +72,10 @@ public class Product {
 
   public UUID getSellerId() {
     return sellerId;
+  }
+
+  public SaleStatus getSaleStatus() {
+    return saleStatus;
   }
 
   public UUID getId() {

@@ -22,6 +22,7 @@ class ProductDtoMapperTest {
   private final String description = "Pink and all.";
   private final Amount suggestedPrice = new Amount(34.21);
   private final ProductCategory category = ProductCategory.BEAUTY;
+  private final SaleStatus saleStatus = SaleStatus.ONGOING;
   private final LocalDateTime createdAt = LocalDateTime.now();
   private final String sellerName = "SellerName";
   private final int count = 1;
@@ -42,6 +43,7 @@ class ProductDtoMapperTest {
       suggestedPrice,
       category,
       createdAt,
+      saleStatus,
       sellerId
     );
     ProductSellerDto productSellerDTO = new ProductSellerDto(
@@ -65,6 +67,7 @@ class ProductDtoMapperTest {
     assertThat(getProductResponseDto.description).isEqualTo(description);
     assertThat(getProductResponseDto.suggestedPrice).isEqualTo(suggestedPrice.getValue());
     assertThat(getProductResponseDto.category).isEqualTo(category);
+    assertThat(getProductResponseDto.saleStatus).isEqualTo(saleStatus);
     assertThat(getProductResponseDto.seller.id).isEqualTo(sellerId.toString());
     assertThat(getProductResponseDto.seller.name).isEqualTo(sellerName);
     assertThat(getProductResponseDto.offers.count).isEqualTo(count);

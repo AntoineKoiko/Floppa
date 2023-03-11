@@ -12,6 +12,7 @@ public class GetProductResponseDto {
   public final String description;
   public final double suggestedPrice;
   public final ProductCategory category;
+  public final SaleStatus saleStatus;
   public final ProductSellerDto seller;
   public final ProductOffersResponseDto offers;
 
@@ -22,6 +23,7 @@ public class GetProductResponseDto {
     String description,
     double suggestedPrice,
     ProductCategory category,
+    SaleStatus saleStatus,
     ProductSellerDto seller,
     ProductOffersResponseDto offers
   ) {
@@ -31,6 +33,7 @@ public class GetProductResponseDto {
     this.description = description;
     this.suggestedPrice = suggestedPrice;
     this.category = category;
+    this.saleStatus = saleStatus;
     this.seller = seller;
     this.offers = offers;
   }

@@ -30,6 +30,7 @@ public class ProductDtoMapper {
       product.getDescription(),
       product.getSuggestedPrice().getValue(),
       product.getCategory(),
+      product.getSaleStatus(),
       productSellerDto,
       productOffersResponseDto
     );

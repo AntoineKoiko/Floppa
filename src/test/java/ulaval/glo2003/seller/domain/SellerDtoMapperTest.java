@@ -14,6 +14,7 @@ import ulaval.glo2003.common.PhoneNumber;
 import ulaval.glo2003.offer.domain.Offer;
 import ulaval.glo2003.product.domain.Product;
 import ulaval.glo2003.product.domain.ProductCategory;
+import ulaval.glo2003.product.domain.SaleStatus;
 
 class SellerDtoMapperTest {
 
@@ -32,6 +33,7 @@ class SellerDtoMapperTest {
   private final String description = "Pink and all.";
   private final Amount suggestedPrice = new Amount(34.21);
   private final ProductCategory category = ProductCategory.BEAUTY;
+  private final SaleStatus saleStatus = SaleStatus.ONGOING;
 
   private SellerDtoMapper sellerDtoMapper;
 
@@ -84,6 +86,7 @@ class SellerDtoMapperTest {
         description,
         suggestedPrice,
         category,
+        saleStatus,
         sellerProductOffersDto
       )
     );
@@ -152,6 +155,7 @@ class SellerDtoMapperTest {
       amount,
       category,
       createdAt,
+      saleStatus,
       sellerId
     );
 
