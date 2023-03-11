@@ -10,6 +10,7 @@ public class Offer {
   private Amount amount;
   private final UUID productId;
   private final String buyerUserName;
+  private SelectedStatus selectedStatus;
   private final LocalDateTime createdAt;
 
   public Offer(
@@ -17,12 +18,14 @@ public class Offer {
     Amount amount,
     UUID productId,
     String buyerUserName,
+    SelectedStatus selectedStatus,
     LocalDateTime createdAt
   ) {
     this.amount = amount;
     this.message = message;
     this.productId = productId;
     this.buyerUserName = buyerUserName;
+    this.selectedStatus = selectedStatus;
     this.createdAt = createdAt;
   }
 
@@ -52,5 +55,13 @@ public class Offer {
 
   public void setMessage(String message) {
     this.message = message;
+  }
+
+  public SelectedStatus getSelectedStatus() {
+    return selectedStatus;
+  }
+
+  public void setSelectedStatus(SelectedStatus selectedStatus) {
+    this.selectedStatus = selectedStatus;
   }
 }

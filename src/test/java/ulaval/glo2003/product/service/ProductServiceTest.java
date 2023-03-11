@@ -1,5 +1,6 @@
 package ulaval.glo2003.product.service;
 
+import static org.junit.Assert.*;
 import static org.mockito.Mockito.*;
 
 import java.time.LocalDate;
@@ -21,6 +22,7 @@ import ulaval.glo2003.common.Amount;
 import ulaval.glo2003.common.Email;
 import ulaval.glo2003.common.PhoneNumber;
 import ulaval.glo2003.offer.domain.Offer;
+import ulaval.glo2003.offer.domain.SelectedStatus;
 import ulaval.glo2003.offer.service.OfferService;
 import ulaval.glo2003.product.domain.*;
 import ulaval.glo2003.seller.domain.Seller;
@@ -62,6 +64,15 @@ class ProductServiceTest {
     LocalDateTime.now()
   );
 
+  private Offer offer = new Offer(
+    "Message",
+    new Amount(5),
+    productId,
+    "Joe",
+    SelectedStatus.NOTSELECTED,
+    LocalDateTime.now()
+  );
+
   private List<Offer> offers = new ArrayList<>();
 
   @Mock
@@ -81,6 +92,12 @@ class ProductServiceTest {
 
   @Mock
   private Product productMock;
+
+  @Mock
+  private Seller sellerMock;
+
+  @Mock
+  private Offer offerMock;
 
   @InjectMocks
   private ProductService productService;
@@ -174,7 +191,7 @@ class ProductServiceTest {
     when(productMock.hasOfferWithUsername("buyerUserName")).thenReturn(false);
     when(productMock.isPriceAcceptable(amount)).thenReturn(true);
 
-    Assert.assertThrows(
+    assertThrows(
       InvalidParameterException.class,
       () -> productService.addOfferToProduct(createOfferDto)
     );
@@ -198,7 +215,7 @@ class ProductServiceTest {
     when(offerService.getProductOffers(productId)).thenReturn(offers);
     when(productMock.hasOfferWithUsername("buyerUserName")).thenReturn(true);
 
-    Assert.assertThrows(
+    assertThrows(
       NotPermittedException.class,
       () -> productService.addOfferToProduct(createOfferDto)
     );
@@ -224,9 +241,61 @@ class ProductServiceTest {
     when(productMock.isPriceAcceptable(amount)).thenReturn(false);
     when(productMock.getSuggestedPrice()).thenReturn(amount);
 
-    Assert.assertThrows(
+    assertThrows(
       InvalidParameterException.class,
       () -> productService.addOfferToProduct(createOfferDto)
+    );
+  }
+
+  @Test
+  void givenValidData_whenSellProduct_expectOfferSelectedStatusIsSetToSelected()
+    throws ItemNotFoundException, NotPermittedException {
+    when(sellerRepository.findById(sellerId)).thenReturn(seller);
+    when(productRepository.findById(productId)).thenReturn(product);
+    when(offerService.getOfferByUsername("Joe", productId)).thenReturn(offer);
+
+    assertEquals(offer.getSelectedStatus(), SelectedStatus.NOTSELECTED);
+    assertEquals(product.getSaleStatus(), SaleStatus.ONGOING);
+
+    SellProductDto sellProductDto = new SellProductDto("Joe", productId, sellerId);
+    productService.sellProduct(sellProductDto);
+
+    verify(sellerRepository, times(1)).findById(sellerId);
+    verify(productRepository, times(1)).findById(productId);
+    verify(offerService, times(1)).getOfferByUsername("Joe", productId);
+    assertEquals(offer.getSelectedStatus(), SelectedStatus.SELECTED);
+  }
+
+  @Test
+  void givenValidData_whenSellProduct_expectOfferSaleStatusIsSetToSold()
+    throws ItemNotFoundException, NotPermittedException {
+    when(sellerRepository.findById(sellerId)).thenReturn(seller);
+    when(productRepository.findById(productId)).thenReturn(product);
+    when(offerService.getOfferByUsername("Joe", productId)).thenReturn(offer);
+
+    assertEquals(offer.getSelectedStatus(), SelectedStatus.NOTSELECTED);
+    assertEquals(product.getSaleStatus(), SaleStatus.ONGOING);
+
+    SellProductDto sellProductDto = new SellProductDto("Joe", productId, sellerId);
+    productService.sellProduct(sellProductDto);
+
+    verify(sellerRepository, times(1)).findById(sellerId);
+    verify(productRepository, times(1)).findById(productId);
+    verify(offerService, times(1)).getOfferByUsername("Joe", productId);
+    assertEquals(product.getSaleStatus(), SaleStatus.SOLD);
+  }
+
+  @Test
+  void givenProductIsSold_whenSellProduct_expectThrowsNotPermittedException()
+    throws ItemNotFoundException {
+    product.setSaleStatus(SaleStatus.SOLD);
+    when(sellerRepository.findById(sellerId)).thenReturn(seller);
+    when(productRepository.findById(productId)).thenReturn(product);
+
+    SellProductDto sellProductDto = new SellProductDto("Joe", productId, sellerId);
+    assertThrows(
+      NotPermittedException.class,
+      () -> productService.sellProduct(sellProductDto)
     );
   }
 }

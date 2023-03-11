@@ -8,6 +8,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import ulaval.glo2003.common.Amount;
 import ulaval.glo2003.offer.domain.Offer;
+import ulaval.glo2003.offer.domain.SelectedStatus;
 
 class ProductTest {
 
@@ -40,6 +41,7 @@ class ProductTest {
       lowerAmount,
       productId,
       buyerUsername1,
+      SelectedStatus.NOTSELECTED,
       LocalDateTime.now()
     );
     Offer offer2 = new Offer(
@@ -47,6 +49,7 @@ class ProductTest {
       higherAmount,
       productId,
       "buyerUsername2",
+      SelectedStatus.NOTSELECTED,
       LocalDateTime.now()
     );
 

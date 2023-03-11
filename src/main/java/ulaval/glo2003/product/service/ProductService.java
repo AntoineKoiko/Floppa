@@ -7,6 +7,7 @@ import ulaval.glo2003.app.exceptions.InvalidParameterException;
 import ulaval.glo2003.app.exceptions.ItemNotFoundException;
 import ulaval.glo2003.app.exceptions.NotPermittedException;
 import ulaval.glo2003.offer.domain.Offer;
+import ulaval.glo2003.offer.domain.SelectedStatus;
 import ulaval.glo2003.offer.service.OfferService;
 import ulaval.glo2003.product.api.ProductOffersResponseDto;
 import ulaval.glo2003.product.domain.*;
@@ -133,5 +134,22 @@ public class ProductService {
     }
 
     offerService.createOffer(createOfferDto);
+  }
+
+  public void sellProduct(SellProductDto sellProductDto)
+    throws ItemNotFoundException, NotPermittedException {
+    sellerRepository.findById(sellProductDto.sellerId);
+    Product productToSell = productRepository.findById(sellProductDto.productId);
+
+    if (productToSell.isSold()) {
+      throw new NotPermittedException("Item has already been sold");
+    }
+
+    Offer offer = offerService.getOfferByUsername(
+      sellProductDto.username,
+      productToSell.getId()
+    );
+    offer.setSelectedStatus(SelectedStatus.SELECTED);
+    productToSell.setSaleStatus(SaleStatus.SOLD);
   }
 }
