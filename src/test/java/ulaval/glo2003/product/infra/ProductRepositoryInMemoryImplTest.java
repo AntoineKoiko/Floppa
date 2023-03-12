@@ -10,10 +10,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.function.Executable;
 import ulaval.glo2003.app.exceptions.ItemNotFoundException;
 import ulaval.glo2003.common.Amount;
-import ulaval.glo2003.product.domain.Product;
-import ulaval.glo2003.product.domain.ProductCategory;
-import ulaval.glo2003.product.domain.ProductRepository;
-import ulaval.glo2003.product.domain.SearchProductFilterDto;
+import ulaval.glo2003.product.domain.*;
 
 class ProductRepositoryInMemoryImplTest {
 
@@ -33,6 +30,7 @@ class ProductRepositoryInMemoryImplTest {
     Amount price = new Amount(10);
     UUID sellerId = UUID.randomUUID();
     ProductCategory category = ProductCategory.HOUSING;
+    SaleStatus saleStatus = SaleStatus.ONGOING;
     return new Product(
       id,
       title,
@@ -40,6 +38,7 @@ class ProductRepositoryInMemoryImplTest {
       price,
       category,
       LocalDateTime.now(),
+      saleStatus,
       sellerId
     );
   }

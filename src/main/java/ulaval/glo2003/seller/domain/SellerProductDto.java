@@ -4,6 +4,7 @@ import java.time.LocalDateTime;
 import java.util.Date;
 import ulaval.glo2003.common.Amount;
 import ulaval.glo2003.product.domain.ProductCategory;
+import ulaval.glo2003.product.domain.SaleStatus;
 
 public class SellerProductDto {
 
@@ -13,6 +14,7 @@ public class SellerProductDto {
   public final String description;
   public final double suggestedPrice;
   public final ProductCategory category;
+  public final SaleStatus saleStatus;
   public final SellerProductOffersDto offers;
 
   public SellerProductDto(
@@ -22,6 +24,7 @@ public class SellerProductDto {
     String description,
     Amount suggestedPrice,
     ProductCategory category,
+    SaleStatus saleStatus,
     SellerProductOffersDto offers
   ) {
     this.id = id;
@@ -30,6 +33,7 @@ public class SellerProductDto {
     this.description = description;
     this.suggestedPrice = suggestedPrice.getValue();
     this.category = category;
+    this.saleStatus = saleStatus;
     this.offers = offers;
   }
 }
