@@ -12,6 +12,7 @@ import ulaval.glo2003.common.Amount;
 import ulaval.glo2003.common.Email;
 import ulaval.glo2003.common.PhoneNumber;
 import ulaval.glo2003.offer.domain.Offer;
+import ulaval.glo2003.offer.domain.SelectedStatus;
 import ulaval.glo2003.product.domain.Product;
 import ulaval.glo2003.product.domain.ProductCategory;
 import ulaval.glo2003.product.domain.SaleStatus;
@@ -34,6 +35,7 @@ class SellerDtoMapperTest {
   private final Amount suggestedPrice = new Amount(34.21);
   private final ProductCategory category = ProductCategory.BEAUTY;
   private final SaleStatus saleStatus = SaleStatus.ONGOING;
+  private final SelectedStatus selectedStatus = SelectedStatus.NOTSELECTED;
 
   private SellerDtoMapper sellerDtoMapper;
 
@@ -44,7 +46,14 @@ class SellerDtoMapperTest {
 
   @Test
   void productOfferToDtoReturnOfferDto() {
-    Offer offer = new Offer(message, amount, productId, buyerUserName, createdAt);
+    Offer offer = new Offer(
+      message,
+      amount,
+      productId,
+      buyerUserName,
+      selectedStatus,
+      createdAt
+    );
 
     OfferDto offerDto = sellerDtoMapper.productOfferToDto(offer);
 
@@ -68,7 +77,14 @@ class SellerDtoMapperTest {
       message,
       createdAt
     );
-    Offer offer = new Offer(message, amount, productId, buyerUserName, createdAt);
+    Offer offer = new Offer(
+      message,
+      amount,
+      productId,
+      buyerUserName,
+      selectedStatus,
+      createdAt
+    );
     OfferDto offerDto = sellerDtoMapper.productOfferToDto(offer);
     offers.add(offerDto);
     SellerProductOffersDto sellerProductOffersDto = new SellerProductOffersDto(
@@ -109,7 +125,14 @@ class SellerDtoMapperTest {
   @Test
   void sellerProductOffersToDtoReturnSellerProductDto() {
     List<OfferDto> offers = new ArrayList<>();
-    Offer offer = new Offer(message, amount, productId, buyerUserName, createdAt);
+    Offer offer = new Offer(
+      message,
+      amount,
+      productId,
+      buyerUserName,
+      selectedStatus,
+      createdAt
+    );
     OfferDto offerDto = sellerDtoMapper.productOfferToDto(offer);
     offers.add(offerDto);
     Optional<Amount> optionalAmount = Optional.of(amount);
@@ -136,7 +159,14 @@ class SellerDtoMapperTest {
   void productToDtoReturnSellerProductDto() {
     Optional<Amount> optionalAmount = Optional.of(amount);
     List<OfferDto> offers = new ArrayList<>();
-    Offer offer = new Offer(message, amount, productId, buyerUserName, createdAt);
+    Offer offer = new Offer(
+      message,
+      amount,
+      productId,
+      buyerUserName,
+      selectedStatus,
+      createdAt
+    );
     OfferDto offerDto = sellerDtoMapper.productOfferToDto(offer);
     offers.add(offerDto);
 

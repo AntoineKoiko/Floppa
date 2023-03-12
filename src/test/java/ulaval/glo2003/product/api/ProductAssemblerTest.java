@@ -33,7 +33,10 @@ class ProductAssemblerTest {
     productRequest.category = "ELECTRONICS";
     productRequest.suggestedPrice = 10.0;
 
-    ProductDto productDto = productAssembler.toDto(productRequest, sellerId);
+    ProductDto productDto = productAssembler.sellProductRequestToDto(
+      productRequest,
+      sellerId
+    );
 
     assertNotNull(productDto);
     assertEquals(productDto.title, productRequest.title);
@@ -53,7 +56,7 @@ class ProductAssemblerTest {
 
     assertThrows(
       MissingParameterException.class,
-      () -> productAssembler.toDto(productRequest, nullSellerId)
+      () -> productAssembler.sellProductRequestToDto(productRequest, nullSellerId)
     );
   }
 
@@ -65,7 +68,7 @@ class ProductAssemblerTest {
 
     assertThrows(
       MissingParameterException.class,
-      () -> productAssembler.toDto(productRequest, sellerId)
+      () -> productAssembler.sellProductRequestToDto(productRequest, sellerId)
     );
   }
 
@@ -77,7 +80,7 @@ class ProductAssemblerTest {
 
     assertThrows(
       MissingParameterException.class,
-      () -> productAssembler.toDto(productRequest, sellerId)
+      () -> productAssembler.sellProductRequestToDto(productRequest, sellerId)
     );
   }
 
@@ -89,7 +92,7 @@ class ProductAssemblerTest {
 
     assertThrows(
       MissingParameterException.class,
-      () -> productAssembler.toDto(productRequest, sellerId)
+      () -> productAssembler.sellProductRequestToDto(productRequest, sellerId)
     );
   }
 
@@ -101,7 +104,7 @@ class ProductAssemblerTest {
 
     assertThrows(
       MissingParameterException.class,
-      () -> productAssembler.toDto(productRequest, sellerId)
+      () -> productAssembler.sellProductRequestToDto(productRequest, sellerId)
     );
   }
 
@@ -114,7 +117,7 @@ class ProductAssemblerTest {
 
     assertThrows(
       InvalidParameterException.class,
-      () -> productAssembler.toDto(productRequest, sellerId)
+      () -> productAssembler.sellProductRequestToDto(productRequest, sellerId)
     );
   }
 
@@ -127,7 +130,7 @@ class ProductAssemblerTest {
 
     assertThrows(
       InvalidParameterException.class,
-      () -> productAssembler.toDto(productRequest, sellerId)
+      () -> productAssembler.sellProductRequestToDto(productRequest, sellerId)
     );
   }
 
@@ -140,7 +143,7 @@ class ProductAssemblerTest {
 
     assertThrows(
       InvalidParameterException.class,
-      () -> productAssembler.toDto(productRequest, sellerId)
+      () -> productAssembler.sellProductRequestToDto(productRequest, sellerId)
     );
   }
 
@@ -153,7 +156,7 @@ class ProductAssemblerTest {
 
     assertThrows(
       InvalidParameterException.class,
-      () -> productAssembler.toDto(productRequest, sellerId)
+      () -> productAssembler.sellProductRequestToDto(productRequest, sellerId)
     );
   }
 
@@ -166,7 +169,7 @@ class ProductAssemblerTest {
     Optional<String> minimumPrice = Optional.of("10.5");
     Optional<String> maximumPrice = Optional.of("20.5");
 
-    SearchProductFilterDto searchProductFilterDto = productAssembler.toDto(
+    SearchProductFilterDto searchProductFilterDto = productAssembler.sellProductRequestToDto(
       sellerId,
       title,
       category,
@@ -193,7 +196,7 @@ class ProductAssemblerTest {
     assertThrows(
       InvalidParameterException.class,
       () ->
-        productAssembler.toDto(
+        productAssembler.sellProductRequestToDto(
           Optional.empty(),
           Optional.empty(),
           Optional.of("invalid_category"),
@@ -208,7 +211,7 @@ class ProductAssemblerTest {
     assertThrows(
       InvalidParameterException.class,
       () ->
-        productAssembler.toDto(
+        productAssembler.sellProductRequestToDto(
           Optional.empty(),
           Optional.empty(),
           Optional.empty(),
@@ -223,13 +226,74 @@ class ProductAssemblerTest {
     assertThrows(
       InvalidParameterException.class,
       () ->
-        productAssembler.toDto(
+        productAssembler.sellProductRequestToDto(
           Optional.empty(),
           Optional.empty(),
           Optional.empty(),
           Optional.empty(),
           Optional.of("not a number")
         )
+    );
+  }
+
+  @Test
+  void givenValidInformation_sellProductRequestToDto_expectSellProductDto()
+    throws MissingParameterException {
+    SellProductRequest sellProductRequest = new SellProductRequest();
+    sellProductRequest.username = "Joe";
+    UUID productId = UUID.randomUUID();
+    UUID sellerId = UUID.randomUUID();
+
+    SellProductDto sellProductDto = productAssembler.sellProductRequestToDto(
+      sellProductRequest,
+      productId,
+      sellerId
+    );
+
+    assertEquals(sellProductDto.username, sellProductRequest.username);
+    assertEquals(sellProductDto.productId, productId);
+    assertEquals(sellProductDto.sellerId, sellerId);
+  }
+
+  @Test
+  void givenMissingUsername_sellProductRequestToDto_expectThrowsMissingParameterException() {
+    SellProductRequest sellProductRequest = new SellProductRequest();
+    sellProductRequest.username = null;
+    UUID productId = UUID.randomUUID();
+    UUID sellerId = UUID.randomUUID();
+
+    assertThrows(
+      MissingParameterException.class,
+      () ->
+        productAssembler.sellProductRequestToDto(sellProductRequest, productId, sellerId)
+    );
+  }
+
+  @Test
+  void givenMissingProductId_sellProductRequestToDto_expectThrowsMissingParameterException() {
+    SellProductRequest sellProductRequest = new SellProductRequest();
+    sellProductRequest.username = "Joe";
+    UUID productId = null;
+    UUID sellerId = UUID.randomUUID();
+
+    assertThrows(
+      MissingParameterException.class,
+      () ->
+        productAssembler.sellProductRequestToDto(sellProductRequest, productId, sellerId)
+    );
+  }
+
+  @Test
+  void givenMissingSellerId_sellProductRequestToDto_expectThrowsMissingParameterException() {
+    SellProductRequest sellProductRequest = new SellProductRequest();
+    sellProductRequest.username = "Joe";
+    UUID productId = UUID.randomUUID();
+    UUID sellerId = null;
+
+    assertThrows(
+      MissingParameterException.class,
+      () ->
+        productAssembler.sellProductRequestToDto(sellProductRequest, productId, sellerId)
     );
   }
 }

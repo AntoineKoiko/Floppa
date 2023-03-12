@@ -13,6 +13,7 @@ import ulaval.glo2003.common.Amount;
 import ulaval.glo2003.offer.domain.Offer;
 import ulaval.glo2003.offer.domain.OfferFactory;
 import ulaval.glo2003.offer.domain.OfferRepository;
+import ulaval.glo2003.offer.domain.SelectedStatus;
 import ulaval.glo2003.product.domain.CreateOfferDto;
 
 @ExtendWith(MockitoExtension.class)
@@ -43,6 +44,7 @@ class OfferServiceTest {
   @Test
   void givenCreateOfferDto_whenCreateOffer_expectOfferIsSaved() {
     LocalDateTime aDate = LocalDateTime.now();
+    SelectedStatus aStatus = SelectedStatus.NOTSELECTED;
 
     CreateOfferDto createOfferDto = new CreateOfferDto(
       message,
@@ -50,7 +52,7 @@ class OfferServiceTest {
       productId,
       buyerUserName
     );
-    Offer offer = new Offer(message, amount, productId, buyerUserName, aDate);
+    Offer offer = new Offer(message, amount, productId, buyerUserName, aStatus, aDate);
     when(offerFactoryMock.CreateOffer(createOfferDto)).thenReturn(offer);
 
     offerService.createOffer(createOfferDto);

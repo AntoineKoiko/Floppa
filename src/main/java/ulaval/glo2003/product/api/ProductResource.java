@@ -42,7 +42,10 @@ public class ProductResource {
     ProductRequest productRequest,
     @HeaderParam("X-Seller-Id") UUID sellerId
   ) throws InvalidParameterException, ItemNotFoundException, MissingParameterException {
-    ProductDto productDto = productAssembler.toDto(productRequest, sellerId);
+    ProductDto productDto = productAssembler.sellProductRequestToDto(
+      productRequest,
+      sellerId
+    );
     UUID productId = productService.saveProduct(productDto);
     String productLocation = String.format("products/%s", productId.toString());
 
@@ -82,7 +85,7 @@ public class ProductResource {
     @QueryParam("minPrice") Optional<String> minPrice,
     @QueryParam("maxPrice") Optional<String> maxPrice
   ) throws InvalidParameterException, MissingParameterException, ItemNotFoundException {
-    SearchProductFilterDto searchProductFilterDto = productAssembler.toDto(
+    SearchProductFilterDto searchProductFilterDto = productAssembler.sellProductRequestToDto(
       sellerId,
       title,
       category,
@@ -105,5 +108,23 @@ public class ProductResource {
     GetProductResponseDto productResponse = productService.fetchProduct(productId);
 
     return Response.status(Response.Status.OK).entity(productResponse).build();
+  }
+
+  @POST
+  @Consumes(MediaType.APPLICATION_JSON)
+  @Path("/{productId}/sell")
+  public Response sellProduct(
+    SellProductRequest sellProductRequest,
+    @PathParam("productId") UUID productId,
+    @HeaderParam("X-Seller-Id") UUID sellerId
+  ) throws NotPermittedException, ItemNotFoundException, MissingParameterException {
+    SellProductDto sellProductDto = productAssembler.sellProductRequestToDto(
+      sellProductRequest,
+      productId,
+      sellerId
+    );
+    productService.sellProduct(sellProductDto);
+
+    return Response.status(Response.Status.OK).build();
   }
 }

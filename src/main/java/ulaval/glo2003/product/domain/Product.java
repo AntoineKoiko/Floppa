@@ -14,7 +14,7 @@ public class Product {
   private ProductCategory category;
   private final LocalDateTime createdAt;
   private final UUID sellerId;
-  private final SaleStatus saleStatus;
+  private SaleStatus saleStatus;
   private List<Offer> offers;
 
   public Product(
@@ -72,6 +72,10 @@ public class Product {
 
   public UUID getSellerId() {
     return sellerId;
+  }
+
+  public void setSaleStatus(SaleStatus saleStatus) {
+    this.saleStatus = saleStatus;
   }
 
   public SaleStatus getSaleStatus() {
@@ -149,5 +153,9 @@ public class Product {
     value = value / Math.pow(10, 2);
 
     return value;
+  }
+
+  public boolean isSold() {
+    return saleStatus.equals(SaleStatus.SOLD);
   }
 }
