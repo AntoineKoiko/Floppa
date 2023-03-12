@@ -1,6 +1,7 @@
 package ulaval.glo2003.seller.domain;
 
 import java.util.List;
+import java.util.Optional;
 import ulaval.glo2003.offer.domain.Offer;
 import ulaval.glo2003.product.domain.Product;
 
@@ -33,6 +34,7 @@ public class SellerDtoMapper {
 
   public SellerProductDto productToDto(
     Product product,
+    Optional<SelectedOfferDto> selectedOfferDto,
     SellerProductOffersDto sellerProductOffersDto
   ) {
     return new SellerProductDto(
@@ -43,6 +45,7 @@ public class SellerDtoMapper {
       product.getSuggestedPrice(),
       product.getCategory(),
       product.getSaleStatus(),
+      selectedOfferDto,
       sellerProductOffersDto
     );
   }
@@ -59,5 +62,13 @@ public class SellerDtoMapper {
       offerStatistics.maxAmount,
       productOffersDto
     );
+  }
+
+  public Optional<SelectedOfferDto> offerToSelectedOfferDto(Optional<Offer> offer) {
+    SelectedOfferDto selectedOfferDto = offer
+      .map(o -> new SelectedOfferDto(o.getBuyerUserName(), o.getAmount()))
+      .orElse(null);
+
+    return Optional.ofNullable(selectedOfferDto);
   }
 }

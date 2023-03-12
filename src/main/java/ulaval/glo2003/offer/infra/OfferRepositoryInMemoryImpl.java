@@ -1,11 +1,13 @@
 package ulaval.glo2003.offer.infra;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 import java.util.stream.Collectors;
 import ulaval.glo2003.app.exceptions.ItemNotFoundException;
 import ulaval.glo2003.offer.domain.Offer;
 import ulaval.glo2003.offer.domain.OfferRepository;
+import ulaval.glo2003.offer.domain.SelectedStatus;
 
 public class OfferRepositoryInMemoryImpl implements OfferRepository {
 
@@ -37,5 +39,16 @@ public class OfferRepositoryInMemoryImpl implements OfferRepository {
       .stream()
       .filter(offer -> offer.getProductId().equals(productId))
       .collect(Collectors.toList());
+  }
+
+  @Override
+  public Optional<Offer> findSelectedOffer(UUID productId) {
+    return offers
+      .stream()
+      .filter(offer ->
+        offer.getProductId().equals(productId) &&
+        offer.getSelectedStatus().equals(SelectedStatus.SELECTED)
+      )
+      .findFirst();
   }
 }

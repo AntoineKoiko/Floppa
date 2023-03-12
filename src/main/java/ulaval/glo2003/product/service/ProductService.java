@@ -7,7 +7,6 @@ import ulaval.glo2003.app.exceptions.InvalidParameterException;
 import ulaval.glo2003.app.exceptions.ItemNotFoundException;
 import ulaval.glo2003.app.exceptions.NotPermittedException;
 import ulaval.glo2003.offer.domain.Offer;
-import ulaval.glo2003.offer.domain.SelectedStatus;
 import ulaval.glo2003.offer.service.OfferService;
 import ulaval.glo2003.product.api.ProductOffersResponseDto;
 import ulaval.glo2003.product.domain.*;
@@ -106,6 +105,12 @@ public class ProductService {
     List<Offer> offers = offerService.getProductOffers(createOfferDto.productId);
     product.setOffers(offers);
 
+    if (product.isSold()) {
+      throw new NotPermittedException(
+        String.format("Impossible to make an offer on a sold product")
+      );
+    }
+
     if (product.hasOfferWithUsername(createOfferDto.buyerUserName)) {
       throw new NotPermittedException(
         String.format(
@@ -149,7 +154,7 @@ public class ProductService {
       sellProductDto.username,
       productToSell.getId()
     );
-    offer.setSelectedStatus(SelectedStatus.SELECTED);
-    productToSell.setSaleStatus(SaleStatus.SOLD);
+    offer.setStatusToSelected();
+    productToSell.setSaleStatusToSold();
   }
 }

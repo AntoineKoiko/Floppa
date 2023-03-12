@@ -1,6 +1,7 @@
 package ulaval.glo2003.offer.domain;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 import ulaval.glo2003.app.exceptions.ItemNotFoundException;
 
@@ -10,4 +11,6 @@ public interface OfferRepository {
   public Offer findOfferByProductId(UUID productId) throws ItemNotFoundException;
 
   public List<Offer> findOffersByProductId(UUID productId);
+
+  public Optional<Offer> findSelectedOffer(UUID productId);
 }

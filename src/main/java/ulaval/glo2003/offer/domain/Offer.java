@@ -61,7 +61,7 @@ public class Offer {
     return selectedStatus;
   }
 
-  public void setSelectedStatus(SelectedStatus selectedStatus) {
-    this.selectedStatus = selectedStatus;
+  public void setStatusToSelected() {
+    selectedStatus = SelectedStatus.SELECTED;
   }
 }
