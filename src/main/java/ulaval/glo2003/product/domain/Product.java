@@ -74,8 +74,8 @@ public class Product {
     return sellerId;
   }
 
-  public void setSaleStatus(SaleStatus saleStatus) {
-    this.saleStatus = saleStatus;
+  public void setSaleStatusToSold() {
+    saleStatus = SaleStatus.SOLD;
   }
 
   public SaleStatus getSaleStatus() {

@@ -2,6 +2,7 @@ package ulaval.glo2003.seller.service;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 import ulaval.glo2003.app.exceptions.ItemNotFoundException;
 import ulaval.glo2003.offer.domain.Offer;
@@ -58,6 +59,11 @@ public class SellerService {
       List<Offer> productOffers = offerRepository.findOffersByProductId(product.getId());
       List<OfferDto> productOffersDto = getProductOffersToDto(productOffers);
       product.setOffers(productOffers);
+      Optional<Offer> selectedOffer = offerRepository.findSelectedOffer(product.getId());
+
+      Optional<SelectedOfferDto> selectedOfferDto = sellerDtoMapper.offerToSelectedOfferDto(
+        selectedOffer
+      );
 
       OfferStatistics offerStatistics = new OfferStatistics(
         product.getOffersAvgAmount(),
@@ -72,7 +78,7 @@ public class SellerService {
       );
 
       sellerProductDtos.add(
-        sellerDtoMapper.productToDto(product, sellerProductOffersDto)
+        sellerDtoMapper.productToDto(product, selectedOfferDto, sellerProductOffersDto)
       );
     }
 

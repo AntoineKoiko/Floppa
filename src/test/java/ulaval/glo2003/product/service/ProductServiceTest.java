@@ -9,7 +9,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
-import org.junit.Assert;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -147,7 +146,7 @@ class ProductServiceTest {
   }
 
   @Test
-  void givenValidCreateOfferDtoaddOfferToProductSetOfferisCall()
+  void givenValidCreateOfferDtoAddOfferToProductSetOfferisCall()
     throws ItemNotFoundException, InvalidParameterException, NotPermittedException {
     Amount amount = new Amount(33.33);
     String username = "buyerUserName";
@@ -171,6 +170,32 @@ class ProductServiceTest {
     verify(offerService, times(1)).getProductOffers(productId);
     verify(productMock, times(1)).setOffers(offers);
     verify(offerService, times(1)).createOffer(createOfferDto);
+  }
+
+  @Test
+  void givenOfferForSoldProduct_whenCreateOfferDto_expectsThrowNotPermittedException()
+    throws ItemNotFoundException {
+    Amount amount = new Amount(100);
+    String username = "buyerUserName";
+    String message =
+      "Hodor!Hodor!Hodor!Hodor!Hodor!Hodor!Hodor!Hodor!Hodor!Hodor!Hodor!Hodor!Hodor!Hodor!Hodor!Hodor!Hodor!Hodor!Hodor!Hodor! ";
+    CreateOfferDto createOfferDto = new CreateOfferDto(
+      message,
+      amount,
+      productId,
+      username
+    );
+
+    List<Offer> offers = new ArrayList<>();
+    product.setSaleStatusToSold();
+
+    when(productRepository.findById(productId)).thenReturn(product);
+    when(offerService.getProductOffers(productId)).thenReturn(offers);
+
+    assertThrows(
+      NotPermittedException.class,
+      () -> productService.addOfferToProduct(createOfferDto)
+    );
   }
 
   @Test
@@ -288,7 +313,7 @@ class ProductServiceTest {
   @Test
   void givenProductIsSold_whenSellProduct_expectThrowsNotPermittedException()
     throws ItemNotFoundException {
-    product.setSaleStatus(SaleStatus.SOLD);
+    product.setSaleStatusToSold();
     when(sellerRepository.findById(sellerId)).thenReturn(seller);
     when(productRepository.findById(productId)).thenReturn(product);
 

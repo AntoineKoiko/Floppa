@@ -94,6 +94,11 @@ class SellerDtoMapperTest {
       optionalAmount,
       offers
     );
+
+    Optional<SelectedOfferDto> selectedOfferDto = Optional.ofNullable(
+      new SelectedOfferDto("Joe", new Amount(5))
+    );
+
     products.add(
       new SellerProductDto(
         productId.toString(),
@@ -103,6 +108,7 @@ class SellerDtoMapperTest {
         suggestedPrice,
         category,
         saleStatus,
+        selectedOfferDto,
         sellerProductOffersDto
       )
     );
@@ -178,6 +184,10 @@ class SellerDtoMapperTest {
       offers
     );
 
+    Optional<SelectedOfferDto> selectedOfferDto = Optional.ofNullable(
+      new SelectedOfferDto("Joe", new Amount(5))
+    );
+
     Product product = new Product(
       productId,
       title,
@@ -191,6 +201,7 @@ class SellerDtoMapperTest {
 
     SellerProductDto sellerProductDto = sellerDtoMapper.productToDto(
       product,
+      selectedOfferDto,
       sellerProductOffersDto
     );
 
@@ -201,5 +212,9 @@ class SellerDtoMapperTest {
     assertThat(sellerProductDto.createdAt).isEqualTo(createdAt);
     assertThat(sellerProductDto.suggestedPrice).isEqualTo(amount.getValue());
     assertThat(sellerProductDto.offers).isEqualTo(sellerProductOffersDto);
+    assertThat(sellerProductDto.selectedOfferDto.get().amount)
+      .isEqualTo(selectedOfferDto.get().amount);
+    assertThat(sellerProductDto.selectedOfferDto.get().username)
+      .isEqualTo(selectedOfferDto.get().username);
   }
 }
