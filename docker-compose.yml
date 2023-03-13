@@ -1,0 +1,15 @@
+services:
+  floppa-db:
+    restart: always
+    image: mongo
+    volumes:
+      - ./data-bp:/data/db
+    networks:
+      - back
+    expose:
+      - 27017
+    ports:
+      - 27017:27017
+
+networks:
+  back:
