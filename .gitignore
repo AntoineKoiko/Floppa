@@ -1,5 +1,8 @@
 *.class
 
+# MongoDB  volume
+data-bp/
+
 # Mobile Tools for Java (J2ME)
 .mtj.tmp/
 
