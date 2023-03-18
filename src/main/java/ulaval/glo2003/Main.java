@@ -1,8 +1,19 @@
 package ulaval.glo2003;
 
+import com.mongodb.*;
+import com.mongodb.client.MongoClient;
+import com.mongodb.client.MongoClients;
+import com.mongodb.client.MongoCollection;
+import com.mongodb.client.MongoDatabase;
 import java.io.IOException;
 import java.net.URI;
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import org.bson.BsonDocument;
+import org.bson.BsonInt64;
+import org.bson.Document;
+import org.bson.conversions.Bson;
 import org.glassfish.grizzly.http.server.HttpServer;
 import org.glassfish.jersey.grizzly2.httpserver.GrizzlyHttpServerFactory;
 import org.glassfish.jersey.server.ResourceConfig;
@@ -29,6 +40,9 @@ import ulaval.glo2003.seller.infra.SellerRepositoryInMemoryImpl;
 import ulaval.glo2003.seller.service.SellerService;
 
 public class Main {
+
+  public static MongoClient mongoClient;
+  public static MongoDatabase database;
 
   private static SellerResource setupSellerResource(
     SellerRepository sellerRepository,
@@ -65,6 +79,31 @@ public class Main {
       productService,
       offerService
     );
+  }
+
+  private static void connectToDatabase() {
+    String password = URLEncoder.encode(
+      System.getenv("MONGO_CLUSTER_PASSWORD"),
+      StandardCharsets.UTF_8
+    );
+    String uri =
+      "mongodb+srv://TeamFloppa:" +
+      password +
+      "@cluster.example.invalid/?retryWrites=true&w=majority";
+
+    ServerApi serverApi = ServerApi.builder().version(ServerApiVersion.V1).build();
+    MongoClientSettings settings = MongoClientSettings
+      .builder()
+      .applyConnectionString(new ConnectionString(uri))
+      .serverApi(serverApi)
+      .build();
+
+    try {
+      mongoClient = MongoClients.create(settings);
+      database = mongoClient.getDatabase(System.getenv("DATABASE_NAME"));
+    } catch (MongoException me) {
+      System.err.println(me);
+    }
   }
 
   public static void main(String[] args) throws IOException {
@@ -118,6 +157,8 @@ public class Main {
     resourceConfig.register(appResource);
     resourceConfig.register(productResource);
     resourceConfig.register(sellerResource);
+
+    connectToDatabase();
 
     HttpServer server = GrizzlyHttpServerFactory.createHttpServer(uri, resourceConfig);
     server.start();
