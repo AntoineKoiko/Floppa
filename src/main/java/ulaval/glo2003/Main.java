@@ -1,10 +1,14 @@
 package ulaval.glo2003;
 
 import com.mongodb.*;
+import com.mongodb.client.MongoClient;
 import com.mongodb.client.MongoClients;
+import com.mongodb.client.MongoCollection;
 import com.mongodb.client.MongoDatabase;
 import java.io.IOException;
 import java.net.URI;
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import org.bson.BsonDocument;
 import org.bson.BsonInt64;
@@ -78,8 +82,14 @@ public class Main {
   }
 
   private static void connectToDatabase() {
+    String password = URLEncoder.encode(
+      System.getenv("MONGO_CLUSTER_PASSWORD"),
+      StandardCharsets.UTF_8
+    );
     String uri =
-      "mongodb+srv://Nickelson:<password>@cluster.example.invalid/?retryWrites=true&w=majority";
+      "mongodb+srv://TeamFloppa:" +
+      password +
+      "@cluster.example.invalid/?retryWrites=true&w=majority";
 
     ServerApi serverApi = ServerApi.builder().version(ServerApiVersion.V1).build();
     MongoClientSettings settings = MongoClientSettings
@@ -89,11 +99,8 @@ public class Main {
       .build();
 
     try {
-      mongoClient = (MongoClient) MongoClients.create(settings);
-      database = mongoClient.getDatabase("admin");
-
-      Bson command = new BsonDocument("ping", new BsonInt64(1));
-      database.runCommand(command);
+      mongoClient = MongoClients.create(settings);
+      database = mongoClient.getDatabase(System.getenv("DATABASE_NAME"));
     } catch (MongoException me) {
       System.err.println(me);
     }
@@ -150,6 +157,8 @@ public class Main {
     resourceConfig.register(appResource);
     resourceConfig.register(productResource);
     resourceConfig.register(sellerResource);
+
+    connectToDatabase();
 
     HttpServer server = GrizzlyHttpServerFactory.createHttpServer(uri, resourceConfig);
     server.start();
