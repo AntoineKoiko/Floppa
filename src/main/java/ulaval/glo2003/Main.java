@@ -90,7 +90,7 @@ public class Main {
       StandardCharsets.UTF_8
     );
     String uri =
-      "mongodb+srv://Nickelson:" +
+      "mongodb+srv://TeamFloppa:" +
       password +
       "@cluster.example.invalid/?retryWrites=true&w=majority";
 
