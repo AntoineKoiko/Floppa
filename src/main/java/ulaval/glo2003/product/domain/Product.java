@@ -3,8 +3,6 @@ package ulaval.glo2003.product.domain;
 import java.time.LocalDateTime;
 import java.util.*;
 import ulaval.glo2003.common.Amount;
-import ulaval.glo2003.offer.domain.Offer;
-import ulaval.glo2003.offer.domain.SelectedStatus;
 
 public class Product {
 

@@ -6,10 +6,10 @@ import java.util.UUID;
 import ulaval.glo2003.app.exceptions.InvalidParameterException;
 import ulaval.glo2003.app.exceptions.ItemNotFoundException;
 import ulaval.glo2003.app.exceptions.NotPermittedException;
-import ulaval.glo2003.offer.domain.Offer;
-import ulaval.glo2003.offer.domain.OfferFactory;
 import ulaval.glo2003.product.api.ProductOffersResponseDto;
 import ulaval.glo2003.product.domain.*;
+import ulaval.glo2003.product.domain.Offer;
+import ulaval.glo2003.product.domain.OfferFactory;
 import ulaval.glo2003.seller.domain.Seller;
 import ulaval.glo2003.seller.domain.SellerRepository;
 

@@ -7,8 +7,6 @@ import java.util.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import ulaval.glo2003.common.Amount;
-import ulaval.glo2003.offer.domain.Offer;
-import ulaval.glo2003.offer.domain.SelectedStatus;
 
 class ProductTest {
 

@@ -1,4 +1,4 @@
-package ulaval.glo2003.offer.domain;
+package ulaval.glo2003.product.domain;
 
 import java.time.LocalDateTime;
 import java.util.UUID;

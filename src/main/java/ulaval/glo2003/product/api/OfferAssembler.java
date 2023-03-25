@@ -1,4 +1,4 @@
-package ulaval.glo2003.offer.api;
+package ulaval.glo2003.product.api;
 
 import java.util.UUID;
 import ulaval.glo2003.app.exceptions.InvalidParameterException;

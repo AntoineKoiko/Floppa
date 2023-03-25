@@ -1,8 +1,6 @@
-package ulaval.glo2003.offer.domain;
+package ulaval.glo2003.product.domain;
 
-import com.fasterxml.jackson.databind.deser.std.StackTraceElementDeserializer;
 import java.time.LocalDateTime;
-import ulaval.glo2003.product.domain.CreateOfferDto;
 
 public class OfferFactory {
 
