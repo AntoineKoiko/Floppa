@@ -4,6 +4,7 @@ import static com.google.common.truth.Truth.assertThat;
 import static com.google.common.truth.Truth8.assertThat;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.Optional;
 import java.util.UUID;
@@ -44,7 +45,8 @@ class ProductDtoMapperTest {
       category,
       createdAt,
       saleStatus,
-      sellerId
+      sellerId,
+      new ArrayList<>()
     );
     ProductSellerDto productSellerDTO = new ProductSellerDto(
       sellerId.toString(),

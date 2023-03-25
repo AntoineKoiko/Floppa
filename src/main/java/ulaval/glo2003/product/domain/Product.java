@@ -25,7 +25,8 @@ public class Product {
     ProductCategory category,
     LocalDateTime createdAt,
     SaleStatus saleStatus,
-    UUID sellerId
+    UUID sellerId,
+    List<Offer> offers
   ) {
     this.id = id;
     this.title = title;
@@ -35,7 +36,7 @@ public class Product {
     this.createdAt = createdAt;
     this.sellerId = sellerId;
     this.saleStatus = saleStatus;
-    this.offers = new ArrayList<>();
+    this.offers = offers;
   }
 
   public String getTitle() {
@@ -88,6 +89,14 @@ public class Product {
 
   public void setOffers(List<Offer> offers) {
     this.offers = offers;
+  }
+
+  public List<Offer> getOffers() {
+    return offers;
+  }
+
+  public void addOffer(Offer offer) {
+    offers.add(offer);
   }
 
   public int getNumberOfOffers() {
@@ -157,5 +166,23 @@ public class Product {
 
   public boolean isSold() {
     return saleStatus.equals(SaleStatus.SOLD);
+  }
+
+  public boolean sellToBuyer(String buyerUsername) {
+    if (isSold()) {
+      return false;
+    }
+
+    Offer offer = offers
+      .stream()
+      .filter(o -> o.getBuyerUserName().equals(buyerUsername))
+      .findFirst()
+      .orElseThrow(() ->
+        new IllegalArgumentException("The buyer does not have an offer on this product")
+      );
+
+    offer.setStatusToSelected();
+    setSaleStatusToSold();
+    return true;
   }
 }

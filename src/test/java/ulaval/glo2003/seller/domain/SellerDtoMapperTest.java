@@ -196,7 +196,8 @@ class SellerDtoMapperTest {
       category,
       createdAt,
       saleStatus,
-      sellerId
+      sellerId,
+      new ArrayList<>()
     );
 
     SellerProductDto sellerProductDto = sellerDtoMapper.productToDto(

@@ -13,6 +13,7 @@ import ulaval.glo2003.offer.domain.SelectedStatus;
 class ProductTest {
 
   private List<Offer> offers;
+  private List<Offer> productOffers = new ArrayList<>();
   private Product product;
   private final String buyerUsername1 = "buyerUsername1";
   private final Amount lowerAmount = new Amount(10);
@@ -32,7 +33,8 @@ class ProductTest {
         ProductCategory.HOUSING,
         LocalDateTime.now(),
         SaleStatus.ONGOING,
-        UUID.randomUUID()
+        UUID.randomUUID(),
+        productOffers
       );
     offers = new ArrayList<>();
 
@@ -186,5 +188,65 @@ class ProductTest {
 
     //then
     assertTrue(isPriceAcceptable);
+  }
+
+  @Test
+  void givenOneOffer_whenAddOffer_thenProdcutContainsOffer() {
+    //given
+    Offer offer = new Offer(
+      "msg",
+      lowerAmount,
+      product.getId(),
+      buyerUsername1,
+      SelectedStatus.NOTSELECTED,
+      LocalDateTime.now()
+    );
+
+    //when
+    product.addOffer(offer);
+
+    //then
+    assertTrue(product.getOffers().contains(offer));
+  }
+
+  @Test
+  void givenOneOffer_whenSellToBuyer_thenGetSoldStatus() {
+    //given
+    Offer offer = new Offer(
+      "msg",
+      lowerAmount,
+      product.getId(),
+      buyerUsername1,
+      SelectedStatus.NOTSELECTED,
+      LocalDateTime.now()
+    );
+
+    //when
+    product.addOffer(offer);
+    product.sellToBuyer(offer.getBuyerUserName());
+
+    //then
+    assertEquals(SaleStatus.SOLD, product.getSaleStatus());
+  }
+
+  @Test
+  void givenAllreadySoldProduct_whenSellToBuyer_thenReturnFalse() {
+    //given
+    Offer offer = new Offer(
+      "msg",
+      lowerAmount,
+      product.getId(),
+      buyerUsername1,
+      SelectedStatus.NOTSELECTED,
+      LocalDateTime.now()
+    );
+
+    //when
+    product.addOffer(offer);
+    product.sellToBuyer(offer.getBuyerUserName());
+    boolean isSold = product.sellToBuyer(offer.getBuyerUserName());
+
+    //then
+    assertFalse(isSold);
   }
 }
