@@ -23,7 +23,6 @@ import ulaval.glo2003.common.PhoneNumber;
 import ulaval.glo2003.offer.domain.Offer;
 import ulaval.glo2003.offer.domain.OfferFactory;
 import ulaval.glo2003.offer.domain.SelectedStatus;
-import ulaval.glo2003.offer.service.OfferService;
 import ulaval.glo2003.product.domain.*;
 import ulaval.glo2003.seller.domain.Seller;
 import ulaval.glo2003.seller.domain.SellerRepository;

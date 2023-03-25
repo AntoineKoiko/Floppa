@@ -4,6 +4,7 @@ import java.time.LocalDateTime;
 import java.util.*;
 import ulaval.glo2003.common.Amount;
 import ulaval.glo2003.offer.domain.Offer;
+import ulaval.glo2003.offer.domain.SelectedStatus;
 
 public class Product {
 
@@ -184,5 +185,12 @@ public class Product {
     offer.setStatusToSelected();
     setSaleStatusToSold();
     return true;
+  }
+
+  public Optional<Offer> getSelectedOffer() {
+    return offers
+      .stream()
+      .filter(offer -> offer.getSelectedStatus().equals(SelectedStatus.SELECTED))
+      .findFirst();
   }
 }
