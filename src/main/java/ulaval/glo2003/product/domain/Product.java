@@ -86,6 +86,10 @@ public class Product {
     return id;
   }
 
+  public List<Offer> getOffers() {
+    return offers;
+  }
+
   public void setOffers(List<Offer> offers) {
     this.offers = offers;
   }
