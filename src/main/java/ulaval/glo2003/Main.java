@@ -3,24 +3,22 @@ package ulaval.glo2003;
 import com.mongodb.*;
 import com.mongodb.client.MongoClient;
 import com.mongodb.client.MongoClients;
+import com.mongodb.client.MongoCollection;
 import com.mongodb.client.MongoDatabase;
-import dev.morphia.Datastore;
-import dev.morphia.Morphia;
 import java.io.IOException;
 import java.net.URI;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
-import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.util.ArrayList;
-import org.bson.types.ObjectId;
+import org.bson.BsonDocument;
+import org.bson.BsonInt64;
+import org.bson.Document;
+import org.bson.conversions.Bson;
 import org.glassfish.grizzly.http.server.HttpServer;
 import org.glassfish.jersey.grizzly2.httpserver.GrizzlyHttpServerFactory;
 import org.glassfish.jersey.server.ResourceConfig;
 import ulaval.glo2003.app.api.AppResource;
 import ulaval.glo2003.app.exceptions.*;
-import ulaval.glo2003.common.Email;
-import ulaval.glo2003.common.PhoneNumber;
 import ulaval.glo2003.offer.api.OfferAssembler;
 import ulaval.glo2003.offer.domain.OfferFactory;
 import ulaval.glo2003.offer.domain.OfferRepository;
@@ -38,7 +36,6 @@ import ulaval.glo2003.seller.api.SellerResource;
 import ulaval.glo2003.seller.domain.SellerDtoMapper;
 import ulaval.glo2003.seller.domain.SellerFactory;
 import ulaval.glo2003.seller.domain.SellerRepository;
-import ulaval.glo2003.seller.infra.SellerEntity;
 import ulaval.glo2003.seller.infra.SellerRepositoryInMemoryImpl;
 import ulaval.glo2003.seller.service.SellerService;
 
@@ -102,9 +99,8 @@ public class Main {
       .build();
 
     try {
-      String databaseName = System.getenv("DATABASE_NAME");
       mongoClient = MongoClients.create(settings);
-      database = mongoClient.getDatabase(databaseName);
+      database = mongoClient.getDatabase(System.getenv("DATABASE_NAME"));
     } catch (MongoException me) {
       System.err.println(me);
     }
