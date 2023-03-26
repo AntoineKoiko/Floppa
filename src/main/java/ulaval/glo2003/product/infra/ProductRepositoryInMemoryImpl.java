@@ -1,30 +1,31 @@
 package ulaval.glo2003.product.infra;
 
-import java.util.List;
-import java.util.UUID;
-import java.util.stream.Collectors;
-
 import com.mongodb.client.MongoClient;
 import com.mongodb.client.MongoClients;
 import dev.morphia.Datastore;
 import dev.morphia.Morphia;
+import java.util.List;
+import java.util.UUID;
+import java.util.stream.Collectors;
 import ulaval.glo2003.app.exceptions.ItemNotFoundException;
 import ulaval.glo2003.common.Amount;
 import ulaval.glo2003.database.Database;
 import ulaval.glo2003.product.domain.*;
 
 public class ProductRepositoryInMemoryImpl implements ProductRepository {
-  private final Datastore datastore;
-  private final List<Product> products;
 
+  //private final Datastore datastore;
+  private final List<Product> products;
+  private final ProductDtoMapper productDtoMapper;
 
   public ProductRepositoryInMemoryImpl(List<Product> products) {
-    MongoClient client = Database.getMongoClient();
-    datastore = Morphia.createDatastore(client, "Products");
-    datastore.getMapper().mapPackage("ulaval.glo2003");
-    datastore.ensureIndexes();
+    //MongoClient client = Database.getMongoClient();
+    //datastore = Morphia.createDatastore(client, "Products");
+    //datastore.getMapper().mapPackage("ulaval.glo2003");
+    //datastore.ensureIndexes();
 
     this.products = products;
+    this.productDtoMapper = new ProductDtoMapper();
   }
 
   @Override
