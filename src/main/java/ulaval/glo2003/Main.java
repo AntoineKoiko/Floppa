@@ -86,6 +86,7 @@ public class Main {
       System.getenv("MONGO_CLUSTER_PASSWORD"),
       StandardCharsets.UTF_8
     );
+
     String uri =
       "mongodb+srv://TeamFloppa:" +
       password +
@@ -100,7 +101,8 @@ public class Main {
 
     try {
       mongoClient = MongoClients.create(settings);
-      database = mongoClient.getDatabase(System.getenv("DATABASE_NAME"));
+      String db = System.getenv("FLOPPA_MONGO_DATABASE");
+      database = mongoClient.getDatabase(db);
     } catch (MongoException me) {
       System.err.println(me);
     }

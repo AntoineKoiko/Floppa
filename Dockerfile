@@ -4,4 +4,4 @@ WORKDIR /app
 
 ADD . .
 
-CMD ["mvn", "compile", "exec:java", "-P", "no-pretty", "-e"]
+CMD ["mvn", "compile", "exec:java", "-P", "no-pretty", "-e", "-X"]
