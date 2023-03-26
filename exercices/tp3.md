@@ -19,7 +19,7 @@
 <img width="1260" alt="Capture d’écran, le 2023-03-13 à 23 12 34" src="https://user-images.githubusercontent.com/98790014/227779165-e3d96be4-9cf6-4810-9ab7-91ac8e22445a.png">
 <img width="1260" alt="Capture d’écran, le 2023-03-13 à 23 12 20" src="https://user-images.githubusercontent.com/98790014/227779177-f7cfa8d6-63b7-4e27-ab09-171edc1254ce.png">
 
-### Pull request]
+### Pull request
 
 <img width="1260" alt="Capture d’écran, le 2023-03-13 à 23 14 28" src="https://user-images.githubusercontent.com/98790014/227779133-ca770e35-7b14-4e17-9d1c-c85afd1a803b.png">
 
