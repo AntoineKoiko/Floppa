@@ -29,7 +29,7 @@ class ProductTest {
         "description",
         "title",
         productPrice,
-        ProductCategory.HOUSING,
+        ProductCategory.housing,
         LocalDateTime.now(),
         SaleStatus.ONGOING,
         UUID.randomUUID()

@@ -29,7 +29,7 @@ class ProductRepositoryInMemoryImplTest {
     String description = "description";
     Amount price = new Amount(10);
     UUID sellerId = UUID.randomUUID();
-    ProductCategory category = ProductCategory.HOUSING;
+    ProductCategory category = ProductCategory.housing;
     SaleStatus saleStatus = SaleStatus.ONGOING;
     return new Product(
       id,
@@ -216,7 +216,7 @@ class ProductRepositoryInMemoryImplTest {
 
     Optional<UUID> sellerId = Optional.of(UUID.randomUUID());
     Optional<String> title = Optional.empty();
-    Optional<ProductCategory> category = Optional.of(ProductCategory.ELECTRONICS);
+    Optional<ProductCategory> category = Optional.of(ProductCategory.electronics);
     Optional<Amount> minPrice = Optional.empty();
     Optional<Amount> maxPrice = Optional.empty();
     SearchProductFilterDto filter = new SearchProductFilterDto(
@@ -268,7 +268,7 @@ class ProductRepositoryInMemoryImplTest {
 
     Optional<UUID> sellerId = Optional.empty();
     Optional<String> title = Optional.empty();
-    Optional<ProductCategory> category = Optional.of(ProductCategory.OTHER);
+    Optional<ProductCategory> category = Optional.of(ProductCategory.other);
     Optional<Amount> minPrice = Optional.empty();
     Optional<Amount> maxPrice = Optional.empty();
     SearchProductFilterDto filter = new SearchProductFilterDto(
