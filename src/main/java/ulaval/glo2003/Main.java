@@ -86,9 +86,8 @@ public class Main {
       System.getenv("MONGO_CLUSTER_PASSWORD"),
       StandardCharsets.UTF_8
     );
-    String uri =
-      "mongodb+srv://TeamFloppa:" +
-      password +
+
+    String uri = "mongodb+srv://TeamFloppa:" + password +
       "@cluster.example.invalid/?retryWrites=true&w=majority";
 
     ServerApi serverApi = ServerApi.builder().version(ServerApiVersion.V1).build();
@@ -100,7 +99,8 @@ public class Main {
 
     try {
       mongoClient = MongoClients.create(settings);
-      database = mongoClient.getDatabase(System.getenv("DATABASE_NAME"));
+      String db = System.getenv("FLOPPA_MONGO_DATABASE");
+        database = mongoClient.getDatabase(db);
     } catch (MongoException me) {
       System.err.println(me);
     }
