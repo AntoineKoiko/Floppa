@@ -1,4 +1,4 @@
-name: Fly Deploy to Staging
+name: Fly Deploy to Production
 
 on:
   workflow_dispatch:
