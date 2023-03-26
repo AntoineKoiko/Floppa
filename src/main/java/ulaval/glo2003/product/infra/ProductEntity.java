@@ -3,22 +3,23 @@ package ulaval.glo2003.product.infra;
 import dev.morphia.annotations.Entity;
 import dev.morphia.annotations.Id;
 import java.util.List;
-import ulaval.glo2003.offer.domain.Offer;
 
 @Entity("Products")
 public class ProductEntity {
 
   @Id
-  private final String id;
+  private String id;
 
-  private final String title;
-  private final String description;
-  private final double suggestedPrice;
-  private final String category;
-  private final String createdAt;
-  private final String sellerId;
-  private final String saleStatus;
-  private final List<OfferEntity> offers;
+  private String title;
+  private String description;
+  private double suggestedPrice;
+  private String category;
+  private String createdAt;
+  private String sellerId;
+  private String saleStatus;
+  private List<OfferEntity> offers;
+
+  public ProductEntity() {}
 
   public ProductEntity(
     String id,

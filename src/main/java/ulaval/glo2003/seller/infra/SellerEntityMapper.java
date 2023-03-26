@@ -14,11 +14,11 @@ public class SellerEntityMapper {
     return new SellerEntity(
       seller.getId().toString(),
       seller.getName(),
-      seller.getBirthdate().format(DateTimeFormatter.ISO_DATE),
+      seller.getBirthdate().toString(),
       seller.getEmail().toString(),
       seller.getPhoneNumber().toString(),
       seller.getBio(),
-      seller.getCreatedAt().format(DateTimeFormatter.ISO_DATE)
+      seller.getCreatedAt().toString()
     );
   }
 

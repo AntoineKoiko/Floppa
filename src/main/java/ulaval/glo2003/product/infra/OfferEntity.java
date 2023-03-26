@@ -1,16 +1,19 @@
 package ulaval.glo2003.product.infra;
 
 import dev.morphia.annotations.Entity;
+import ulaval.glo2003.offer.domain.Offer;
 
-@Entity
+@Entity("Offers")
 public class OfferEntity {
 
-  private final String message;
-  private final double amount;
-  private final String productId;
-  private final String buyerUserName;
-  private final String selectedStatus;
-  private final String createdAt;
+  private String message;
+  private double amount;
+  private String productId;
+  private String buyerUserName;
+  private String selectedStatus;
+  private String createdAt;
+
+  public OfferEntity() {}
 
   public OfferEntity(
     String message,

@@ -1,5 +1,9 @@
 package ulaval.glo2003.database;
 
+import com.mongodb.ConnectionString;
+import com.mongodb.MongoClientSettings;
+import com.mongodb.ServerApi;
+import com.mongodb.ServerApiVersion;
 import com.mongodb.client.MongoClient;
 import com.mongodb.client.MongoClients;
 import java.net.URLEncoder;
@@ -17,19 +21,29 @@ public final class Database {
     }
 
     mongoClient = MongoClients.create(getConnectionSettings());
+
     return mongoClient;
   }
 
-  private static String getConnectionSettings() {
+  private static MongoClientSettings getConnectionSettings() {
     String password = URLEncoder.encode(
       System.getenv("MONGO_CLUSTER_PASSWORD"),
       StandardCharsets.UTF_8
     );
     String uri =
-      "mongodb+srv://TeamFloppa:" +
-      password +
+      "mongodb+srv://Nickelson:" +
+      URLEncoder.encode("***REMOVED***") +
       "@cluster.example.invalid/?retryWrites=true&w=majority";
 
-    return uri;
+    //"mongodb+srv://TeamFloppa:" + password + "@cluster.example.invalid/?retryWrites=true&w=majority";
+
+    ServerApi serverApi = ServerApi.builder().version(ServerApiVersion.V1).build();
+    MongoClientSettings settings = MongoClientSettings
+      .builder()
+      .applyConnectionString(new ConnectionString(uri))
+      .serverApi(serverApi)
+      .build();
+
+    return settings;
   }
 }
