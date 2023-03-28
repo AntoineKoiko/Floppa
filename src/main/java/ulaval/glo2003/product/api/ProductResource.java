@@ -10,6 +10,7 @@ import ulaval.glo2003.app.exceptions.InvalidParameterException;
 import ulaval.glo2003.app.exceptions.ItemNotFoundException;
 import ulaval.glo2003.app.exceptions.MissingParameterException;
 import ulaval.glo2003.app.exceptions.NotPermittedException;
+import ulaval.glo2003.common.FieldValidationUtil;
 import ulaval.glo2003.offer.api.OfferAssembler;
 import ulaval.glo2003.offer.service.OfferService;
 import ulaval.glo2003.product.domain.*;
@@ -115,9 +116,17 @@ public class ProductResource {
   @Path("/{productId}/sell")
   public Response sellProduct(
     SellProductRequest sellProductRequest,
-    @PathParam("productId") UUID productId,
-    @HeaderParam("X-Seller-Id") UUID sellerId
+    @PathParam("productId") String pathProductId,
+    @HeaderParam("X-Seller-Id") String xSellerId
   ) throws NotPermittedException, ItemNotFoundException, MissingParameterException {
+    if (!FieldValidationUtil.validateUUID(pathProductId)) {
+      throw new ItemNotFoundException("Unknow product");
+    }
+    if (!FieldValidationUtil.validateUUID(xSellerId)) {
+      throw new ItemNotFoundException("Unknow seller");
+    }
+    UUID sellerId = UUID.fromString(xSellerId);
+    UUID productId = UUID.fromString(pathProductId);
     SellProductDto sellProductDto = productAssembler.sellProductRequestToDto(
       sellProductRequest,
       productId,

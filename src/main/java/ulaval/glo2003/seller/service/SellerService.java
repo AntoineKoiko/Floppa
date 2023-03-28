@@ -45,11 +45,7 @@ public class SellerService {
     return sellerRepository.fetchAll();
   }
 
-  public FetchSellerResponseDto fetchSeller(String value) throws ItemNotFoundException {
-    if (!FieldValidationUtil.validateUUID(value)) throw new ItemNotFoundException(
-      "Unknown seller"
-    );
-    UUID sellerId = UUID.fromString(value);
+  public FetchSellerResponseDto fetchSeller(UUID sellerId) throws ItemNotFoundException {
     Seller seller = sellerRepository.findById(sellerId);
     List<Product> sellersProducts = productService.fetchSellerProduct(sellerId);
     List<SellerProductDto> sellersProductsDto = sellersProductsToDto(sellersProducts);
