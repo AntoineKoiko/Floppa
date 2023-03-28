@@ -39,7 +39,8 @@ class ProductRepositoryInMemoryImplTest {
       category,
       LocalDateTime.now(),
       saleStatus,
-      sellerId
+      sellerId,
+      new ArrayList<>()
     );
   }
 

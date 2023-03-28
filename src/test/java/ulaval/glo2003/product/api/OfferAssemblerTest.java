@@ -1,4 +1,4 @@
-package ulaval.glo2003.offer.api;
+package ulaval.glo2003.product.api;
 
 import static com.google.common.truth.Truth.assertThat;
 import static org.junit.jupiter.api.Assertions.*;
@@ -9,6 +9,7 @@ import org.junit.jupiter.api.Test;
 import ulaval.glo2003.app.exceptions.InvalidParameterException;
 import ulaval.glo2003.app.exceptions.MissingParameterException;
 import ulaval.glo2003.product.api.CreateOfferRequest;
+import ulaval.glo2003.product.api.OfferAssembler;
 import ulaval.glo2003.product.domain.CreateOfferDto;
 
 class OfferAssemblerTest {

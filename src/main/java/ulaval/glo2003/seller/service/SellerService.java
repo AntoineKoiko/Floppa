@@ -5,8 +5,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 import ulaval.glo2003.app.exceptions.ItemNotFoundException;
-import ulaval.glo2003.offer.domain.Offer;
-import ulaval.glo2003.offer.domain.OfferRepository;
+import ulaval.glo2003.product.domain.Offer;
 import ulaval.glo2003.product.domain.Product;
 import ulaval.glo2003.product.service.ProductService;
 import ulaval.glo2003.seller.domain.*;
@@ -14,20 +13,17 @@ import ulaval.glo2003.seller.domain.*;
 public class SellerService {
 
   private final SellerRepository sellerRepository;
-  private final OfferRepository offerRepository;
   private final SellerFactory sellerFactory;
   private final ProductService productService;
   private final SellerDtoMapper sellerDtoMapper;
 
   public SellerService(
     SellerRepository sellerRepository,
-    OfferRepository offerRepository,
     SellerFactory sellerFactory,
     ProductService productService,
     SellerDtoMapper sellerDtoMapper
   ) {
     this.sellerRepository = sellerRepository;
-    this.offerRepository = offerRepository;
     this.sellerFactory = sellerFactory;
     this.productService = productService;
     this.sellerDtoMapper = sellerDtoMapper;
@@ -56,10 +52,10 @@ public class SellerService {
     List<SellerProductDto> sellerProductDtos = new ArrayList<>();
 
     for (Product product : products) {
-      List<Offer> productOffers = offerRepository.findOffersByProductId(product.getId());
+      List<Offer> productOffers = product.getOffers();
       List<OfferDto> productOffersDto = getProductOffersToDto(productOffers);
       product.setOffers(productOffers);
-      Optional<Offer> selectedOffer = offerRepository.findSelectedOffer(product.getId());
+      Optional<Offer> selectedOffer = product.getSelectedOffer();
 
       Optional<SelectedOfferDto> selectedOfferDto = sellerDtoMapper.offerToSelectedOfferDto(
         selectedOffer
