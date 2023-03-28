@@ -53,17 +53,7 @@ public class ProductService {
     Product foundProduct = productRepository.findById(productId);
     Seller foundSeller = sellerRepository.findById(foundProduct.getSellerId());
 
-    ProductSellerDto productSellerDto = productDtoMapper.productSellerToDto(foundSeller);
-    ProductOffersResponseDto productOffersResponseDto = productDtoMapper.productOffersToDto(
-      foundProduct.getNumberOfOffers(),
-      foundProduct.getOffersAvgAmount()
-    );
-
-    return productDtoMapper.toProductResponseDto(
-      foundProduct,
-      productSellerDto,
-      productOffersResponseDto
-    );
+    return productDtoMapper.toProductResponseDto(foundProduct, foundSeller);
   }
 
   public List<GetProductResponseDto> fetchAllProducts(SearchProductFilterDto filter)
@@ -74,19 +64,8 @@ public class ProductService {
     for (Product product : products) {
       Seller foundSeller = sellerRepository.findById(product.getSellerId());
 
-      ProductSellerDto productSellerDto = productDtoMapper.productSellerToDto(
-        foundSeller
-      );
-      ProductOffersResponseDto productOffersResponseDto = productDtoMapper.productOffersToDto(
-        product.getNumberOfOffers(),
-        product.getOffersAvgAmount()
-      );
       productResponseDtos.add(
-        productDtoMapper.toProductResponseDto(
-          product,
-          productSellerDto,
-          productOffersResponseDto
-        )
+        productDtoMapper.toProductResponseDto(product, foundSeller)
       );
     }
 
