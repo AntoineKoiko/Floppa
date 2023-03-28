@@ -11,8 +11,6 @@ import ulaval.glo2003.app.exceptions.ItemNotFoundException;
 import ulaval.glo2003.app.exceptions.MissingParameterException;
 import ulaval.glo2003.app.exceptions.NotPermittedException;
 import ulaval.glo2003.common.FieldValidationUtil;
-import ulaval.glo2003.offer.api.OfferAssembler;
-import ulaval.glo2003.offer.service.OfferService;
 import ulaval.glo2003.product.domain.*;
 import ulaval.glo2003.product.service.ProductService;
 
