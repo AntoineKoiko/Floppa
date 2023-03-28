@@ -4,12 +4,12 @@ import java.util.Arrays;
 import java.util.List;
 
 public enum ProductCategory {
-  SPORTS,
-  ELECTRONICS,
-  APPAREL,
-  BEAUTY,
-  HOUSING,
-  OTHER;
+  sports,
+  electronics,
+  apparel,
+  beauty,
+  housing,
+  other;
 
   public static boolean isProductCategory(String categoryString) {
     List<String> categories = Arrays.asList(
@@ -27,17 +27,17 @@ public enum ProductCategory {
   public static ProductCategory getProductCategoryFromString(String categoryString) {
     switch (categoryString) {
       case "sports":
-        return ProductCategory.SPORTS;
+        return ProductCategory.sports;
       case "electronics":
-        return ProductCategory.ELECTRONICS;
+        return ProductCategory.electronics;
       case "apparel":
-        return ProductCategory.APPAREL;
+        return ProductCategory.apparel;
       case "beauty":
-        return ProductCategory.BEAUTY;
+        return ProductCategory.beauty;
       case "housing":
-        return ProductCategory.HOUSING;
+        return ProductCategory.housing;
       default:
-        return ProductCategory.OTHER;
+        return ProductCategory.other;
     }
   }
 }

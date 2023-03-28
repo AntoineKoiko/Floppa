@@ -21,7 +21,7 @@ class ProductDtoMapperTest {
   private final String title = "Nice hairbrush";
   private final String description = "Pink and all.";
   private final Amount suggestedPrice = new Amount(34.21);
-  private final ProductCategory category = ProductCategory.BEAUTY;
+  private final ProductCategory category = ProductCategory.beauty;
   private final SaleStatus saleStatus = SaleStatus.ONGOING;
   private final LocalDateTime createdAt = LocalDateTime.now();
   private final String sellerName = "SellerName";

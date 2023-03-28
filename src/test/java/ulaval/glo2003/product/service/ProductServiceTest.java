@@ -38,7 +38,7 @@ class ProductServiceTest {
     "Pink hairbrush",
     "Pink and all.",
     new Amount(15.69),
-    ProductCategory.BEAUTY,
+    ProductCategory.beauty,
     sellerId
   );
 
@@ -47,7 +47,7 @@ class ProductServiceTest {
     productDto.title,
     productDto.description,
     new Amount(15.69),
-    ProductCategory.BEAUTY,
+    ProductCategory.beauty,
     LocalDateTime.now(),
     SaleStatus.ONGOING,
     sellerId
