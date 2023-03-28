@@ -189,7 +189,7 @@ class ProductTest {
   }
 
   @Test
-  void givenOneOffer_whenAddOffer_thenProdcutContainsOffer() {
+  void givenOneOffer_whenAddOffer_thenProductContainsOffer() {
     //given
     Offer offer = new Offer(
       "msg",
@@ -208,7 +208,7 @@ class ProductTest {
   }
 
   @Test
-  void givenOneOffer_whenSellToBuyer_thenGetSoldStatus() {
+  void givenAnOffer_whenSellProductToBuyer_thenOfferStatusIsSold() {
     //given
     Offer offer = new Offer(
       "msg",
@@ -228,7 +228,7 @@ class ProductTest {
   }
 
   @Test
-  void givenAllreadySoldProduct_whenSellToBuyer_thenReturnFalse() {
+  void givenAlreadySoldProduct_whenSellToBuyer_thenReturnFalse() {
     //given
     Offer offer = new Offer(
       "msg",
