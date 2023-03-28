@@ -4,6 +4,7 @@ import static com.google.common.truth.Truth.assertThat;
 import static com.google.common.truth.Truth8.assertThat;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.Optional;
 import java.util.UUID;
@@ -21,7 +22,7 @@ class ProductDtoMapperTest {
   private final String title = "Nice hairbrush";
   private final String description = "Pink and all.";
   private final Amount suggestedPrice = new Amount(34.21);
-  private final ProductCategory category = ProductCategory.BEAUTY;
+  private final ProductCategory category = ProductCategory.beauty;
   private final SaleStatus saleStatus = SaleStatus.ONGOING;
   private final LocalDateTime createdAt = LocalDateTime.now();
   private final String sellerName = "SellerName";
@@ -44,7 +45,8 @@ class ProductDtoMapperTest {
       category,
       createdAt,
       saleStatus,
-      sellerId
+      sellerId,
+      new ArrayList<>()
     );
     ProductSellerDto productSellerDTO = new ProductSellerDto(
       sellerId.toString(),

@@ -11,11 +11,11 @@ import org.junit.jupiter.api.Test;
 import ulaval.glo2003.common.Amount;
 import ulaval.glo2003.common.Email;
 import ulaval.glo2003.common.PhoneNumber;
-import ulaval.glo2003.offer.domain.Offer;
-import ulaval.glo2003.offer.domain.SelectedStatus;
+import ulaval.glo2003.product.domain.Offer;
 import ulaval.glo2003.product.domain.Product;
 import ulaval.glo2003.product.domain.ProductCategory;
 import ulaval.glo2003.product.domain.SaleStatus;
+import ulaval.glo2003.product.domain.SelectedStatus;
 
 class SellerDtoMapperTest {
 
@@ -33,7 +33,7 @@ class SellerDtoMapperTest {
   private final String title = "Nice hairbrush";
   private final String description = "Pink and all.";
   private final Amount suggestedPrice = new Amount(34.21);
-  private final ProductCategory category = ProductCategory.BEAUTY;
+  private final ProductCategory category = ProductCategory.beauty;
   private final SaleStatus saleStatus = SaleStatus.ONGOING;
   private final SelectedStatus selectedStatus = SelectedStatus.NOTSELECTED;
 
@@ -196,7 +196,8 @@ class SellerDtoMapperTest {
       category,
       createdAt,
       saleStatus,
-      sellerId
+      sellerId,
+      new ArrayList<>()
     );
 
     SellerProductDto sellerProductDto = sellerDtoMapper.productToDto(

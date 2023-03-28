@@ -7,12 +7,11 @@ import java.util.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import ulaval.glo2003.common.Amount;
-import ulaval.glo2003.offer.domain.Offer;
-import ulaval.glo2003.offer.domain.SelectedStatus;
 
 class ProductTest {
 
   private List<Offer> offers;
+  private List<Offer> productOffers = new ArrayList<>();
   private Product product;
   private final String buyerUsername1 = "buyerUsername1";
   private final Amount lowerAmount = new Amount(10);
@@ -29,10 +28,11 @@ class ProductTest {
         "description",
         "title",
         productPrice,
-        ProductCategory.HOUSING,
+        ProductCategory.housing,
         LocalDateTime.now(),
         SaleStatus.ONGOING,
-        UUID.randomUUID()
+        UUID.randomUUID(),
+        productOffers
       );
     offers = new ArrayList<>();
 
@@ -186,5 +186,65 @@ class ProductTest {
 
     //then
     assertTrue(isPriceAcceptable);
+  }
+
+  @Test
+  void givenOneOffer_whenAddOffer_thenProductContainsOffer() {
+    //given
+    Offer offer = new Offer(
+      "msg",
+      lowerAmount,
+      product.getId(),
+      buyerUsername1,
+      SelectedStatus.NOTSELECTED,
+      LocalDateTime.now()
+    );
+
+    //when
+    product.addOffer(offer);
+
+    //then
+    assertTrue(product.getOffers().contains(offer));
+  }
+
+  @Test
+  void givenAnOffer_whenSellProductToBuyer_thenOfferStatusIsSold() {
+    //given
+    Offer offer = new Offer(
+      "msg",
+      lowerAmount,
+      product.getId(),
+      buyerUsername1,
+      SelectedStatus.NOTSELECTED,
+      LocalDateTime.now()
+    );
+
+    //when
+    product.addOffer(offer);
+    product.sellToBuyer(offer.getBuyerUserName());
+
+    //then
+    assertEquals(SaleStatus.SOLD, product.getSaleStatus());
+  }
+
+  @Test
+  void givenAlreadySoldProduct_whenSellToBuyer_thenReturnFalse() {
+    //given
+    Offer offer = new Offer(
+      "msg",
+      lowerAmount,
+      product.getId(),
+      buyerUsername1,
+      SelectedStatus.NOTSELECTED,
+      LocalDateTime.now()
+    );
+
+    //when
+    product.addOffer(offer);
+    product.sellToBuyer(offer.getBuyerUserName());
+    boolean isSold = product.sellToBuyer(offer.getBuyerUserName());
+
+    //then
+    assertFalse(isSold);
   }
 }

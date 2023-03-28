@@ -88,7 +88,7 @@ class FieldValidationUtilTest {
       field
     );
 
-    assertThat(productCategory).isEqualTo(ProductCategory.SPORTS);
+    assertThat(productCategory).isEqualTo(ProductCategory.sports);
   }
 
   @Test

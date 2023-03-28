@@ -22,18 +22,15 @@ public class ProductResource {
   private final OfferAssembler offerAssembler;
   private final ProductAssembler productAssembler;
   private final ProductService productService;
-  private final OfferService offerService;
 
   public ProductResource(
     OfferAssembler offerAssembler,
     ProductAssembler productAssembler,
-    ProductService productService,
-    OfferService offerService
+    ProductService productService
   ) {
     this.offerAssembler = offerAssembler;
     this.productAssembler = productAssembler;
     this.productService = productService;
-    this.offerService = offerService;
   }
 
   @POST

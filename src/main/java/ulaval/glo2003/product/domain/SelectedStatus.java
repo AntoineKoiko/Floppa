@@ -1,4 +1,4 @@
-package ulaval.glo2003.offer.domain;
+package ulaval.glo2003.product.domain;
 
 public enum SelectedStatus {
   SELECTED,
