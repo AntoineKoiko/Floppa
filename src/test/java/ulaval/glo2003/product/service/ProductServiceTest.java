@@ -299,12 +299,15 @@ class ProductServiceTest {
 */
   @Test
   void givenProductIsSold_whenSellProduct_expectThrowsNotPermittedException()
-    throws ItemNotFoundException {
+    throws ItemNotFoundException, NotPermittedException {
     product.setSaleStatusToSold();
-    when(sellerRepository.findById(sellerId)).thenReturn(seller);
-    when(productRepository.findById(productId)).thenReturn(product);
-
     SellProductDto sellProductDto = new SellProductDto("Joe", productId, sellerId);
+
+    when(sellerRepository.findById(sellerId)).thenReturn(seller);
+    when(productRepository.findById(productId)).thenReturn(productMock);
+    when(productMock.sellToBuyer(sellProductDto.username))
+      .thenThrow(new NotPermittedException(""));
+
     assertThrows(
       NotPermittedException.class,
       () -> productService.sellProduct(sellProductDto)

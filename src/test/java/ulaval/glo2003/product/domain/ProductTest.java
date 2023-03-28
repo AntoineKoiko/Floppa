@@ -1,11 +1,17 @@
 package ulaval.glo2003.product.domain;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.when;
 
+import jakarta.ws.rs.NotFoundException;
 import java.time.LocalDateTime;
 import java.util.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.function.Executable;
+import org.mockito.Mockito;
+import ulaval.glo2003.app.exceptions.ItemNotFoundException;
+import ulaval.glo2003.app.exceptions.NotPermittedException;
 import ulaval.glo2003.common.Amount;
 
 class ProductTest {
@@ -208,7 +214,8 @@ class ProductTest {
   }
 
   @Test
-  void givenAnOffer_whenSellProductToBuyer_thenOfferStatusIsSold() {
+  void givenAnOffer_whenSellProductToBuyer_thenOfferStatusIsSold()
+    throws NotPermittedException, ItemNotFoundException {
     //given
     Offer offer = new Offer(
       "msg",
@@ -228,7 +235,8 @@ class ProductTest {
   }
 
   @Test
-  void givenAlreadySoldProduct_whenSellToBuyer_thenReturnFalse() {
+  void givenAlreadySoldProduct_whenSellToBuyer_thenThrowNetPermitted()
+    throws NotPermittedException, ItemNotFoundException {
     //given
     Offer offer = new Offer(
       "msg",
@@ -242,9 +250,29 @@ class ProductTest {
     //when
     product.addOffer(offer);
     product.sellToBuyer(offer.getBuyerUserName());
-    boolean isSold = product.sellToBuyer(offer.getBuyerUserName());
+    Executable sellProduct = () -> product.sellToBuyer(offer.getBuyerUserName());
 
     //then
-    assertFalse(isSold);
+    assertThrows(NotPermittedException.class, sellProduct);
+  }
+
+  @Test
+  void giveBuyerWithNoOffer_whenSellToBuyer_thenThrowNotFound() {
+    //given
+    Offer offer = new Offer(
+      "msg",
+      lowerAmount,
+      product.getId(),
+      buyerUsername1,
+      SelectedStatus.NOTSELECTED,
+      LocalDateTime.now()
+    );
+
+    //when
+    product.addOffer(offer);
+    Executable sellProduct = () -> product.sellToBuyer("Unknown buyer");
+
+    //then
+    assertThrows(ItemNotFoundException.class, sellProduct);
   }
 }
