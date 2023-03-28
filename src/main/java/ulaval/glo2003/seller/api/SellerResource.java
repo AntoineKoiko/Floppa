@@ -8,6 +8,7 @@ import java.util.UUID;
 import ulaval.glo2003.app.exceptions.InvalidParameterException;
 import ulaval.glo2003.app.exceptions.ItemNotFoundException;
 import ulaval.glo2003.app.exceptions.MissingParameterException;
+import ulaval.glo2003.common.FieldValidationUtil;
 import ulaval.glo2003.seller.domain.*;
 import ulaval.glo2003.seller.service.SellerService;
 
@@ -47,10 +48,13 @@ public class SellerResource {
   @GET
   @Path("/{sellerId}")
   @Produces(MediaType.APPLICATION_JSON)
-  public Response fetchSeller(@PathParam("sellerId") UUID sellerId)
+  public Response fetchSeller(@PathParam("sellerId") String pathSellerId)
     throws ItemNotFoundException {
+    if (!FieldValidationUtil.validateUUID(pathSellerId)) {
+      throw new ItemNotFoundException("Unknown seller");
+    }
+    UUID sellerId = UUID.fromString(pathSellerId);
     FetchSellerResponseDto fetchSellerResponseDto = sellerService.fetchSeller(sellerId);
-
     return Response.ok(200).entity(fetchSellerResponseDto).build();
   }
 }
