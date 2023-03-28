@@ -7,22 +7,24 @@ import ulaval.glo2003.seller.domain.Seller;
 
 public class ProductDtoMapper {
 
-  public ProductSellerDto productSellerToDto(Seller seller) {
+  public ProductSellerDto toProductSellerToDto(Seller seller) {
     return new ProductSellerDto(seller.getId().toString(), seller.getName());
   }
 
-  public ProductOffersResponseDto productOffersToDto(
+  public ProductOffersResponseDto toProductOffersToDto(
     Integer offersCount,
     Optional<Amount> avgAmount
   ) {
     return new ProductOffersResponseDto(offersCount, avgAmount);
   }
 
-  public GetProductResponseDto toProductResponseDto(
-    Product product,
-    ProductSellerDto productSellerDto,
-    ProductOffersResponseDto productOffersResponseDto
-  ) {
+  public GetProductResponseDto toProductResponseDto(Product product, Seller seller) {
+    ProductSellerDto productSellerDto = this.toProductSellerToDto(seller);
+    ProductOffersResponseDto productOffersResponseDto =
+      this.toProductOffersToDto(
+          product.getNumberOfOffers(),
+          product.getOffersAvgAmount()
+        );
     return new GetProductResponseDto(
       product.getId().toString(),
       product.getCreatedAt(),
