@@ -47,7 +47,7 @@ public class SellerResource {
   @GET
   @Path("/{sellerId}")
   @Produces(MediaType.APPLICATION_JSON)
-  public Response fetchSeller(@PathParam("sellerId") UUID sellerId)
+  public Response fetchSeller(@PathParam("sellerId") String sellerId)
     throws ItemNotFoundException {
     FetchSellerResponseDto fetchSellerResponseDto = sellerService.fetchSeller(sellerId);
 

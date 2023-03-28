@@ -67,7 +67,7 @@ class SellerServiceTest {
     throws ItemNotFoundException {
     when(sellerRepository.findById(SELLER_ID)).thenReturn(seller);
 
-    sellerService.fetchSeller(seller.getId());
+    sellerService.fetchSeller(seller.getId().toString());
 
     verify(productService, times(1)).fetchSellerProduct(seller.getId());
   }

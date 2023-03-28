@@ -5,6 +5,7 @@ import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.util.Arrays;
 import java.util.Optional;
+import java.util.regex.Pattern;
 import ulaval.glo2003.app.exceptions.InvalidParameterException;
 import ulaval.glo2003.app.exceptions.MissingParameterException;
 import ulaval.glo2003.product.domain.ProductCategory;
@@ -70,5 +71,12 @@ public class FieldValidationUtil {
     }
 
     return ProductCategory.getProductCategoryFromString(validateString);
+  }
+
+  public static boolean validateUUID(String value) {
+    Pattern UUID_REGEX = Pattern.compile(
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+    );
+    return UUID_REGEX.matcher(value).matches();
   }
 }

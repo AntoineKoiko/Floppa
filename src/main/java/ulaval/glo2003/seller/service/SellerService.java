@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 import ulaval.glo2003.app.exceptions.ItemNotFoundException;
+import ulaval.glo2003.common.FieldValidationUtil;
 import ulaval.glo2003.offer.domain.Offer;
 import ulaval.glo2003.offer.domain.OfferRepository;
 import ulaval.glo2003.product.domain.Product;
@@ -44,7 +45,11 @@ public class SellerService {
     return sellerRepository.fetchAll();
   }
 
-  public FetchSellerResponseDto fetchSeller(UUID sellerId) throws ItemNotFoundException {
+  public FetchSellerResponseDto fetchSeller(String value) throws ItemNotFoundException {
+    if (!FieldValidationUtil.validateUUID(value)) throw new ItemNotFoundException(
+      "Unknown seller"
+    );
+    UUID sellerId = UUID.fromString(value);
     Seller seller = sellerRepository.findById(sellerId);
     List<Product> sellersProducts = productService.fetchSellerProduct(sellerId);
     List<SellerProductDto> sellersProductsDto = sellersProductsToDto(sellersProducts);
