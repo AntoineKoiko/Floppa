@@ -175,19 +175,17 @@ public class Product {
       throw new NotPermittedException("Item has already been sold");
     }
 
-    try {
-      Offer offer = offers
-        .stream()
-        .filter(o -> o.getBuyerUserName().equals(buyerUsername))
-        .findFirst()
-        .orElseThrow();
+    Offer offer = offers
+      .stream()
+      .filter(o -> o.getBuyerUserName().equals(buyerUsername))
+      .findFirst()
+      .orElseThrow(() ->
+        new ItemNotFoundException("The buyer does not have an offer on this product")
+      );
 
-      offer.setStatusToSelected();
-      setSaleStatusToSold();
-      return offer;
-    } catch (NoSuchElementException e) {
-      throw new ItemNotFoundException("The buyer does not have an offer on this product");
-    }
+    offer.setStatusToSelected();
+    setSaleStatusToSold();
+    return offer;
   }
 
   public Optional<Offer> getSelectedOffer() {
