@@ -5,9 +5,8 @@ import com.mongodb.client.MongoIterable;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.core.Response;
-import ulaval.glo2003.Main;
-
 import java.util.ArrayList;
+import ulaval.glo2003.Main;
 
 @Path("/")
 public class AppResource {
@@ -27,10 +26,7 @@ public class AppResource {
     if (dbIsConnected) {
       return Response.ok(response).build();
     } else {
-      return Response
-        .serverError()
-        .entity(response)
-        .build();
+      return Response.serverError().entity(response).build();
     }
   }
 }

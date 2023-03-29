@@ -1,6 +1,7 @@
 package ulaval.glo2003.app.api;
 
 public class HealthResponse {
+
   private boolean apiStatus;
   private boolean dbStatus;
 
