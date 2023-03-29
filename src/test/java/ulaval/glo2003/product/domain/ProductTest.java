@@ -65,138 +65,100 @@ class ProductTest {
 
   @Test
   void givenNoOffers_whenGetOfferAvgAmount_shouldReturnOptionalEmpty() {
-    //given
-
-    //when
     Optional<Amount> avgAmount = product.getOffersAvgAmount();
 
-    //then
     assertTrue(avgAmount.isEmpty());
   }
 
   @Test
   void givenOffers_whenGetOfferAvgAmount_shouldReturnAvgAmount() {
-    //given
     product.setOffers(offers);
 
-    //when
     Optional<Amount> avgAmount = product.getOffersAvgAmount();
 
-    //then
     assertTrue(avgAmount.isPresent());
     assertEquals(this.avgAmount.getValue(), avgAmount.get().getValue());
   }
 
   @Test
   void givenNoOffers_whenGetOfferMaxAmounts_shouldReturnOptionalEmpty() {
-    //given
-
-    //when
     Optional<Amount> maxAmount = product.getOffersMaxAmount();
 
-    //then
     assertTrue(maxAmount.isEmpty());
   }
 
   @Test
   void givenNoOffers_whenGetOfferMaxAmount_shouldReturnMaxAmount() {
-    //given
     product.setOffers(offers);
 
-    //when
     Optional<Amount> maxAmount = product.getOffersMaxAmount();
 
-    //then
     assertTrue(maxAmount.isPresent());
     assertEquals(maxAmount.get().getValue(), higherAmount.getValue());
   }
 
   @Test
   void givenNoOffers_whenGetOfferMinAmount_shouldReturnOptionalEmpty() {
-    //given
-
-    //when
     Optional<Amount> minAmount = product.getOffersMinAmount();
 
-    //then
     assertTrue(minAmount.isEmpty());
   }
 
   @Test
   void givenNoOffers_whenGetOfferMinAmount_shouldReturnMinAmount() {
-    //given
     product.setOffers(offers);
 
-    //when
     Optional<Amount> minAmount = product.getOffersMinAmount();
 
-    //then
     assertTrue(minAmount.isPresent());
     assertEquals(minAmount.get().getValue(), lowerAmount.getValue());
   }
 
   @Test
   void givenNoOffers_whenHasOfferWithUsername_shouldReturnFalse() {
-    //given
-
-    //when
     boolean hasOffer = product.hasOfferWithUsername(buyerUsername1);
 
-    //then
     assertFalse(hasOffer);
   }
 
   @Test
   void givenUsername_whenHasOfferWithMatchingUsername_shouldReturnTrue() {
-    //given
     product.setOffers(offers);
 
-    //when
     boolean hasOffer = product.hasOfferWithUsername(buyerUsername1);
 
-    //then
     assertTrue(hasOffer);
   }
 
   @Test
   void givenUsername_whenHasOfferWithNotMatchingUsername_shouldReturnFalse() {
-    //given
     product.setOffers(offers);
 
-    //when
     boolean hasOffer = product.hasOfferWithUsername("invalidUsername");
 
-    //then
     assertFalse(hasOffer);
   }
 
   @Test
   void givenLowerPrice_whenIsPriceAcceptable_shouldReturnFalse() {
-    //given
     Amount lowerPrice = new Amount(productPrice.getValue() - 1);
 
-    //when
     boolean isPriceAcceptable = product.isPriceAcceptable(lowerPrice);
 
-    //then
     assertFalse(isPriceAcceptable);
   }
 
   @Test
   void givenHigherPrice_whenIsPriceAcceptable_shouldReturnTrue() {
-    //given
     Amount higherPrice = new Amount(productPrice.getValue() + 1);
 
-    //when
     boolean isPriceAcceptable = product.isPriceAcceptable(higherPrice);
 
-    //then
     assertTrue(isPriceAcceptable);
   }
 
   @Test
   void givenOneOffer_whenAddOffer_thenProductContainsOffer() {
-    //given
     Offer offer = new Offer(
       "msg",
       lowerAmount,
@@ -206,17 +168,14 @@ class ProductTest {
       LocalDateTime.now()
     );
 
-    //when
     product.addOffer(offer);
 
-    //then
     assertTrue(product.getOffers().contains(offer));
   }
 
   @Test
   void givenAnOffer_whenSellProductToBuyer_thenOfferStatusIsSold()
     throws NotPermittedException, ItemNotFoundException {
-    //given
     Offer offer = new Offer(
       "msg",
       lowerAmount,
@@ -226,18 +185,15 @@ class ProductTest {
       LocalDateTime.now()
     );
 
-    //when
     product.addOffer(offer);
     product.sellToBuyer(offer.getBuyerUserName());
 
-    //then
     assertEquals(SaleStatus.SOLD, product.getSaleStatus());
   }
 
   @Test
   void givenAlreadySoldProduct_whenSellToBuyer_thenThrowNetPermitted()
     throws NotPermittedException, ItemNotFoundException {
-    //given
     Offer offer = new Offer(
       "msg",
       lowerAmount,
@@ -247,18 +203,15 @@ class ProductTest {
       LocalDateTime.now()
     );
 
-    //when
     product.addOffer(offer);
     product.sellToBuyer(offer.getBuyerUserName());
     Executable sellProduct = () -> product.sellToBuyer(offer.getBuyerUserName());
 
-    //then
     assertThrows(NotPermittedException.class, sellProduct);
   }
 
   @Test
   void giveBuyerWithNoOffer_whenSellToBuyer_thenThrowNotFound() {
-    //given
     Offer offer = new Offer(
       "msg",
       lowerAmount,
@@ -268,11 +221,9 @@ class ProductTest {
       LocalDateTime.now()
     );
 
-    //when
     product.addOffer(offer);
     Executable sellProduct = () -> product.sellToBuyer("Unknown buyer");
 
-    //then
     assertThrows(ItemNotFoundException.class, sellProduct);
   }
 }
