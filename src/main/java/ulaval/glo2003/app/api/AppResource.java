@@ -13,7 +13,7 @@ public class AppResource {
   public Response getApiStatus() {
     boolean dbIsConnected = true;
     try {
-      Main.database.listCollectionNames();
+      Main.database.listCollectionNames().first();
     } catch (Exception e) {
       dbIsConnected = false;
     }
