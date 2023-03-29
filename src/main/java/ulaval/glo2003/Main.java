@@ -136,7 +136,7 @@ public class Main {
     resourceConfig.register(productResource);
     resourceConfig.register(sellerResource);
 
-    // connectToDatabase();
+    connectToDatabase();
 
     HttpServer server = GrizzlyHttpServerFactory.createHttpServer(uri, resourceConfig);
     server.start();
