@@ -1,11 +1,8 @@
 package ulaval.glo2003.app.api;
 
-import com.mongodb.client.MongoClient;
-import com.mongodb.client.MongoIterable;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.core.Response;
-import java.util.ArrayList;
 import ulaval.glo2003.Main;
 
 @Path("/")
