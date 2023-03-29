@@ -2,6 +2,8 @@ package ulaval.glo2003.product.domain;
 
 import java.time.LocalDateTime;
 import java.util.*;
+import ulaval.glo2003.app.exceptions.ItemNotFoundException;
+import ulaval.glo2003.app.exceptions.NotPermittedException;
 import ulaval.glo2003.common.Amount;
 
 public class Product {
@@ -167,9 +169,10 @@ public class Product {
     return saleStatus.equals(SaleStatus.SOLD);
   }
 
-  public boolean sellToBuyer(String buyerUsername) {
+  public Offer sellToBuyer(String buyerUsername)
+    throws NotPermittedException, ItemNotFoundException {
     if (isSold()) {
-      return false;
+      throw new NotPermittedException("Item has already been sold");
     }
 
     Offer offer = offers
@@ -177,12 +180,12 @@ public class Product {
       .filter(o -> o.getBuyerUserName().equals(buyerUsername))
       .findFirst()
       .orElseThrow(() ->
-        new IllegalArgumentException("The buyer does not have an offer on this product")
+        new ItemNotFoundException("The buyer does not have an offer on this product")
       );
 
     offer.setStatusToSelected();
     setSaleStatusToSold();
-    return true;
+    return offer;
   }
 
   public Optional<Offer> getSelectedOffer() {

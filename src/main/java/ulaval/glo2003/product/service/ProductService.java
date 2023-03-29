@@ -116,11 +116,6 @@ public class ProductService {
     throws ItemNotFoundException, NotPermittedException {
     sellerRepository.findById(sellProductDto.sellerId);
     Product productToSell = productRepository.findById(sellProductDto.productId);
-
-    if (productToSell.isSold()) {
-      throw new NotPermittedException("Item has already been sold");
-    }
-
     productToSell.sellToBuyer(sellProductDto.username);
   }
 }
