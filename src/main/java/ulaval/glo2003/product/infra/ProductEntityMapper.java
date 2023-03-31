@@ -6,11 +6,11 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 import ulaval.glo2003.common.Amount;
-import ulaval.glo2003.offer.domain.Offer;
-import ulaval.glo2003.offer.domain.SelectedStatus;
+import ulaval.glo2003.product.domain.Offer;
 import ulaval.glo2003.product.domain.Product;
 import ulaval.glo2003.product.domain.ProductCategory;
 import ulaval.glo2003.product.domain.SaleStatus;
+import ulaval.glo2003.product.domain.SelectedStatus;
 
 public class ProductEntityMapper {
 
@@ -66,7 +66,8 @@ public class ProductEntityMapper {
       ProductCategory.valueOf(productEntity.getCategory()),
       LocalDateTime.parse(productEntity.getCreatedAt()),
       SaleStatus.valueOf(productEntity.getSaleStatus()),
-      UUID.fromString(productEntity.getSellerId())
+      UUID.fromString(productEntity.getSellerId()),
+      toOffers(productEntity.getOffers())
     );
   }
 
