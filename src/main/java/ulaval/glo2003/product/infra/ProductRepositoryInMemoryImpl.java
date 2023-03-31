@@ -10,11 +10,9 @@ import ulaval.glo2003.product.domain.*;
 public class ProductRepositoryInMemoryImpl implements ProductRepository {
 
   private final List<Product> products;
-  private final ProductDtoMapper productDtoMapper;
 
   public ProductRepositoryInMemoryImpl(List<Product> products) {
     this.products = products;
-    this.productDtoMapper = new ProductDtoMapper();
   }
 
   @Override

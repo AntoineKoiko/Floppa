@@ -11,5 +11,9 @@ services:
     ports:
       - 27017:27017
 
+  environement:
+    - MONGO_CLUSTER_PASSWORD=${MONGO_CLUSTER_PASSWORD}
+    - FLOPPA_MONGO_DATABASE=${FLOPPA_MONGO_DATABASE}
+
 networks:
   back:
