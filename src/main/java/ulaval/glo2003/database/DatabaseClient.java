@@ -34,11 +34,6 @@ public final class DatabaseClient {
       "mongodb+srv://TeamFloppa:" +
       password +
       "@cluster.example.invalid/?retryWrites=true&w=majority";
-    /*"mongodb+srv://Nickelson:" +
-      URLEncoder.encode("***REMOVED***") +
-      "@cluster.example.invalid/?retryWrites=true&w=majority";*/
-
-    //"mongodb+srv://TeamFloppa:" + password + "@cluster.example.invalid/?retryWrites=true&w=majority";
 
     ServerApi serverApi = ServerApi.builder().version(ServerApiVersion.V1).build();
     MongoClientSettings settings = MongoClientSettings

@@ -63,34 +63,6 @@ public class Main {
     return new ProductResource(offerAssembler, productAssembler, productService);
   }
 
-  private static void connectToDatabase() {
-    String password = URLEncoder.encode(
-      System.getenv("MONGO_CLUSTER_PASSWORD"),
-      StandardCharsets.UTF_8
-    );
-
-    String uri =
-      "mongodb+srv://TeamFloppa:" +
-      password +
-      "@cluster.example.invalid/?retryWrites=true&w=majority";
-
-    ServerApi serverApi = ServerApi.builder().version(ServerApiVersion.V1).build();
-    MongoClientSettings settings = MongoClientSettings
-      .builder()
-      .applyConnectionString(new ConnectionString(uri))
-      .serverApi(serverApi)
-      .build();
-
-    try {
-      mongoClient = MongoClients.create(settings);
-      String db = System.getenv("FLOPPA_MONGO_DATABASE");
-      database = mongoClient.getDatabase(db);
-      database.listCollectionNames();
-    } catch (MongoException me) {
-      System.err.println(me);
-    }
-  }
-
   public static void main(String[] args) throws IOException {
     ResourceConfig resourceConfig = new ResourceConfig();
     URI uri = URI.create("http://0.0.0.0:8080/");
@@ -136,8 +108,6 @@ public class Main {
     resourceConfig.register(appResource);
     resourceConfig.register(productResource);
     resourceConfig.register(sellerResource);
-
-    //connectToDatabase();
 
     HttpServer server = GrizzlyHttpServerFactory.createHttpServer(uri, resourceConfig);
     server.start();
