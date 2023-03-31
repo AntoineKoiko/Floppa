@@ -5,7 +5,9 @@ import java.util.List;
 import java.util.UUID;
 import ulaval.glo2003.app.exceptions.InvalidParameterException;
 import ulaval.glo2003.app.exceptions.ItemNotFoundException;
+import ulaval.glo2003.app.exceptions.MissingParameterException;
 import ulaval.glo2003.app.exceptions.NotPermittedException;
+import ulaval.glo2003.common.FieldValidationUtil;
 import ulaval.glo2003.product.api.ProductOffersResponseDto;
 import ulaval.glo2003.product.domain.*;
 import ulaval.glo2003.product.domain.Offer;
@@ -73,7 +75,7 @@ public class ProductService {
   }
 
   public void addOfferToProduct(CreateOfferDto createOfferDto)
-    throws ItemNotFoundException, NotPermittedException, InvalidParameterException {
+          throws ItemNotFoundException, NotPermittedException, InvalidParameterException, MissingParameterException {
     Product product = productRepository.findById(createOfferDto.productId);
 
     if (product.isSold()) {
@@ -81,6 +83,9 @@ public class ProductService {
         String.format("Impossible to make an offer on a sold product")
       );
     }
+
+    FieldValidationUtil.validateNotEmptyNotNullString(createOfferDto.buyerUserName, "X-Buyer-Username");
+
 
     if (product.hasOfferWithUsername(createOfferDto.buyerUserName)) {
       throw new NotPermittedException(
