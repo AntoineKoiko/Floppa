@@ -103,6 +103,7 @@ public class Main {
       mongoClient = MongoClients.create(settings);
       String db = System.getenv("FLOPPA_MONGO_DATABASE");
       database = mongoClient.getDatabase(db);
+      database.listCollectionNames();
     } catch (MongoException me) {
       System.err.println(me);
     }
@@ -160,7 +161,7 @@ public class Main {
     resourceConfig.register(productResource);
     resourceConfig.register(sellerResource);
 
-    connectToDatabase();
+    //connectToDatabase();
 
     HttpServer server = GrizzlyHttpServerFactory.createHttpServer(uri, resourceConfig);
     server.start();

@@ -14,6 +14,15 @@ import ulaval.glo2003.product.domain.SaleStatus;
 
 public class ProductEntityMapper {
 
+  public List<Product> toProducts(List<ProductEntity> productEntities) {
+    List<Product> products = new ArrayList<>();
+    for (ProductEntity entity : productEntities) {
+      products.add(toProduct(entity));
+    }
+
+    return products;
+  }
+
   public ProductEntity toProductEntity(Product product) {
     return new ProductEntity(
       product.getId().toString(),

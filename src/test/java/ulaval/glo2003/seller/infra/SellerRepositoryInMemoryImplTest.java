@@ -48,7 +48,7 @@ class SellerRepositoryInMemoryImplTest {
   }
 
   @Test
-  public void fetchAll_thenGetAllSavedSellers() {
+  public void fetchAll_thenGetAllSavedSellers() throws ItemNotFoundException {
     //given
     Seller seller = new Seller(
       UUID.randomUUID(),

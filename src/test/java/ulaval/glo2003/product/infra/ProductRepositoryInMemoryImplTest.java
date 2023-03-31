@@ -1,7 +1,5 @@
 package ulaval.glo2003.product.infra;
 
-import static org.junit.jupiter.api.Assertions.*;
-
 import java.time.LocalDateTime;
 import java.util.*;
 import org.junit.jupiter.api.Assertions;
@@ -56,7 +54,7 @@ class ProductRepositoryInMemoryImplTest {
   }
 
   @Test
-  void fetchAll_whenDBIsEmpty_thenReturnEmptyList() {
+  void fetchAll_whenDBIsEmpty_thenReturnEmptyList() throws ItemNotFoundException {
     //given
     List<Product> expectedProducts = new ArrayList<>();
 
@@ -68,7 +66,7 @@ class ProductRepositoryInMemoryImplTest {
   }
 
   @Test
-  void fetchAll_whenDBIsNotEmpty_thenReturnList() {
+  void fetchAll_whenDBIsNotEmpty_thenReturnList() throws ItemNotFoundException {
     //given
     Product product = this.createProduct();
     products.add(product);
@@ -104,7 +102,7 @@ class ProductRepositoryInMemoryImplTest {
   }
 
   @Test
-  void findBySeller_whenProductIsInDB_thenReturnProduct() {
+  void findBySeller_whenProductIsInDB_thenReturnProduct() throws ItemNotFoundException {
     //given
     Product product = this.createProduct();
     products.add(product);
@@ -118,7 +116,8 @@ class ProductRepositoryInMemoryImplTest {
   }
 
   @Test
-  void findBySeller_whenProductIsNotInDB_thenReturnEmptyList() {
+  void findBySeller_whenProductIsNotInDB_thenReturnEmptyList()
+    throws ItemNotFoundException {
     //given
 
     //when

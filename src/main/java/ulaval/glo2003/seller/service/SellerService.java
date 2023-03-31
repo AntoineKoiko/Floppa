@@ -40,7 +40,7 @@ public class SellerService {
     return seller.getId();
   }
 
-  public List<Seller> fetchAllSellers() {
+  public List<Seller> fetchAllSellers() throws ItemNotFoundException {
     return sellerRepository.fetchAll();
   }
 

@@ -9,11 +9,11 @@ import com.mongodb.client.MongoClients;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 
-public final class Database {
+public final class DatabaseClient {
 
   private static MongoClient mongoClient;
 
-  private Database() {}
+  private DatabaseClient() {}
 
   public static MongoClient getMongoClient() {
     if (mongoClient != null) {
@@ -31,9 +31,12 @@ public final class Database {
       StandardCharsets.UTF_8
     );
     String uri =
-      "mongodb+srv://Nickelson:" +
-      URLEncoder.encode("***REMOVED***") +
+      "mongodb+srv://TeamFloppa:" +
+      password +
       "@cluster.example.invalid/?retryWrites=true&w=majority";
+    /*"mongodb+srv://Nickelson:" +
+      URLEncoder.encode("***REMOVED***") +
+      "@cluster.example.invalid/?retryWrites=true&w=majority";*/
 
     //"mongodb+srv://TeamFloppa:" + password + "@cluster.example.invalid/?retryWrites=true&w=majority";
 

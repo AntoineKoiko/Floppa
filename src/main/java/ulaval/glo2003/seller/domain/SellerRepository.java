@@ -7,7 +7,7 @@ import ulaval.glo2003.app.exceptions.ItemNotFoundException;
 public interface SellerRepository {
   public void save(Seller seller);
 
-  public List<Seller> fetchAll();
+  public List<Seller> fetchAll() throws ItemNotFoundException;
 
   public Seller findById(UUID id) throws ItemNotFoundException;
 }

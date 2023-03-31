@@ -8,14 +8,16 @@ import org.bson.types.ObjectId;
 public class SellerEntity {
 
   @Id
-  private final String id;
+  private String id;
 
-  private final String name;
-  private final String birthdate;
-  private final String email;
-  private final String phoneNumber;
-  private final String bio;
-  private final String createdAt;
+  private String name;
+  private String birthdate;
+  private String email;
+  private String phoneNumber;
+  private String bio;
+  private String createdAt;
+
+  public SellerEntity() {}
 
   public SellerEntity(
     String id,

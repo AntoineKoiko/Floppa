@@ -3,12 +3,23 @@ package ulaval.glo2003.seller.infra;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 import ulaval.glo2003.common.Email;
 import ulaval.glo2003.common.PhoneNumber;
 import ulaval.glo2003.seller.domain.Seller;
 
 public class SellerEntityMapper {
+
+  public List<Seller> toSellers(List<SellerEntity> entities) {
+    List<Seller> sellers = new ArrayList<>();
+    for (SellerEntity entity : entities) {
+      sellers.add(toSeller(entity));
+    }
+
+    return sellers;
+  }
 
   public SellerEntity toSellerEntity(Seller seller) {
     return new SellerEntity(

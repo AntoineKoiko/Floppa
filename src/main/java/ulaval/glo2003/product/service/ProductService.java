@@ -45,7 +45,7 @@ public class ProductService {
     return product.getId();
   }
 
-  public List<Product> fetchSellerProduct(UUID sellerId) {
+  public List<Product> fetchSellerProduct(UUID sellerId) throws ItemNotFoundException {
     return productRepository.findBySeller(sellerId);
   }
 

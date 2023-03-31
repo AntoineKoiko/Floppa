@@ -73,7 +73,7 @@ class SellerServiceTest {
   }
 
   @Test
-  void whenFetchAllSeller_expectSellersAreFetched() {
+  void whenFetchAllSeller_expectSellersAreFetched() throws ItemNotFoundException {
     sellerService.fetchAllSellers();
 
     verify(sellerRepository, times(1)).fetchAll();
