@@ -75,7 +75,7 @@ public class ProductService {
   }
 
   public void addOfferToProduct(CreateOfferDto createOfferDto)
-          throws ItemNotFoundException, NotPermittedException, InvalidParameterException, MissingParameterException {
+    throws ItemNotFoundException, NotPermittedException, InvalidParameterException, MissingParameterException {
     Product product = productRepository.findById(createOfferDto.productId);
 
     if (product.isSold()) {
@@ -84,8 +84,10 @@ public class ProductService {
       );
     }
 
-    FieldValidationUtil.validateNotEmptyNotNullString(createOfferDto.buyerUserName, "X-Buyer-Username");
-
+    FieldValidationUtil.validateNotEmptyNotNullString(
+      createOfferDto.buyerUserName,
+      "X-Buyer-Username"
+    );
 
     if (product.hasOfferWithUsername(createOfferDto.buyerUserName)) {
       throw new NotPermittedException(
