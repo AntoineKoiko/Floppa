@@ -6,10 +6,10 @@ import java.util.UUID;
 import ulaval.glo2003.app.exceptions.InvalidParameterException;
 import ulaval.glo2003.app.exceptions.ItemNotFoundException;
 import ulaval.glo2003.app.exceptions.NotPermittedException;
-import ulaval.glo2003.offer.domain.Offer;
-import ulaval.glo2003.offer.service.OfferService;
 import ulaval.glo2003.product.api.ProductOffersResponseDto;
 import ulaval.glo2003.product.domain.*;
+import ulaval.glo2003.product.domain.Offer;
+import ulaval.glo2003.product.domain.OfferFactory;
 import ulaval.glo2003.seller.domain.Seller;
 import ulaval.glo2003.seller.domain.SellerRepository;
 
@@ -21,20 +21,20 @@ public class ProductService {
   private final SellerRepository sellerRepository;
   private final ProductFactory productFactory;
   private final ProductDtoMapper productDtoMapper;
-  private final OfferService offerService;
+  private final OfferFactory offerFactory;
 
   public ProductService(
     ProductRepository productRepository,
     SellerRepository sellerRepository,
     ProductFactory productFactory,
     ProductDtoMapper productDtoMapper,
-    OfferService offerService
+    OfferFactory offerFactory
   ) {
     this.productFactory = productFactory;
     this.sellerRepository = sellerRepository;
     this.productRepository = productRepository;
     this.productDtoMapper = productDtoMapper;
-    this.offerService = offerService;
+    this.offerFactory = offerFactory;
   }
 
   public UUID saveProduct(ProductDto productDto) throws ItemNotFoundException {
@@ -52,21 +52,8 @@ public class ProductService {
   public GetProductResponseDto fetchProduct(UUID productId) throws ItemNotFoundException {
     Product foundProduct = productRepository.findById(productId);
     Seller foundSeller = sellerRepository.findById(foundProduct.getSellerId());
-    List<Offer> foundOffers = offerService.getProductOffers(productId);
 
-    foundProduct.setOffers(foundOffers);
-
-    ProductSellerDto productSellerDto = productDtoMapper.productSellerToDto(foundSeller);
-    ProductOffersResponseDto productOffersResponseDto = productDtoMapper.productOffersToDto(
-      foundProduct.getNumberOfOffers(),
-      foundProduct.getOffersAvgAmount()
-    );
-
-    return productDtoMapper.toProductResponseDto(
-      foundProduct,
-      productSellerDto,
-      productOffersResponseDto
-    );
+    return productDtoMapper.toProductResponseDto(foundProduct, foundSeller);
   }
 
   public List<GetProductResponseDto> fetchAllProducts(SearchProductFilterDto filter)
@@ -76,23 +63,9 @@ public class ProductService {
 
     for (Product product : products) {
       Seller foundSeller = sellerRepository.findById(product.getSellerId());
-      List<Offer> foundOffers = offerService.getProductOffers(product.getId());
 
-      product.setOffers(foundOffers);
-
-      ProductSellerDto productSellerDto = productDtoMapper.productSellerToDto(
-        foundSeller
-      );
-      ProductOffersResponseDto productOffersResponseDto = productDtoMapper.productOffersToDto(
-        product.getNumberOfOffers(),
-        product.getOffersAvgAmount()
-      );
       productResponseDtos.add(
-        productDtoMapper.toProductResponseDto(
-          product,
-          productSellerDto,
-          productOffersResponseDto
-        )
+        productDtoMapper.toProductResponseDto(product, foundSeller)
       );
     }
 
@@ -102,8 +75,6 @@ public class ProductService {
   public void addOfferToProduct(CreateOfferDto createOfferDto)
     throws ItemNotFoundException, NotPermittedException, InvalidParameterException {
     Product product = productRepository.findById(createOfferDto.productId);
-    List<Offer> offers = offerService.getProductOffers(createOfferDto.productId);
-    product.setOffers(offers);
 
     if (product.isSold()) {
       throw new NotPermittedException(
@@ -137,24 +108,14 @@ public class ProductService {
         )
       );
     }
-
-    offerService.createOffer(createOfferDto);
+    Offer newOffer = offerFactory.CreateOffer(createOfferDto);
+    product.addOffer(newOffer);
   }
 
   public void sellProduct(SellProductDto sellProductDto)
     throws ItemNotFoundException, NotPermittedException {
     sellerRepository.findById(sellProductDto.sellerId);
     Product productToSell = productRepository.findById(sellProductDto.productId);
-
-    if (productToSell.isSold()) {
-      throw new NotPermittedException("Item has already been sold");
-    }
-
-    Offer offer = offerService.getOfferByUsername(
-      sellProductDto.username,
-      productToSell.getId()
-    );
-    offer.setStatusToSelected();
-    productToSell.setSaleStatusToSold();
+    productToSell.sellToBuyer(sellProductDto.username);
   }
 }

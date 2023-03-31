@@ -1,4 +1,4 @@
-package ulaval.glo2003.offer.domain;
+package ulaval.glo2003.product.domain;
 
 import static com.google.common.truth.Truth.assertThat;
 
@@ -8,6 +8,8 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import ulaval.glo2003.common.Amount;
 import ulaval.glo2003.product.domain.CreateOfferDto;
+import ulaval.glo2003.product.domain.Offer;
+import ulaval.glo2003.product.domain.OfferFactory;
 
 class OfferFactoryTest {
 

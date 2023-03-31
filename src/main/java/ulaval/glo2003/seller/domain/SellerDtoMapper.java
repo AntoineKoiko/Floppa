@@ -2,7 +2,7 @@ package ulaval.glo2003.seller.domain;
 
 import java.util.List;
 import java.util.Optional;
-import ulaval.glo2003.offer.domain.Offer;
+import ulaval.glo2003.product.domain.Offer;
 import ulaval.glo2003.product.domain.Product;
 
 public class SellerDtoMapper {

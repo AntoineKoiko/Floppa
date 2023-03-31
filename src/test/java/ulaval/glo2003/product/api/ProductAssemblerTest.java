@@ -30,7 +30,7 @@ class ProductAssemblerTest {
     throws InvalidParameterException, MissingParameterException {
     productRequest.title = "Test Product";
     productRequest.description = "This is a test product";
-    productRequest.category = "ELECTRONICS";
+    productRequest.category = "electronics";
     productRequest.suggestedPrice = 10.0;
 
     ProductDto productDto = productAssembler.sellProductRequestToDto(
@@ -51,7 +51,7 @@ class ProductAssemblerTest {
     UUID nullSellerId = null;
     productRequest.title = "Test Product";
     productRequest.description = "This is a test product";
-    productRequest.category = "ELECTRONICS";
+    productRequest.category = "electronics";
     productRequest.suggestedPrice = 10.0;
 
     assertThrows(
@@ -63,7 +63,7 @@ class ProductAssemblerTest {
   @Test
   void givenMissingTitle_whenToDto_expectThrowsMissingParameterException() {
     productRequest.description = "This is a test product";
-    productRequest.category = "ELECTRONICS";
+    productRequest.category = "electronics";
     productRequest.suggestedPrice = 10.0;
 
     assertThrows(
@@ -165,7 +165,7 @@ class ProductAssemblerTest {
     throws InvalidParameterException, MissingParameterException {
     Optional<UUID> sellerId = Optional.of(UUID.randomUUID());
     Optional<String> title = Optional.of("test product");
-    Optional<String> category = Optional.of("ELECTRONICS");
+    Optional<String> category = Optional.of("electronics");
     Optional<String> minimumPrice = Optional.of("10.5");
     Optional<String> maximumPrice = Optional.of("20.5");
 

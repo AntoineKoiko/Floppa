@@ -3,14 +3,17 @@ package ulaval.glo2003.product.domain;
 import static com.google.common.truth.Truth.assertThat;
 import static com.google.common.truth.Truth8.assertThat;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.util.Date;
-import java.util.Optional;
-import java.util.UUID;
+import java.util.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import ulaval.glo2003.common.Amount;
+import ulaval.glo2003.common.Email;
+import ulaval.glo2003.common.PhoneNumber;
 import ulaval.glo2003.product.api.ProductOffersResponseDto;
+import ulaval.glo2003.seller.domain.OfferDto;
+import ulaval.glo2003.seller.domain.Seller;
 
 class ProductDtoMapperTest {
 
@@ -21,7 +24,7 @@ class ProductDtoMapperTest {
   private final String title = "Nice hairbrush";
   private final String description = "Pink and all.";
   private final Amount suggestedPrice = new Amount(34.21);
-  private final ProductCategory category = ProductCategory.BEAUTY;
+  private final ProductCategory category = ProductCategory.beauty;
   private final SaleStatus saleStatus = SaleStatus.ONGOING;
   private final LocalDateTime createdAt = LocalDateTime.now();
   private final String sellerName = "SellerName";
@@ -36,6 +39,16 @@ class ProductDtoMapperTest {
 
   @Test
   void toProductResponseDTOReturnAGetProductResponseDTO() {
+    Offer offer = new Offer(
+      "msg",
+      avgAmount,
+      uuid,
+      "buyerUsername",
+      SelectedStatus.NOTSELECTED,
+      LocalDateTime.now()
+    );
+    List<Offer> offers = new ArrayList<>();
+    offers.add(offer);
     Product product = new Product(
       uuid,
       title,
@@ -44,21 +57,22 @@ class ProductDtoMapperTest {
       category,
       createdAt,
       saleStatus,
-      sellerId
+      sellerId,
+      offers
     );
-    ProductSellerDto productSellerDTO = new ProductSellerDto(
-      sellerId.toString(),
-      sellerName
-    );
-    ProductOffersResponseDto productOffersResponseDto = new ProductOffersResponseDto(
-      count,
-      optAvgAmount
+    Seller seller = new Seller(
+      sellerId,
+      sellerName,
+      LocalDate.now(),
+      new Email("email@gmail.com"),
+      new PhoneNumber("1234567890"),
+      "bio",
+      LocalDateTime.now()
     );
 
     GetProductResponseDto getProductResponseDto = productDtoMapper.toProductResponseDto(
       product,
-      productSellerDTO,
-      productOffersResponseDto
+      seller
     );
 
     assertThat(getProductResponseDto.id).isEqualTo(uuid.toString());
@@ -70,7 +84,7 @@ class ProductDtoMapperTest {
     assertThat(getProductResponseDto.saleStatus).isEqualTo(saleStatus);
     assertThat(getProductResponseDto.seller.id).isEqualTo(sellerId.toString());
     assertThat(getProductResponseDto.seller.name).isEqualTo(sellerName);
-    assertThat(getProductResponseDto.offers.count).isEqualTo(count);
+    assertThat(getProductResponseDto.offers.count).isEqualTo(offers.size());
     assertThat(getProductResponseDto.offers.avgAmount).hasValue(avgAmount.getValue());
   }
 }

@@ -4,6 +4,7 @@ import static com.google.common.truth.Truth.assertThat;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.util.UUID;
 import org.junit.Assert;
 import org.junit.jupiter.api.Test;
 import ulaval.glo2003.app.exceptions.InvalidParameterException;
@@ -87,7 +88,7 @@ class FieldValidationUtilTest {
       field
     );
 
-    assertThat(productCategory).isEqualTo(ProductCategory.SPORTS);
+    assertThat(productCategory).isEqualTo(ProductCategory.sports);
   }
 
   @Test
@@ -98,5 +99,22 @@ class FieldValidationUtilTest {
       InvalidParameterException.class,
       () -> FieldValidationUtil.validateProductCategory(invalidCategory, field)
     );
+  }
+
+  @Test
+  void validateUUIDReturnTrueOnValidUUID() {
+    UUID UUIDvalid = UUID.randomUUID();
+    assertThat(FieldValidationUtil.validateUUID(UUIDvalid.toString())).isTrue();
+  }
+
+  @Test
+  void validateUUIDReturnFalseOnInvalidUUID() {
+    String invalidUUID = "12345";
+    String otherInvalidUUID = "abc";
+    String anotherInvalidUUID = "1-1-1-1";
+
+    assertThat(FieldValidationUtil.validateUUID(invalidUUID)).isFalse();
+    assertThat(FieldValidationUtil.validateUUID(otherInvalidUUID)).isFalse();
+    assertThat(FieldValidationUtil.validateUUID(anotherInvalidUUID)).isFalse();
   }
 }

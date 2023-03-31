@@ -27,7 +27,7 @@ class ProductFactoryTest {
       "title",
       "description",
       new Amount(10),
-      ProductCategory.HOUSING,
+      ProductCategory.housing,
       UUID.randomUUID()
     );
 
@@ -45,7 +45,7 @@ class ProductFactoryTest {
       "title",
       "description",
       new Amount(10),
-      ProductCategory.HOUSING,
+      ProductCategory.housing,
       UUID.randomUUID()
     );
     LocalDateTime after = LocalDateTime.now().plusDays(1);
@@ -63,7 +63,7 @@ class ProductFactoryTest {
       "title",
       "description",
       new Amount(10),
-      ProductCategory.HOUSING,
+      ProductCategory.housing,
       sellerId
     );
 

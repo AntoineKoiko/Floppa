@@ -1,6 +1,7 @@
 package ulaval.glo2003.product.domain;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.UUID;
 import ulaval.glo2003.common.Amount;
 
@@ -23,7 +24,8 @@ public class ProductFactory {
       category,
       creationDate,
       SaleStatus.ONGOING,
-      sellerId
+      sellerId,
+      new ArrayList<>()
     );
   }
 
