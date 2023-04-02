@@ -56,20 +56,20 @@ public class ProductService {
     return productDtoMapper.toProductResponseDto(foundProduct, foundSeller);
   }
 
-  public List<GetProductResponseDto> fetchAllProducts(SearchProductFilterDto filter)
+  public ListProductsResponseDto fetchAllProducts(SearchProductFilterDto filter)
     throws ItemNotFoundException {
     List<Product> products = productRepository.findWithFilters(filter);
-    List<GetProductResponseDto> productResponseDtos = new ArrayList<>();
+    ListProductsResponseDto listProductsResponseDto = new ListProductsResponseDto();
 
     for (Product product : products) {
       Seller foundSeller = sellerRepository.findById(product.getSellerId());
 
-      productResponseDtos.add(
+      listProductsResponseDto.products.add(
         productDtoMapper.toProductResponseDto(product, foundSeller)
       );
     }
 
-    return productResponseDtos;
+    return listProductsResponseDto;
   }
 
   public void addOfferToProduct(CreateOfferDto createOfferDto)
