@@ -20,7 +20,7 @@ public class SellerRepositoryInMemoryImpl implements SellerRepository {
   }
 
   @Override
-  public List<Seller> fetchAll() {
+  public List<Seller> fetchAll() throws ItemNotFoundException {
     return sellers;
   }
 
