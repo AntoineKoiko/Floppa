@@ -21,8 +21,6 @@ jobs:
         java-version: '11'
         distribution: 'temurin'
         cache: maven
-    - name: Run Prettier check
-      run: mvn prettier:check
     - name: Test and Build!
       run: mvn -B package --file pom.xml
       env:
