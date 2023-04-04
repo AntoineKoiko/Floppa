@@ -26,20 +26,11 @@ public final class DatabaseClient {
   }
 
   private static MongoClientSettings getConnectionSettings() {
-    /*    String password = URLEncoder.encode(
-      System.getenv("MONGO_CLUSTER_PASSWORD"),
-      StandardCharsets.UTF_8
-    );
-    String uri =
-      "mongodb+srv://TeamFloppa:" +
-      password +
-      "@cluster.example.invalid/?retryWrites=true&w=majority";
-*/
-    String uriTmp = System.getenv("FLOPPA_MONGO_CLUSTER_URL");
+    String mongoUrl = System.getenv("FLOPPA_MONGO_CLUSTER_URL");
     ServerApi serverApi = ServerApi.builder().version(ServerApiVersion.V1).build();
     MongoClientSettings settings = MongoClientSettings
       .builder()
-      .applyConnectionString(new ConnectionString(uriTmp))
+      .applyConnectionString(new ConnectionString(mongoUrl))
       .serverApi(serverApi)
       .build();
 
