@@ -155,8 +155,16 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>2.22.2</version>
+                <configuration>
+                    <includes>
+                        <include>**/*Test*.java</include>
+                    </includes>
+                    <environmentVariables>
+                        <MONGO_CLUSTER_PASSWORD>***REMOVED***</MONGO_CLUSTER_PASSWORD>
+                        <FLOPPA_MONGO_DATABASE>Floppa</FLOPPA_MONGO_DATABASE>
+                    </environmentVariables>
+                </configuration>
             </plugin>
-
         </plugins>
     </build>
     <profiles>
