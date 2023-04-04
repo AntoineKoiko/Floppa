@@ -52,16 +52,3 @@ En tant qu'acheteur, je peux obtenir l'historique de mes offres.
 - L'historique des offres inclut des informations telles que le nom du produit, le nom du vendeur, le prix offert, la date de l'offre et l'état de l'offre (selected/not selected).
 
 - L'historique des offres inclut toutes les offres que l'acheteur a faites, y compris celles qui ont été sélectionnées et celle qui n'ont pas été sélectionnées.
-
-
-###  #5- Description
-En tant que vendeur, je peux offrir un suivi de livraison pour mes produits.
-
-#### Critères de succès
-- Les vendeurs peuvent mettre à jour l'état de la livraison pour chaque produit.
-
-- Les statuts de livraison acceptés sont : en traitement, en attente de livraison, livré.
-
-- L'état de livraison est enregistré dans la base de données avec le produit correspondant.
-
-- Les acheteurs peuvent accéder à l'état de livraison de leurs produits.
