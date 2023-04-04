@@ -64,4 +64,22 @@ public class Offer {
   public void setStatusToSelected() {
     selectedStatus = SelectedStatus.SELECTED;
   }
+
+  @Override
+  public boolean equals(Object object) {
+    if (!(object instanceof Offer)) {
+      return false;
+    }
+
+    Offer other = (Offer) object;
+
+    return (
+      message.equals(other.message) &&
+      amount.getValue() == other.amount.getValue() &&
+      productId.equals(other.productId) &&
+      buyerUserName.equals(other.buyerUserName) &&
+      selectedStatus.equals(other.selectedStatus) &&
+      createdAt.equals(other.createdAt)
+    );
+  }
 }

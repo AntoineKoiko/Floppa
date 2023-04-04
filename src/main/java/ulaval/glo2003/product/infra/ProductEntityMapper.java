@@ -1,7 +1,6 @@
 package ulaval.glo2003.product.infra;
 
 import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
@@ -44,7 +43,7 @@ public class ProductEntityMapper {
       offer.getProductId().toString(),
       offer.getBuyerUserName(),
       offer.getSelectedStatus().toString(),
-      offer.getCreatedAt().format(DateTimeFormatter.ISO_DATE)
+      offer.getCreatedAt().toString()
     );
   }
 
@@ -61,7 +60,7 @@ public class ProductEntityMapper {
     return new Product(
       UUID.fromString(productEntity.getId()),
       productEntity.getTitle(),
-      productEntity.toString(),
+      productEntity.getDescription(),
       new Amount(productEntity.getSuggestedPrice()),
       ProductCategory.valueOf(productEntity.getCategory()),
       LocalDateTime.parse(productEntity.getCreatedAt()),

@@ -5,6 +5,7 @@ import java.time.LocalDateTime;
 import java.util.UUID;
 import ulaval.glo2003.common.Email;
 import ulaval.glo2003.common.PhoneNumber;
+import ulaval.glo2003.product.domain.Offer;
 
 public class Seller {
 
@@ -60,5 +61,24 @@ public class Seller {
 
   public LocalDateTime getCreatedAt() {
     return createdAt;
+  }
+
+  @Override
+  public boolean equals(Object object) {
+    if (!(object instanceof Seller)) {
+      return false;
+    }
+
+    Seller other = (Seller) object;
+
+    return (
+      id.equals(other.id) &&
+      name.equals(other.name) &&
+      birthdate.equals(other.birthdate) &&
+      email.toString().equals(other.email.toString()) &&
+      phoneNumber.toString().equals(other.phoneNumber.toString()) &&
+      bio.equals(other.bio) &&
+      createdAt.equals(other.createdAt)
+    );
   }
 }
