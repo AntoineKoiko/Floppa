@@ -25,3 +25,6 @@ jobs:
       run: mvn prettier:check
     - name: Test and Build!
       run: mvn -B package --file pom.xml
+      env:
+        FLOPPA_MONGO_CLUSTER_URL: ${{ secrets.FLOPPA_MONGO_CLUSTER_URL }}
+        FLOPPA_MONGO_DATABASE: ${{ secrets.FLOPPA_MONGO_DATABASE }}
