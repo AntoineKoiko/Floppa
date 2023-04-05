@@ -17,7 +17,9 @@ public class ProductRepositoryInMemoryImpl implements ProductRepository {
 
   @Override
   public void save(Product product) {
-    products.add(product);
+    if (products.contains(product) == false) {
+      products.add(product);
+    }
   }
 
   @Override

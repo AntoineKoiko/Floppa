@@ -35,17 +35,13 @@ public class MongoProductRepository implements ProductRepository {
   }
 
   @Override
-  public List<Product> fetchAll() throws ItemNotFoundException {
-    try {
-      List<ProductEntity> foundProductEntities = datastore
-        .find(ProductEntity.class)
-        .stream()
-        .collect(Collectors.toList());
+  public List<Product> fetchAll() {
+    List<ProductEntity> foundProductEntities = datastore
+      .find(ProductEntity.class)
+      .stream()
+      .collect(Collectors.toList());
 
-      return entityMapper.toProducts(foundProductEntities);
-    } catch (Exception e) {
-      throw new ItemNotFoundException("An error occured when fetching all products");
-    }
+    return entityMapper.toProducts(foundProductEntities);
   }
 
   @Override
@@ -66,20 +62,14 @@ public class MongoProductRepository implements ProductRepository {
   }
 
   @Override
-  public List<Product> findBySeller(UUID sellerId) throws ItemNotFoundException {
-    try {
-      List<ProductEntity> foundProducts = datastore
-        .find(ProductEntity.class)
-        .filter(Filters.eq("sellerId", sellerId.toString()))
-        .stream()
-        .collect(Collectors.toList());
+  public List<Product> findBySeller(UUID sellerId) {
+    List<ProductEntity> foundProducts = datastore
+      .find(ProductEntity.class)
+      .filter(Filters.eq("sellerId", sellerId.toString()))
+      .stream()
+      .collect(Collectors.toList());
 
-      return entityMapper.toProducts(foundProducts);
-    } catch (Exception e) {
-      throw new ItemNotFoundException(
-        "An error occured when fetching a seller's products"
-      );
-    }
+    return entityMapper.toProducts(foundProducts);
   }
 
   @Override
