@@ -1,37 +1,26 @@
-package ulaval.glo2003.seller.api;
+package ulaval.glo2003.integration;
 
-import static com.google.common.truth.Truth.assertThat;
-
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import jakarta.ws.rs.client.Entity;
 import jakarta.ws.rs.core.Application;
-import jakarta.ws.rs.core.MediaType;
-import jakarta.ws.rs.core.Response;
-import java.util.ArrayList;
 import org.glassfish.jersey.server.ResourceConfig;
 import org.glassfish.jersey.test.JerseyTest;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
 import ulaval.glo2003.app.exceptions.*;
 import ulaval.glo2003.product.domain.OfferFactory;
 import ulaval.glo2003.product.domain.ProductDtoMapper;
 import ulaval.glo2003.product.domain.ProductFactory;
 import ulaval.glo2003.product.domain.ProductRepository;
 import ulaval.glo2003.product.infra.MongoProductRepository;
-import ulaval.glo2003.product.infra.ProductRepositoryInMemoryImpl;
 import ulaval.glo2003.product.service.ProductService;
-import ulaval.glo2003.seller.api.request.CreateSellerRequest;
+import ulaval.glo2003.seller.api.SellerAssembler;
+import ulaval.glo2003.seller.api.SellerResource;
 import ulaval.glo2003.seller.domain.SellerDtoMapper;
 import ulaval.glo2003.seller.domain.SellerFactory;
 import ulaval.glo2003.seller.domain.SellerRepository;
 import ulaval.glo2003.seller.infra.MongoSellerRepository;
-import ulaval.glo2003.seller.infra.SellerRepositoryInMemoryImpl;
 import ulaval.glo2003.seller.service.SellerService;
 
-class SellerResourceTest extends JerseyTest {
+public class IApiTest extends JerseyTest {
 
   @BeforeEach
   @Override
@@ -77,40 +66,5 @@ class SellerResourceTest extends JerseyTest {
     resourceConfig.register(new ItemNotFoundExceptionMapper());
     resourceConfig.register(new NotPermittedExceptionMapper());
     return resourceConfig;
-  }
-
-  @Test
-  public void givenValidPostRequestReturnValidResponse() {
-    CreateSellerRequest request = new CreateSellerRequest(
-      "John",
-      "2001-01-31",
-      "john@gmail.com",
-      "06337308861",
-      "my bio"
-    );
-
-    Response response = target("/sellers")
-      .request()
-      .post(Entity.entity(request, MediaType.APPLICATION_JSON_TYPE));
-
-    assertThat(response.getStatus()).isEqualTo(201);
-    assertThat(response.getHeaders()).containsKey("Location");
-  }
-
-  @Test
-  public void givenPostRequestMissingNameReturnBadRequest() {
-    CreateSellerRequest request = new CreateSellerRequest(
-      null,
-      "2001-01-31",
-      "john@gmail.com",
-      "06337308861",
-      "my bio"
-    );
-
-    Response response = target("/sellers")
-      .request()
-      .post(Entity.entity(request, MediaType.APPLICATION_JSON_TYPE));
-
-    assertThat(response.getStatus()).isEqualTo(400);
   }
 }

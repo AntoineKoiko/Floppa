@@ -1,4 +1,4 @@
-package ulaval.glo2003.seller.api.request;
+package ulaval.glo2003.integration.seller.request;
 
 public class CreateSellerRequest {
 
