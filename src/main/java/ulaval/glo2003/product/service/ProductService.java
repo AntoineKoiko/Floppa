@@ -5,7 +5,9 @@ import java.util.List;
 import java.util.UUID;
 import ulaval.glo2003.app.exceptions.InvalidParameterException;
 import ulaval.glo2003.app.exceptions.ItemNotFoundException;
+import ulaval.glo2003.app.exceptions.MissingParameterException;
 import ulaval.glo2003.app.exceptions.NotPermittedException;
+import ulaval.glo2003.common.FieldValidationUtil;
 import ulaval.glo2003.product.api.ProductOffersResponseDto;
 import ulaval.glo2003.product.domain.*;
 import ulaval.glo2003.product.domain.Offer;
@@ -56,24 +58,24 @@ public class ProductService {
     return productDtoMapper.toProductResponseDto(foundProduct, foundSeller);
   }
 
-  public List<GetProductResponseDto> fetchAllProducts(SearchProductFilterDto filter)
+  public ListProductsResponseDto fetchAllProducts(SearchProductFilterDto filter)
     throws ItemNotFoundException {
     List<Product> products = productRepository.findWithFilters(filter);
-    List<GetProductResponseDto> productResponseDtos = new ArrayList<>();
+    ListProductsResponseDto listProductsResponseDto = new ListProductsResponseDto();
 
     for (Product product : products) {
       Seller foundSeller = sellerRepository.findById(product.getSellerId());
 
-      productResponseDtos.add(
+      listProductsResponseDto.products.add(
         productDtoMapper.toProductResponseDto(product, foundSeller)
       );
     }
 
-    return productResponseDtos;
+    return listProductsResponseDto;
   }
 
   public void addOfferToProduct(CreateOfferDto createOfferDto)
-    throws ItemNotFoundException, NotPermittedException, InvalidParameterException {
+    throws ItemNotFoundException, NotPermittedException, InvalidParameterException, MissingParameterException {
     Product product = productRepository.findById(createOfferDto.productId);
 
     if (product.isSold()) {
@@ -81,6 +83,11 @@ public class ProductService {
         String.format("Impossible to make an offer on a sold product")
       );
     }
+
+    FieldValidationUtil.validateNotEmptyNotNullString(
+      createOfferDto.buyerUserName,
+      "X-Buyer-Username"
+    );
 
     if (product.hasOfferWithUsername(createOfferDto.buyerUserName)) {
       throw new NotPermittedException(
@@ -110,6 +117,7 @@ public class ProductService {
     }
     Offer newOffer = offerFactory.CreateOffer(createOfferDto);
     product.addOffer(newOffer);
+    productRepository.save(product);
   }
 
   public void sellProduct(SellProductDto sellProductDto)
@@ -117,5 +125,6 @@ public class ProductService {
     sellerRepository.findById(sellProductDto.sellerId);
     Product productToSell = productRepository.findById(sellProductDto.productId);
     productToSell.sellToBuyer(sellProductDto.username);
+    productRepository.save(productToSell);
   }
 }

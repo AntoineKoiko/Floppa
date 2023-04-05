@@ -194,4 +194,39 @@ public class Product {
       .filter(offer -> offer.getSelectedStatus().equals(SelectedStatus.SELECTED))
       .findFirst();
   }
+
+  @Override
+  public boolean equals(Object object) {
+    if (!(object instanceof Product)) {
+      return false;
+    }
+
+    Product other = (Product) object;
+
+    return (
+      id.equals(other.id) &&
+      title.equals(other.title) &&
+      description.equals(other.description) &&
+      suggestedPrice.getValue() == suggestedPrice.getValue() &&
+      category.equals(other.category) &&
+      createdAt.equals(other.createdAt) &&
+      sellerId.equals(other.sellerId) &&
+      saleStatus.equals(other.saleStatus) &&
+      offerListsAreEqual(other.offers)
+    );
+  }
+
+  private boolean offerListsAreEqual(List<Offer> otherOffers) {
+    if (offers.size() != otherOffers.size()) {
+      return false;
+    }
+
+    for (int i = 0; i < offers.size(); i++) {
+      if (!offers.get(i).equals(otherOffers.get(i))) {
+        return false;
+      }
+    }
+
+    return true;
+  }
 }
