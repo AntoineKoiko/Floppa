@@ -89,7 +89,7 @@ public class ProductResource {
       maxPrice
     );
 
-    List<GetProductResponseDto> products = productService.fetchAllProducts(
+    ListProductsResponseDto products = productService.fetchAllProducts(
       searchProductFilterDto
     );
 
