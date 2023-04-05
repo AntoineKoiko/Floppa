@@ -36,12 +36,13 @@ public class ProductResource {
   @Path("/")
   public Response saveProduct(
     ProductRequest productRequest,
-    @HeaderParam("X-Seller-Id") UUID sellerId
+    @HeaderParam("X-Seller-Id") String sellerId
   ) throws InvalidParameterException, ItemNotFoundException, MissingParameterException {
     ProductDto productDto = productAssembler.sellProductRequestToDto(
       productRequest,
       sellerId
     );
+
     UUID productId = productService.saveProduct(productDto);
     String productLocation = String.format("products/%s", productId.toString());
 
@@ -56,7 +57,7 @@ public class ProductResource {
   @Path("/{productId}/offers")
   public Response createOffer(
     CreateOfferRequest createOfferRequest,
-    @PathParam("productId") UUID productId,
+    @PathParam("productId") String productId,
     @HeaderParam("X-Buyer-Username") String buyerUsername
   )
     throws InvalidParameterException, ItemNotFoundException, NotPermittedException, MissingParameterException {
@@ -75,7 +76,7 @@ public class ProductResource {
   @Produces(MediaType.APPLICATION_JSON)
   @Path("/")
   public Response getProducts(
-    @QueryParam("sellerId") Optional<UUID> sellerId,
+    @QueryParam("sellerId") Optional<String> sellerId,
     @QueryParam("title") Optional<String> title,
     @QueryParam("category") Optional<String> category,
     @QueryParam("minPrice") Optional<String> minPrice,
@@ -99,9 +100,14 @@ public class ProductResource {
   @GET
   @Produces(MediaType.APPLICATION_JSON)
   @Path("/{productId}")
-  public Response getProduct(@PathParam("productId") UUID productId)
+  public Response getProduct(@PathParam("productId") String productId)
     throws ItemNotFoundException {
-    GetProductResponseDto productResponse = productService.fetchProduct(productId);
+    if (!FieldValidationUtil.validateUUID(productId)) {
+      throw new ItemNotFoundException("Unknow product");
+    }
+    GetProductResponseDto productResponse = productService.fetchProduct(
+      UUID.fromString(productId)
+    );
 
     return Response.status(Response.Status.OK).entity(productResponse).build();
   }

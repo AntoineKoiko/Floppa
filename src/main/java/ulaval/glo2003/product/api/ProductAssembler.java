@@ -3,6 +3,7 @@ package ulaval.glo2003.product.api;
 import java.util.Optional;
 import java.util.UUID;
 import ulaval.glo2003.app.exceptions.InvalidParameterException;
+import ulaval.glo2003.app.exceptions.ItemNotFoundException;
 import ulaval.glo2003.app.exceptions.MissingParameterException;
 import ulaval.glo2003.common.Amount;
 import ulaval.glo2003.common.FieldValidationUtil;
@@ -10,11 +11,19 @@ import ulaval.glo2003.product.domain.*;
 
 public class ProductAssembler {
 
-  public ProductDto sellProductRequestToDto(ProductRequest productRequest, UUID sellerId)
-    throws InvalidParameterException, MissingParameterException {
+  public ProductDto sellProductRequestToDto(
+    ProductRequest productRequest,
+    String sellerId
+  ) throws InvalidParameterException, MissingParameterException, ItemNotFoundException {
     if (sellerId == null) {
       throw new MissingParameterException("Parameter X-Seller-Id is null");
     }
+
+    if (FieldValidationUtil.validateUUID(sellerId) == false) {
+      throw new ItemNotFoundException("Seller not found");
+    }
+
+    UUID sellerIdUUID = UUID.fromString(sellerId);
 
     String title = FieldValidationUtil.validateNotEmptyNotNullString(
       productRequest.title,
@@ -37,11 +46,17 @@ public class ProductAssembler {
       throw new InvalidParameterException("Field suggestedPrice must be 1$ or above");
     }
 
-    return new ProductDto(title, description, suggestedPrice, productCategory, sellerId);
+    return new ProductDto(
+      title,
+      description,
+      suggestedPrice,
+      productCategory,
+      sellerIdUUID
+    );
   }
 
   public SearchProductFilterDto sellProductRequestToDto(
-    Optional<UUID> sellerId,
+    Optional<String> sellerId,
     Optional<String> title,
     Optional<String> category,
     Optional<String> minimumPrice,
@@ -71,8 +86,18 @@ public class ProductAssembler {
       }
     }
 
+    Optional<UUID> sellerIdUUID = Optional.empty();
+
+    if (sellerId.isPresent()) {
+      if (FieldValidationUtil.validateUUID(sellerId.get()) == false) {
+        sellerIdUUID = Optional.of(UUID.randomUUID()); // TODO: handle uuid as string to handle this case
+      } else {
+        sellerIdUUID = Optional.of(UUID.fromString(sellerId.get()));
+      }
+    }
+
     return new SearchProductFilterDto(
-      sellerId,
+      sellerIdUUID,
       title,
       productCategory,
       minPrice,

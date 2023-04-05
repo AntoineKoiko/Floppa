@@ -7,6 +7,7 @@ import java.util.UUID;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import ulaval.glo2003.app.exceptions.InvalidParameterException;
+import ulaval.glo2003.app.exceptions.ItemNotFoundException;
 import ulaval.glo2003.app.exceptions.MissingParameterException;
 import ulaval.glo2003.common.Amount;
 import ulaval.glo2003.product.domain.*;
@@ -27,7 +28,7 @@ class ProductAssemblerTest {
 
   @Test
   void givenValidInformation_whenToDto_expectProductDto()
-    throws InvalidParameterException, MissingParameterException {
+    throws InvalidParameterException, MissingParameterException, ItemNotFoundException {
     productRequest.title = "Test Product";
     productRequest.description = "This is a test product";
     productRequest.category = "electronics";
@@ -35,7 +36,7 @@ class ProductAssemblerTest {
 
     ProductDto productDto = productAssembler.sellProductRequestToDto(
       productRequest,
-      sellerId
+      sellerId.toString()
     );
 
     assertNotNull(productDto);
@@ -56,7 +57,7 @@ class ProductAssemblerTest {
 
     assertThrows(
       MissingParameterException.class,
-      () -> productAssembler.sellProductRequestToDto(productRequest, nullSellerId)
+      () -> productAssembler.sellProductRequestToDto(productRequest, null)
     );
   }
 
@@ -68,7 +69,7 @@ class ProductAssemblerTest {
 
     assertThrows(
       MissingParameterException.class,
-      () -> productAssembler.sellProductRequestToDto(productRequest, sellerId)
+      () -> productAssembler.sellProductRequestToDto(productRequest, sellerId.toString())
     );
   }
 
@@ -80,7 +81,7 @@ class ProductAssemblerTest {
 
     assertThrows(
       MissingParameterException.class,
-      () -> productAssembler.sellProductRequestToDto(productRequest, sellerId)
+      () -> productAssembler.sellProductRequestToDto(productRequest, sellerId.toString())
     );
   }
 
@@ -92,7 +93,7 @@ class ProductAssemblerTest {
 
     assertThrows(
       MissingParameterException.class,
-      () -> productAssembler.sellProductRequestToDto(productRequest, sellerId)
+      () -> productAssembler.sellProductRequestToDto(productRequest, sellerId.toString())
     );
   }
 
@@ -104,7 +105,7 @@ class ProductAssemblerTest {
 
     assertThrows(
       MissingParameterException.class,
-      () -> productAssembler.sellProductRequestToDto(productRequest, sellerId)
+      () -> productAssembler.sellProductRequestToDto(productRequest, sellerId.toString())
     );
   }
 
@@ -117,7 +118,7 @@ class ProductAssemblerTest {
 
     assertThrows(
       InvalidParameterException.class,
-      () -> productAssembler.sellProductRequestToDto(productRequest, sellerId)
+      () -> productAssembler.sellProductRequestToDto(productRequest, sellerId.toString())
     );
   }
 
@@ -130,7 +131,7 @@ class ProductAssemblerTest {
 
     assertThrows(
       InvalidParameterException.class,
-      () -> productAssembler.sellProductRequestToDto(productRequest, sellerId)
+      () -> productAssembler.sellProductRequestToDto(productRequest, sellerId.toString())
     );
   }
 
@@ -143,7 +144,7 @@ class ProductAssemblerTest {
 
     assertThrows(
       InvalidParameterException.class,
-      () -> productAssembler.sellProductRequestToDto(productRequest, sellerId)
+      () -> productAssembler.sellProductRequestToDto(productRequest, sellerId.toString())
     );
   }
 
@@ -156,14 +157,14 @@ class ProductAssemblerTest {
 
     assertThrows(
       InvalidParameterException.class,
-      () -> productAssembler.sellProductRequestToDto(productRequest, sellerId)
+      () -> productAssembler.sellProductRequestToDto(productRequest, sellerId.toString())
     );
   }
 
   @Test
   void givenValidInformation_whenToDto_expectSearchProductFilterDto()
     throws InvalidParameterException, MissingParameterException {
-    Optional<UUID> sellerId = Optional.of(UUID.randomUUID());
+    Optional<String> sellerId = Optional.of(UUID.randomUUID().toString());
     Optional<String> title = Optional.of("test product");
     Optional<String> category = Optional.of("electronics");
     Optional<String> minimumPrice = Optional.of("10.5");
@@ -178,7 +179,7 @@ class ProductAssemblerTest {
     );
 
     assertNotNull(searchProductFilterDto);
-    assertEquals(sellerId, searchProductFilterDto.sellerId);
+    assertTrue(sellerId.get().equals(searchProductFilterDto.sellerId.get().toString()));
     assertEquals(title, searchProductFilterDto.title);
     assertEquals(category.toString(), searchProductFilterDto.category.toString());
     assertEquals(
