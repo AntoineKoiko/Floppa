@@ -2,6 +2,9 @@ package ulaval.glo2003.seller.api;
 
 import static com.google.common.truth.Truth.assertThat;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.ws.rs.client.Entity;
 import jakarta.ws.rs.core.Application;
 import jakarta.ws.rs.core.Response;
@@ -15,11 +18,13 @@ import ulaval.glo2003.product.domain.OfferFactory;
 import ulaval.glo2003.product.domain.ProductDtoMapper;
 import ulaval.glo2003.product.domain.ProductFactory;
 import ulaval.glo2003.product.domain.ProductRepository;
+import ulaval.glo2003.product.infra.MongoProductRepository;
 import ulaval.glo2003.product.infra.ProductRepositoryInMemoryImpl;
 import ulaval.glo2003.product.service.ProductService;
 import ulaval.glo2003.seller.domain.SellerDtoMapper;
 import ulaval.glo2003.seller.domain.SellerFactory;
 import ulaval.glo2003.seller.domain.SellerRepository;
+import ulaval.glo2003.seller.infra.MongoSellerRepository;
 import ulaval.glo2003.seller.infra.SellerRepositoryInMemoryImpl;
 import ulaval.glo2003.seller.service.SellerService;
 
@@ -39,14 +44,9 @@ class SellerResourceTest extends JerseyTest {
 
   @Override
   protected Application configure() {
-    // TO DO : CHANGE TO MONGO!
     ProductFactory productFactory = new ProductFactory();
-    ProductRepository productRepository = new ProductRepositoryInMemoryImpl(
-      new ArrayList<>()
-    );
-    SellerRepository sellerRepository = new SellerRepositoryInMemoryImpl(
-      new ArrayList<>()
-    );
+    ProductRepository productRepository = new MongoProductRepository();
+    SellerRepository sellerRepository = new MongoSellerRepository();
     OfferFactory offerFactory = new OfferFactory();
     ProductDtoMapper productDtoMapper = new ProductDtoMapper();
     ProductService productService = new ProductService(
@@ -85,7 +85,5 @@ class SellerResourceTest extends JerseyTest {
 
     assertThat(response.getStatus()).isEqualTo(201);
     assertThat(response.getHeaders()).containsKey("Location");
-    //assertThat(response.getHeaders().get("Location")).contains("/sellers/");
-
   }
 }
