@@ -110,6 +110,7 @@ public class ProductService {
     }
     Offer newOffer = offerFactory.CreateOffer(createOfferDto);
     product.addOffer(newOffer);
+    productRepository.save(product);
   }
 
   public void sellProduct(SellProductDto sellProductDto)
@@ -117,5 +118,6 @@ public class ProductService {
     sellerRepository.findById(sellProductDto.sellerId);
     Product productToSell = productRepository.findById(sellProductDto.productId);
     productToSell.sellToBuyer(sellProductDto.username);
+    productRepository.save(productToSell);
   }
 }
