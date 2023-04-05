@@ -1,13 +1,7 @@
 package ulaval.glo2003;
 
-import com.mongodb.*;
-import com.mongodb.client.MongoClient;
-import com.mongodb.client.MongoClients;
-import com.mongodb.client.MongoDatabase;
 import java.io.IOException;
 import java.net.URI;
-import java.net.URLEncoder;
-import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import org.glassfish.grizzly.http.server.HttpServer;
 import org.glassfish.jersey.grizzly2.httpserver.GrizzlyHttpServerFactory;
@@ -21,6 +15,7 @@ import ulaval.glo2003.product.domain.OfferFactory;
 import ulaval.glo2003.product.domain.ProductDtoMapper;
 import ulaval.glo2003.product.domain.ProductFactory;
 import ulaval.glo2003.product.domain.ProductRepository;
+import ulaval.glo2003.product.infra.MongoProductRepository;
 import ulaval.glo2003.product.infra.ProductRepositoryInMemoryImpl;
 import ulaval.glo2003.product.service.ProductService;
 import ulaval.glo2003.seller.api.SellerAssembler;
@@ -28,13 +23,11 @@ import ulaval.glo2003.seller.api.SellerResource;
 import ulaval.glo2003.seller.domain.SellerDtoMapper;
 import ulaval.glo2003.seller.domain.SellerFactory;
 import ulaval.glo2003.seller.domain.SellerRepository;
+import ulaval.glo2003.seller.infra.MongoSellerRepository;
 import ulaval.glo2003.seller.infra.SellerRepositoryInMemoryImpl;
 import ulaval.glo2003.seller.service.SellerService;
 
 public class Main {
-
-  public static MongoClient mongoClient;
-  public static MongoDatabase database;
 
   private static SellerResource setupSellerResource(
     SellerRepository sellerRepository,
@@ -63,33 +56,6 @@ public class Main {
     return new ProductResource(offerAssembler, productAssembler, productService);
   }
 
-  private static void connectToDatabase() {
-    String password = URLEncoder.encode(
-      System.getenv("MONGO_CLUSTER_PASSWORD"),
-      StandardCharsets.UTF_8
-    );
-
-    String uri =
-      "mongodb+srv://TeamFloppa:" +
-      password +
-      "@cluster.example.invalid/?retryWrites=true&w=majority";
-
-    ServerApi serverApi = ServerApi.builder().version(ServerApiVersion.V1).build();
-    MongoClientSettings settings = MongoClientSettings
-      .builder()
-      .applyConnectionString(new ConnectionString(uri))
-      .serverApi(serverApi)
-      .build();
-
-    try {
-      mongoClient = MongoClients.create(settings);
-      String db = System.getenv("FLOPPA_MONGO_DATABASE");
-      database = mongoClient.getDatabase(db);
-    } catch (MongoException me) {
-      System.err.println(me);
-    }
-  }
-
   public static void main(String[] args) throws IOException {
     ResourceConfig resourceConfig = new ResourceConfig();
     URI uri = URI.create("http://0.0.0.0:8080/");
@@ -111,12 +77,9 @@ public class Main {
     AppResource appResource = new AppResource();
 
     ProductFactory productFactory = new ProductFactory();
-    ProductRepository productRepository = new ProductRepositoryInMemoryImpl(
-      new ArrayList<>()
-    );
-    SellerRepository sellerRepository = new SellerRepositoryInMemoryImpl(
-      new ArrayList<>()
-    );
+
+    ProductRepository productRepository = new MongoProductRepository();
+    SellerRepository sellerRepository = new MongoSellerRepository();
 
     OfferFactory offerFactory = new OfferFactory();
 
@@ -135,8 +98,6 @@ public class Main {
     resourceConfig.register(appResource);
     resourceConfig.register(productResource);
     resourceConfig.register(sellerResource);
-
-    connectToDatabase();
 
     HttpServer server = GrizzlyHttpServerFactory.createHttpServer(uri, resourceConfig);
     server.start();

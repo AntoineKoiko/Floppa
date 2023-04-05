@@ -26,7 +26,7 @@ public class SellerResource {
   @GET
   @Produces(MediaType.APPLICATION_JSON)
   @Path("/")
-  public Response fetchAllSellers() {
+  public Response fetchAllSellers() throws ItemNotFoundException {
     List<Seller> sellers = sellerService.fetchAllSellers();
     return Response.ok(sellerAssembler.toResponse(sellers)).build();
   }

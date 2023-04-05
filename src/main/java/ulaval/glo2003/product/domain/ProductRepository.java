@@ -7,11 +7,11 @@ import ulaval.glo2003.app.exceptions.ItemNotFoundException;
 public interface ProductRepository {
   public void save(Product product);
 
-  public List<Product> fetchAll();
+  public List<Product> fetchAll() throws ItemNotFoundException;
 
   public Product findById(UUID id) throws ItemNotFoundException;
 
-  public List<Product> findBySeller(UUID sellerId);
+  public List<Product> findBySeller(UUID sellerId) throws ItemNotFoundException;
 
   public List<Product> findWithFilters(SearchProductFilterDto filters);
 }
