@@ -3,17 +3,18 @@ package ulaval.glo2003.product.infra;
 import com.mongodb.client.MongoClient;
 import dev.morphia.Datastore;
 import dev.morphia.Morphia;
+import dev.morphia.query.Query;
+import dev.morphia.query.UpdateOperations;
 import dev.morphia.query.filters.Filters;
 import java.util.List;
 import java.util.UUID;
 import java.util.stream.Collectors;
+
+import dev.morphia.query.updates.UpdateOperators;
 import ulaval.glo2003.app.exceptions.ItemNotFoundException;
 import ulaval.glo2003.common.Amount;
 import ulaval.glo2003.database.DatabaseClient;
-import ulaval.glo2003.product.domain.Product;
-import ulaval.glo2003.product.domain.ProductCategory;
-import ulaval.glo2003.product.domain.ProductRepository;
-import ulaval.glo2003.product.domain.SearchProductFilterDto;
+import ulaval.glo2003.product.domain.*;
 
 public class MongoProductRepository implements ProductRepository {
 
@@ -22,8 +23,8 @@ public class MongoProductRepository implements ProductRepository {
 
   public MongoProductRepository() {
     MongoClient client = DatabaseClient.getMongoClient();
-    String database = System.getenv("FLOPPA_MONGO_DATABASE");
-    datastore = Morphia.createDatastore(client, database);
+    //String database = System.getenv("FLOPPA_MONGO_DATABASE");
+    datastore = Morphia.createDatastore(client, "Floppa");
     datastore.getMapper().mapPackage("ulaval.glo2003.product.infra");
     datastore.ensureIndexes();
   }
@@ -70,6 +71,18 @@ public class MongoProductRepository implements ProductRepository {
       .collect(Collectors.toList());
 
     return entityMapper.toProducts(foundProducts);
+  }
+
+  @Override
+  public void setOffer(UUID productId, Offer offer) {
+    try {
+      final Query<ProductEntity> productQuery = datastore.find(ProductEntity.class).filter(Filters.eq("id", productId));
+      final UpdateOperations<ProductEntity> productUpdate = datastore.createUpdateOperations(ProductEntity.class)
+              .push("offers", offer);
+      datastore.update(productQuery, productUpdate);
+    } catch(Exception e) {
+      System.out.println("");
+    }
   }
 
   @Override

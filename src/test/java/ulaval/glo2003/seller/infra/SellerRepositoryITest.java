@@ -30,11 +30,11 @@ public abstract class SellerRepositoryITest {
   private Seller createSeller() {
     return new Seller(
       UUID.randomUUID(),
-      "name",
+      "Marco Joe",
       LocalDate.now(),
-      new Email("email"),
-      new PhoneNumber("phone"),
-      "bio",
+      new Email("some@mail.com"),
+      new PhoneNumber("01112223333"),
+      "A bio",
       LocalDateTime.now()
     );
   }

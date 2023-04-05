@@ -12,8 +12,8 @@ services:
       - 27017:27017
 
   environement:
-    - MONGO_CLUSTER_PASSWORD=${MONGO_CLUSTER_PASSWORD}
-    - FLOPPA_MONGO_DATABASE=${FLOPPA_MONGO_DATABASE}
+    - FLOPPA_MONGO_DATABASE=Floppa
+    - FLOPPA_MONGO_CLUSTER_URL=mongodb+srv://TeamFloppa:***REMOVED***@cluster.example.invalid/?retryWrites=true&w=majority
 
 networks:
   back:

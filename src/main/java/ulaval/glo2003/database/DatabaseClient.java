@@ -8,6 +8,7 @@ import com.mongodb.client.MongoClient;
 import com.mongodb.client.MongoClients;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
+import java.util.Base64;
 
 public final class DatabaseClient {
 
@@ -26,11 +27,11 @@ public final class DatabaseClient {
   }
 
   private static MongoClientSettings getConnectionSettings() {
-    String mongoUrl = System.getenv("FLOPPA_MONGO_CLUSTER_URL");
+    String cluster = "mongodb+srv://TeamFloppa:***REMOVED***@cluster.example.invalid/?retryWrites=true&w=majority";
     ServerApi serverApi = ServerApi.builder().version(ServerApiVersion.V1).build();
     MongoClientSettings settings = MongoClientSettings
       .builder()
-      .applyConnectionString(new ConnectionString(mongoUrl))
+      .applyConnectionString(new ConnectionString(cluster))
       .serverApi(serverApi)
       .build();
 

@@ -83,6 +83,9 @@ public class ProductEntityMapper {
 
   private List<Offer> toOffers(List<OfferEntity> offerEntities) {
     List<Offer> offers = new ArrayList<>();
+
+    if (offerEntities == null) return offers;
+
     for (OfferEntity offerEntity : offerEntities) {
       offers.add(toOffer(offerEntity));
     }

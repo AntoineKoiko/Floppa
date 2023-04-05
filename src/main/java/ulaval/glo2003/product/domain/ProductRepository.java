@@ -5,13 +5,14 @@ import java.util.UUID;
 import ulaval.glo2003.app.exceptions.ItemNotFoundException;
 
 public interface ProductRepository {
-  public void save(Product product);
+  void save(Product product);
 
-  public List<Product> fetchAll() throws ItemNotFoundException;
+  List<Product> fetchAll() throws ItemNotFoundException;
 
-  public Product findById(UUID id) throws ItemNotFoundException;
+  Product findById(UUID id) throws ItemNotFoundException;
 
-  public List<Product> findBySeller(UUID sellerId) throws ItemNotFoundException;
+  List<Product> findBySeller(UUID sellerId) throws ItemNotFoundException;
 
-  public List<Product> findWithFilters(SearchProductFilterDto filters);
+  List<Product> findWithFilters(SearchProductFilterDto filters);
+  void setOffer(UUID productId, Offer offer);
 }

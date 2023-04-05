@@ -72,7 +72,7 @@ public class ProductService {
     return productResponseDtos;
   }
 
-  public void addOfferToProduct(CreateOfferDto createOfferDto)
+  public Offer addOfferToProduct(CreateOfferDto createOfferDto)
     throws ItemNotFoundException, NotPermittedException, InvalidParameterException {
     Product product = productRepository.findById(createOfferDto.productId);
 
@@ -110,6 +110,12 @@ public class ProductService {
     }
     Offer newOffer = offerFactory.CreateOffer(createOfferDto);
     product.addOffer(newOffer);
+
+    return newOffer;
+  }
+
+  public void updateProductOffers(UUID productId, Offer offer) {
+    productRepository.setOffer(productId, offer);
   }
 
   public void sellProduct(SellProductDto sellProductDto)

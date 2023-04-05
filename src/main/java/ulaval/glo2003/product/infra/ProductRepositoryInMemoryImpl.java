@@ -69,6 +69,11 @@ public class ProductRepositoryInMemoryImpl implements ProductRepository {
     return filteredProducts;
   }
 
+  @Override
+  public void setOffer(UUID productId, Offer offer) {
+
+  }
+
   private List<Product> filterBySellerId(List<Product> products, UUID sellerId) {
     return products
       .stream()
