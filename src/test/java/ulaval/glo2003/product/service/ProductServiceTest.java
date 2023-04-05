@@ -16,6 +16,7 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import ulaval.glo2003.app.exceptions.InvalidParameterException;
 import ulaval.glo2003.app.exceptions.ItemNotFoundException;
+import ulaval.glo2003.app.exceptions.MissingParameterException;
 import ulaval.glo2003.app.exceptions.NotPermittedException;
 import ulaval.glo2003.common.Amount;
 import ulaval.glo2003.common.Email;
@@ -144,7 +145,7 @@ class ProductServiceTest {
 
   @Test
   void givenValidCreateOfferDtoAddOfferToProductAddOfferIsCalled()
-    throws ItemNotFoundException, InvalidParameterException, NotPermittedException {
+    throws ItemNotFoundException, InvalidParameterException, NotPermittedException, MissingParameterException {
     Amount amount = new Amount(33.33);
     String username = "buyerUserName";
     String message =
