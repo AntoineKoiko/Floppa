@@ -1,19 +1,28 @@
 services:
-  floppa-db:
+  mongo:
     restart: always
     image: mongo
     volumes:
-      - ./data-bp:/data/db
+      - data-bp:/data/db
     networks:
-      - back
+      - db-network
     expose:
       - 27017
     ports:
       - 27017:27017
 
-  environement:
-    - MONGO_CLUSTER_PASSWORD=${MONGO_CLUSTER_PASSWORD}
-    - FLOPPA_MONGO_DATABASE=${FLOPPA_MONGO_DATABASE}
+  floppa-api:
+    restart: always
+    build: .
+    env_file:
+      - .env
+    networks:
+      - db-network
+    ports:
+      - 8080:8080
 
 networks:
-  back:
+  db-network:
+
+volumes:
+  data-bp:
