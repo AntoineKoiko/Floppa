@@ -44,74 +44,56 @@ class ProductRepositoryInMemoryImplTest {
 
   @Test
   void givenProduct_whenSaving_thenDBContainProduct() {
-    //given
     Product product = this.createProduct();
 
-    //when
     productRepository.save(product);
 
-    //then
     Assertions.assertTrue(products.contains(product));
   }
 
   @Test
   void fetchAll_whenDBIsEmpty_thenReturnEmptyList() throws ItemNotFoundException {
-    //given
     List<Product> expectedProducts = new ArrayList<>();
 
-    //when
     List<Product> actualProducts = productRepository.fetchAll();
 
-    //then
     Assertions.assertEquals(expectedProducts, actualProducts);
   }
 
   @Test
   void fetchAll_whenDBIsNotEmpty_thenReturnList() throws ItemNotFoundException {
-    //given
     Product product = this.createProduct();
     products.add(product);
 
-    //when
     List<Product> actualProducts = productRepository.fetchAll();
 
-    //then
     Assertions.assertEquals(products.size(), actualProducts.size());
   }
 
   @Test
   void findById_whenProductIsInDB_thenReturnProduct() throws ItemNotFoundException {
-    //given
     Product product = this.createProduct();
     products.add(product);
 
-    //when
     Product actualProduct = productRepository.findById(product.getId());
 
-    //then
     Assertions.assertEquals(product, actualProduct);
   }
 
   @Test
   void findById_whenProductIsNotInDB_thenThrowItemNotFoundException() {
-    //given
-    //when
     Executable fetchProduct = () -> productRepository.findById(UUID.randomUUID());
 
-    //then
     Assertions.assertThrows(ItemNotFoundException.class, fetchProduct);
   }
 
   @Test
   void findBySeller_whenProductIsInDB_thenReturnProduct() throws ItemNotFoundException {
-    //given
     Product product = this.createProduct();
     products.add(product);
 
-    //when
     List<Product> actualProducts = productRepository.findBySeller(product.getSellerId());
 
-    //then
     Assertions.assertEquals(1, actualProducts.size());
     Assertions.assertTrue(actualProducts.contains(product));
   }
@@ -119,18 +101,13 @@ class ProductRepositoryInMemoryImplTest {
   @Test
   void findBySeller_whenProductIsNotInDB_thenReturnEmptyList()
     throws ItemNotFoundException {
-    //given
-
-    //when
     List<Product> actualProducts = productRepository.findBySeller(UUID.randomUUID());
 
-    //then
     Assertions.assertTrue(actualProducts.isEmpty());
   }
 
   @Test
   void findWithTitleFilter_whenTitleMatches_thenReturnProduct() {
-    //given
     Product product = this.createProduct();
     products.add(product);
 
@@ -147,17 +124,14 @@ class ProductRepositoryInMemoryImplTest {
       maxPrice
     );
 
-    //when
     List<Product> actualProducts = productRepository.findWithFilters(filter);
 
-    //then
     Assertions.assertEquals(1, actualProducts.size());
     Assertions.assertTrue(actualProducts.contains(product));
   }
 
   @Test
   void findWithTitleFilter_whenTitleDontMatches_thenReturnEmptyLIst() {
-    //given
     Product product = this.createProduct();
     products.add(product);
 
@@ -174,16 +148,13 @@ class ProductRepositoryInMemoryImplTest {
       maxPrice
     );
 
-    //when
     List<Product> actualProducts = productRepository.findWithFilters(filter);
 
-    //then
     Assertions.assertTrue(actualProducts.isEmpty());
   }
 
   @Test
   void findWithFilters_whenSellerIdMatches_thenReturnProduct() {
-    //given
     Product product = this.createProduct();
     products.add(product);
 
@@ -200,17 +171,14 @@ class ProductRepositoryInMemoryImplTest {
       maxPrice
     );
 
-    //when
     List<Product> actualProducts = productRepository.findWithFilters(filter);
 
-    //then
     Assertions.assertEquals(1, actualProducts.size());
     Assertions.assertTrue(actualProducts.contains(product));
   }
 
   @Test
   void findWithFilters_whenSellerIdDontMatches_thenReturnEmptyList() {
-    //given
     Product product = this.createProduct();
     products.add(product);
 
@@ -226,16 +194,14 @@ class ProductRepositoryInMemoryImplTest {
       minPrice,
       maxPrice
     );
-    //when
+
     List<Product> actualProducts = productRepository.findWithFilters(filter);
 
-    //then
     Assertions.assertTrue(actualProducts.isEmpty());
   }
 
   @Test
   void findWithFilters_whenCategoryMatches_thenReturnProduct() {
-    //given
     Product product = this.createProduct();
     products.add(product);
 
@@ -252,17 +218,14 @@ class ProductRepositoryInMemoryImplTest {
       maxPrice
     );
 
-    //when
     List<Product> actualProducts = productRepository.findWithFilters(filter);
 
-    //then
     Assertions.assertEquals(1, actualProducts.size());
     Assertions.assertTrue(actualProducts.contains(product));
   }
 
   @Test
   void findWithFilters_whenCategoryDontMatches_thenReturnEmptyList() {
-    //given
     Product product = this.createProduct();
     products.add(product);
 
@@ -279,16 +242,13 @@ class ProductRepositoryInMemoryImplTest {
       maxPrice
     );
 
-    //when
     List<Product> actualProducts = productRepository.findWithFilters(filter);
 
-    //then
     Assertions.assertTrue(actualProducts.isEmpty());
   }
 
   @Test
   void findWithFilters_whenMinPriceMatches_thenReturnProduct() {
-    //given
     Product product = this.createProduct();
     products.add(product);
 
@@ -305,17 +265,14 @@ class ProductRepositoryInMemoryImplTest {
       maxPrice
     );
 
-    //when
     List<Product> actualProducts = productRepository.findWithFilters(filter);
 
-    //then
     Assertions.assertEquals(1, actualProducts.size());
     Assertions.assertTrue(actualProducts.contains(product));
   }
 
   @Test
   void findWithFilters_whenMinPriceDontMatches_thenReturnEmptyList() {
-    //given
     Product product = this.createProduct();
     products.add(product);
 
@@ -334,16 +291,13 @@ class ProductRepositoryInMemoryImplTest {
       maxPrice
     );
 
-    //when
     List<Product> actualProducts = productRepository.findWithFilters(filter);
 
-    //then
     Assertions.assertTrue(actualProducts.isEmpty());
   }
 
   @Test
   void findWithFilters_whenMaxPriceMatches_thenReturnProduct() {
-    //given
     Product product = this.createProduct();
     products.add(product);
 
@@ -360,17 +314,14 @@ class ProductRepositoryInMemoryImplTest {
       maxPrice
     );
 
-    //when
     List<Product> actualProducts = productRepository.findWithFilters(filter);
 
-    //then
     Assertions.assertEquals(1, actualProducts.size());
     Assertions.assertTrue(actualProducts.contains(product));
   }
 
   @Test
   void findWithFilters_whenMaxPriceDontMatches_thenReturnEmptyList() {
-    //given
     Product product = this.createProduct();
     products.add(product);
 
@@ -389,16 +340,13 @@ class ProductRepositoryInMemoryImplTest {
       maxPrice
     );
 
-    //when
     List<Product> actualProducts = productRepository.findWithFilters(filter);
 
-    //then
     Assertions.assertTrue(actualProducts.isEmpty());
   }
 
   @Test
   void findWithFilters_whenNoFilters_thenReturnAllProducts() {
-    //given
     Product product = this.createProduct();
     products.add(product);
 
@@ -415,10 +363,8 @@ class ProductRepositoryInMemoryImplTest {
       maxPrice
     );
 
-    //when
     List<Product> actualProducts = productRepository.findWithFilters(filter);
 
-    //then
     Assertions.assertEquals(products.size(), actualProducts.size());
   }
 }

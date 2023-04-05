@@ -2,7 +2,7 @@ package ulaval.glo2003.product.infra;
 
 import dev.morphia.annotations.Entity;
 
-@Entity
+@Entity("Offers")
 public class OfferEntity {
 
   private String message;

@@ -16,7 +16,9 @@ public class SellerRepositoryInMemoryImpl implements SellerRepository {
 
   @Override
   public void save(Seller seller) {
-    sellers.add(seller);
+    if (sellers.contains(seller) == false) {
+      sellers.add(seller);
+    }
   }
 
   @Override

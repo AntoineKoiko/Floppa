@@ -1,9 +1,11 @@
 package ulaval.glo2003.app.api;
 
+import com.mongodb.client.MongoClient;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.core.Response;
 import ulaval.glo2003.Main;
+import ulaval.glo2003.database.DatabaseClient;
 
 @Path("/")
 public class AppResource {
@@ -13,7 +15,8 @@ public class AppResource {
   public Response getApiStatus() {
     boolean dbIsConnected = true;
     try {
-      Main.database.listCollectionNames().first();
+      MongoClient client = DatabaseClient.getMongoClient();
+      client.listDatabaseNames().first();
     } catch (Exception e) {
       dbIsConnected = false;
     }
