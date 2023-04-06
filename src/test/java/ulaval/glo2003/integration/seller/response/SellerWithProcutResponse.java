@@ -1,13 +1,5 @@
 package ulaval.glo2003.integration.seller.response;
 
-import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.util.List;
-import java.util.Objects;
-import java.util.UUID;
-import ulaval.glo2003.common.PhoneNumber;
-import ulaval.glo2003.seller.domain.SellerProductDto;
-
 public class SellerWithProcutResponse {
 
   public String id;
@@ -17,7 +9,7 @@ public class SellerWithProcutResponse {
   public String email;
   public String phoneNumber;
   public String bio;
-  public Objects[] products;
+  public SellerProductResponse[] products;
 
   public SellerWithProcutResponse() {}
 
@@ -29,7 +21,7 @@ public class SellerWithProcutResponse {
     String email,
     String phoneNumber,
     String bio,
-    Objects[] products
+    SellerProductResponse[] products
   ) {
     this.id = id;
     this.name = name;
