@@ -2,6 +2,7 @@ package ulaval.glo2003.product.infra;
 
 import com.mongodb.client.MongoClient;
 import dev.morphia.Datastore;
+import dev.morphia.DeleteOptions;
 import dev.morphia.Morphia;
 import dev.morphia.query.filters.Filters;
 import java.util.List;
@@ -19,6 +20,13 @@ public class MongoProductRepository implements ProductRepository {
 
   private final Datastore datastore;
   private final ProductEntityMapper entityMapper = new ProductEntityMapper();
+
+  public MongoProductRepository(String databaseName) {
+    MongoClient client = DatabaseClient.getMongoClient();
+    datastore = Morphia.createDatastore(client, databaseName);
+    datastore.getMapper().mapPackage("ulaval.glo2003.product.infra");
+    datastore.ensureIndexes();
+  }
 
   public MongoProductRepository() {
     MongoClient client = DatabaseClient.getMongoClient();
@@ -102,6 +110,11 @@ public class MongoProductRepository implements ProductRepository {
     }
 
     return filteredProducts;
+  }
+
+  @Override
+  public void deleteAll() {
+    datastore.find(ProductEntity.class).delete(new DeleteOptions().multi(true));
   }
 
   private List<Product> filterBySellerId(List<Product> products, UUID sellerId) {

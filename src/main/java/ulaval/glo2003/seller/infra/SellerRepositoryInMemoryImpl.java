@@ -34,4 +34,9 @@ public class SellerRepositoryInMemoryImpl implements SellerRepository {
       .findFirst()
       .orElseThrow(() -> new ItemNotFoundException("Unknown seller"));
   }
+
+  @Override
+  public void deleteAll() {
+    sellers.clear();
+  }
 }

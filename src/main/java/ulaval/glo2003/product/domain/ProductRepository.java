@@ -14,4 +14,6 @@ public interface ProductRepository {
   public List<Product> findBySeller(UUID sellerId) throws ItemNotFoundException;
 
   public List<Product> findWithFilters(SearchProductFilterDto filters);
+
+  public void deleteAll();
 }

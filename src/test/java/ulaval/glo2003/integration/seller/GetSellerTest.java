@@ -1,8 +1,12 @@
 package ulaval.glo2003.integration.seller;
 
+import static com.google.common.truth.Truth.assertThat;
+
 import jakarta.ws.rs.client.Entity;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
+import java.net.URI;
+import java.util.UUID;
 import org.junit.jupiter.api.Test;
 import ulaval.glo2003.integration.ErrorResponse;
 import ulaval.glo2003.integration.IApiTest;
@@ -10,11 +14,6 @@ import ulaval.glo2003.integration.product.ProductFixture;
 import ulaval.glo2003.integration.product.request.CreateProductRequest;
 import ulaval.glo2003.integration.seller.request.CreateSellerRequest;
 import ulaval.glo2003.integration.seller.response.SellerWithProcutResponse;
-
-import java.net.URI;
-import java.util.UUID;
-
-import static com.google.common.truth.Truth.assertThat;
 
 public class GetSellerTest extends IApiTest {
 
