@@ -40,8 +40,8 @@ public class IApiTest extends JerseyTest {
   @Override
   protected Application configure() {
     ProductFactory productFactory = new ProductFactory();
-    ProductRepository productRepository = new MongoProductRepository();
-    SellerRepository sellerRepository = new MongoSellerRepository();
+    ProductRepository productRepository = new MongoProductRepository("floppa-test");
+    SellerRepository sellerRepository = new MongoSellerRepository("floppa-test");
     OfferFactory offerFactory = new OfferFactory();
     ProductDtoMapper productDtoMapper = new ProductDtoMapper();
     ProductService productService = new ProductService(

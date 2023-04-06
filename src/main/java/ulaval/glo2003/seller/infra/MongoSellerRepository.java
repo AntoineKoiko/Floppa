@@ -17,6 +17,13 @@ public class MongoSellerRepository implements SellerRepository {
   private final Datastore datastore;
   private final SellerEntityMapper entityMapper = new SellerEntityMapper();
 
+  public MongoSellerRepository(String databaseName) {
+    MongoClient client = DatabaseClient.getMongoClient();
+    datastore = Morphia.createDatastore(client, databaseName);
+    datastore.getMapper().mapPackage("ulaval.glo2003.seller.infra");
+    datastore.ensureIndexes();
+  }
+
   public MongoSellerRepository() {
     MongoClient client = DatabaseClient.getMongoClient();
     String database = System.getenv("FLOPPA_MONGO_DATABASE");

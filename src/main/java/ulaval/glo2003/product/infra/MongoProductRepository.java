@@ -20,6 +20,13 @@ public class MongoProductRepository implements ProductRepository {
   private final Datastore datastore;
   private final ProductEntityMapper entityMapper = new ProductEntityMapper();
 
+  public MongoProductRepository(String databaseName) {
+    MongoClient client = DatabaseClient.getMongoClient();
+    datastore = Morphia.createDatastore(client, databaseName);
+    datastore.getMapper().mapPackage("ulaval.glo2003.product.infra");
+    datastore.ensureIndexes();
+  }
+
   public MongoProductRepository() {
     MongoClient client = DatabaseClient.getMongoClient();
     String database = System.getenv("FLOPPA_MONGO_DATABASE");

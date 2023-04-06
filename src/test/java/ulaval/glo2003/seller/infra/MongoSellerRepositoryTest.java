@@ -6,6 +6,6 @@ class MongoSellerRepositoryTest extends SellerRepositoryITest {
 
   @Override
   protected SellerRepository createRepository() {
-    return new MongoSellerRepository();
+    return new MongoSellerRepository("floppa-test");
   }
 }

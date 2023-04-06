@@ -6,6 +6,6 @@ class MongoProductRepositoryTest extends ProductRepositoryITest {
 
   @Override
   protected ProductRepository createRepository() {
-    return new MongoProductRepository();
+    return new MongoProductRepository("floppa-test");
   }
 }
