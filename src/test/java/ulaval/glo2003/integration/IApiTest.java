@@ -3,6 +3,7 @@ package ulaval.glo2003.integration;
 import jakarta.ws.rs.core.Application;
 import org.glassfish.jersey.server.ResourceConfig;
 import org.glassfish.jersey.test.JerseyTest;
+import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import ulaval.glo2003.app.exceptions.*;
@@ -25,6 +26,9 @@ import ulaval.glo2003.seller.service.SellerService;
 
 public class IApiTest extends JerseyTest {
 
+  private static ProductRepository productRepository;
+  private static SellerRepository sellerRepository;
+
   @BeforeEach
   @Override
   public void setUp() throws Exception {
@@ -37,11 +41,21 @@ public class IApiTest extends JerseyTest {
     super.tearDown();
   }
 
+  @AfterAll
+  public static void cleanDB() {
+    if (productRepository != null) {
+      productRepository.deleteAll();
+    }
+    if (sellerRepository != null) {
+      sellerRepository.deelteAll();
+    }
+  }
+
   @Override
   protected Application configure() {
     ProductFactory productFactory = new ProductFactory();
-    ProductRepository productRepository = new MongoProductRepository("floppa-test");
-    SellerRepository sellerRepository = new MongoSellerRepository("floppa-test");
+    productRepository = new MongoProductRepository("floppa-test");
+    sellerRepository = new MongoSellerRepository("floppa-test");
     OfferFactory offerFactory = new OfferFactory();
     ProductDtoMapper productDtoMapper = new ProductDtoMapper();
     ProductService productService = new ProductService(
