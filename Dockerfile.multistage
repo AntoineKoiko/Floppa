@@ -1,0 +1,28 @@
+
+# Build stage
+FROM maven:3.9-amazoncorretto-11 AS build
+WORKDIR /app
+
+COPY pom.xml .
+COPY src ./src
+
+ARG BUIILD_FLOPPA_MONGO_CLUSTER_URL=mongodb://localhost:27017
+ENV FLOPPA_MONGO_CLUSTER_URL=$BUIILD_FLOPPA_MONGO_CLUSTER_URL
+ARG BUILD_FLOPPA_MONGO_DATABASE=Floppa-build
+ENV FLOPPA_MONGO_DATABASE=$BUILD_FLOPPA_MONGO_DATABASE
+
+RUN mvn package
+
+# Run stage
+FROM amazoncorretto:11-alpine
+
+WORKDIR /app
+
+COPY --from=build /app/target/jersey-api-0.0.1-jar-with-dependencies.jar ./floppa.jar
+
+ARG RUN_FLOPPA_MONGO_CLUSTER_URL=
+ENV FLOPPA_MONGO_CLUSTER_URL=$RUN_FLOPPA_MONGO_CLUSTER_URL
+ARG RUN_FLOPPA_MONGO_DATABASE=Floppa
+ENV FLOPPA_MONGO_DATABASE=$RUN_FLOPPA_MONGO_DATABASE
+
+CMD ["java", "-jar", "floppa.jar"]
