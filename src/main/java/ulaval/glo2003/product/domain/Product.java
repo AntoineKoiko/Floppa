@@ -77,7 +77,7 @@ public class Product {
   }
 
   public void setSaleStatusToSold() {
-    saleStatus = SaleStatus.SOLD;
+    saleStatus = SaleStatus.sold;
   }
 
   public SaleStatus getSaleStatus() {
@@ -166,7 +166,7 @@ public class Product {
   }
 
   public boolean isSold() {
-    return saleStatus.equals(SaleStatus.SOLD);
+    return saleStatus.equals(SaleStatus.sold);
   }
 
   public Offer sellToBuyer(String buyerUsername)
@@ -191,7 +191,7 @@ public class Product {
   public Optional<Offer> getSelectedOffer() {
     return offers
       .stream()
-      .filter(offer -> offer.getSelectedStatus().equals(SelectedStatus.SELECTED))
+      .filter(offer -> offer.getSelectedStatus().equals(SelectedStatus.selected))
       .findFirst();
   }
 
