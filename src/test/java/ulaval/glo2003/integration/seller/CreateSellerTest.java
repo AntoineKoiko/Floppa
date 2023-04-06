@@ -20,19 +20,9 @@ class CreateSellerTest extends IApiTest {
       .post(Entity.entity(request, MediaType.APPLICATION_JSON_TYPE));
   }
 
-  private CreateSellerRequest createValidRequest() {
-    return new CreateSellerRequest(
-      "John",
-      "2001-01-31",
-      "john@gmail.com",
-      "06337308861",
-      "my bio"
-    );
-  }
-
   @Test
   public void givenValidPostRequestReturnValidResponse() {
-    CreateSellerRequest request = createValidRequest();
+    CreateSellerRequest request = SellerFixture.createValidRequest();
 
     Response response = createSeller(request);
     assertThat(response.getStatus()).isEqualTo(201);
@@ -41,7 +31,7 @@ class CreateSellerTest extends IApiTest {
 
   @Test
   public void givenPostRequestMissingNameReturnBadRequest() {
-    CreateSellerRequest request = createValidRequest();
+    CreateSellerRequest request = SellerFixture.createValidRequest();
     request.name = null;
 
     Response response = createSeller(request);
@@ -54,7 +44,7 @@ class CreateSellerTest extends IApiTest {
 
   @Test
   public void givenPostRequestWithEmptyNameReturnBadRequest() {
-    CreateSellerRequest request = createValidRequest();
+    CreateSellerRequest request = SellerFixture.createValidRequest();
     request.name = "";
 
     Response response = createSeller(request);
@@ -68,7 +58,7 @@ class CreateSellerTest extends IApiTest {
 
   @Test
   public void givenPostRequestWitInvalidDateFormatNameReturnBadRequest() {
-    CreateSellerRequest request = createValidRequest();
+    CreateSellerRequest request = SellerFixture.createValidRequest();
     request.birthdate = "2001-50-23";
 
     Response response = createSeller(request);
