@@ -5,6 +5,7 @@ import java.net.URI;
 import java.util.ArrayList;
 import org.glassfish.grizzly.http.server.HttpServer;
 import org.glassfish.jersey.grizzly2.httpserver.GrizzlyHttpServerFactory;
+import org.glassfish.jersey.jackson.JacksonFeature;
 import org.glassfish.jersey.server.ResourceConfig;
 import ulaval.glo2003.app.api.AppResource;
 import ulaval.glo2003.app.exceptions.*;
@@ -66,6 +67,8 @@ public class Main {
     MissingParameterExceptionMapper missingParameterExceptionMapper = new MissingParameterExceptionMapper();
     ItemNotFoundExceptionMapper itemNotFoundExceptionMapper = new ItemNotFoundExceptionMapper();
     NotPermittedExceptionMapper notPermittedExceptionMapper = new NotPermittedExceptionMapper();
+
+    resourceConfig.register(JacksonFeature.class);
 
     resourceConfig.register(globalExceptionMapper);
     resourceConfig.register(invalidRouteExceptionMapper);

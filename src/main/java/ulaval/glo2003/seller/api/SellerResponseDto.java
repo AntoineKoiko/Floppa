@@ -8,11 +8,11 @@ public class SellerResponseDto {
 
   public final UUID id;
   public final String name;
-  public final LocalDate birthdate;
+  public final String birthdate;
   public final String email;
   public final String phoneNumber;
   public final String bio;
-  public final LocalDateTime createdAt;
+  public final String createdAt;
 
   public SellerResponseDto(
     UUID id,
@@ -25,10 +25,10 @@ public class SellerResponseDto {
   ) {
     this.id = id;
     this.name = name;
-    this.birthdate = birthdate;
+    this.birthdate = birthdate.toString();
     this.email = email;
     this.phoneNumber = phoneNumber;
     this.bio = bio;
-    this.createdAt = createdAt;
+    this.createdAt = createdAt.toString();
   }
 }

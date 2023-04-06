@@ -9,9 +9,9 @@ import ulaval.glo2003.common.PhoneNumber;
 public class FetchSellerResponseDto {
 
   public final UUID id;
-  public final LocalDateTime createdAt;
+  public final String createdAt;
   public String name;
-  public LocalDate birthdate;
+  public String birthdate;
   public String email;
   public String phoneNumber;
   public String bio;
@@ -29,11 +29,11 @@ public class FetchSellerResponseDto {
   ) {
     this.id = id;
     this.name = name;
-    this.birthdate = birthdate;
+    this.birthdate = birthdate.toString();
     this.email = email.toString();
     this.phoneNumber = phoneNumber.toString();
     this.bio = bio;
-    this.createdAt = createdAt;
+    this.createdAt = createdAt.toString();
     this.products = products;
   }
 

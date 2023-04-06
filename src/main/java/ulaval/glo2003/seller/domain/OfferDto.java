@@ -6,7 +6,7 @@ import ulaval.glo2003.common.Amount;
 public class OfferDto {
 
   public final String username;
-  public final LocalDateTime createdAt;
+  public final String createdAt;
   public final double amount;
   public final String message;
 
@@ -17,7 +17,7 @@ public class OfferDto {
     String message
   ) {
     this.username = username;
-    this.createdAt = createdAt;
+    this.createdAt = createdAt.toString();
     this.amount = amount.getValue();
     this.message = message;
   }

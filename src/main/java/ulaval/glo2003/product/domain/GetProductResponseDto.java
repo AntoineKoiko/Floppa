@@ -7,7 +7,7 @@ import ulaval.glo2003.product.api.ProductOffersResponseDto;
 public class GetProductResponseDto {
 
   public final String id;
-  public final LocalDateTime createdAt;
+  public final String createdAt;
   public final String title;
   public final String description;
   public final double suggestedPrice;
@@ -28,7 +28,7 @@ public class GetProductResponseDto {
     ProductOffersResponseDto offers
   ) {
     this.id = id;
-    this.createdAt = createdAt;
+    this.createdAt = createdAt.toString();
     this.title = title;
     this.description = description;
     this.suggestedPrice = suggestedPrice;

@@ -76,7 +76,7 @@ class ProductDtoMapperTest {
     );
 
     assertThat(getProductResponseDto.id).isEqualTo(uuid.toString());
-    assertThat(getProductResponseDto.createdAt).isEqualTo(createdAt);
+    assertThat(getProductResponseDto.createdAt).isEqualTo(createdAt.toString());
     assertThat(getProductResponseDto.title).isEqualTo(title);
     assertThat(getProductResponseDto.description).isEqualTo(description);
     assertThat(getProductResponseDto.suggestedPrice).isEqualTo(suggestedPrice.getValue());
@@ -85,6 +85,6 @@ class ProductDtoMapperTest {
     assertThat(getProductResponseDto.seller.id).isEqualTo(sellerId.toString());
     assertThat(getProductResponseDto.seller.name).isEqualTo(sellerName);
     assertThat(getProductResponseDto.offers.count).isEqualTo(offers.size());
-    assertThat(getProductResponseDto.offers.avgAmount).hasValue(avgAmount.getValue());
+    assertThat(getProductResponseDto.offers.avgAmount).isEqualTo(avgAmount.getValue());
   }
 }
