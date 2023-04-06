@@ -2,6 +2,7 @@ package ulaval.glo2003.seller.infra;
 
 import com.mongodb.client.MongoClient;
 import dev.morphia.Datastore;
+import dev.morphia.DeleteOptions;
 import dev.morphia.Morphia;
 import dev.morphia.query.filters.Filters;
 import java.util.List;
@@ -9,6 +10,7 @@ import java.util.UUID;
 import java.util.stream.Collectors;
 import ulaval.glo2003.app.exceptions.ItemNotFoundException;
 import ulaval.glo2003.database.DatabaseClient;
+import ulaval.glo2003.product.infra.ProductEntity;
 import ulaval.glo2003.seller.domain.Seller;
 import ulaval.glo2003.seller.domain.SellerRepository;
 
@@ -63,5 +65,10 @@ public class MongoSellerRepository implements SellerRepository {
     } catch (Exception e) {
       throw new ItemNotFoundException("Unknown seller");
     }
+  }
+
+  @Override
+  public void deelteAll() {
+    datastore.find(SellerEntity.class).delete(new DeleteOptions().multi(true));
   }
 }

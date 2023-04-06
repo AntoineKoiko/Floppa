@@ -108,4 +108,9 @@ public class ProductRepositoryInMemoryImpl implements ProductRepository {
       .filter(product -> !product.getSuggestedPrice().greaterThan(maxPrice))
       .collect(Collectors.toList());
   }
+
+  @Override
+  public void deleteAll() {
+    products.clear();
+  }
 }

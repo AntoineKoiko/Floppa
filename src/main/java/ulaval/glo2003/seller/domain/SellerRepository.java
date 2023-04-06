@@ -10,4 +10,6 @@ public interface SellerRepository {
   public List<Seller> fetchAll() throws ItemNotFoundException;
 
   public Seller findById(UUID id) throws ItemNotFoundException;
+
+  public void deelteAll();
 }
