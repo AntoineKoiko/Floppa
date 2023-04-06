@@ -7,6 +7,7 @@ import java.util.UUID;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import ulaval.glo2003.app.exceptions.InvalidParameterException;
+import ulaval.glo2003.app.exceptions.ItemNotFoundException;
 import ulaval.glo2003.app.exceptions.MissingParameterException;
 import ulaval.glo2003.product.api.CreateOfferRequest;
 import ulaval.glo2003.product.api.OfferAssembler;
@@ -31,14 +32,14 @@ class OfferAssemblerTest {
 
   @Test
   void givenValidInformation_whenToDto_expectCreateOfferDto()
-    throws InvalidParameterException, MissingParameterException {
+    throws InvalidParameterException, MissingParameterException, ItemNotFoundException {
     createOfferRequest.message = "A message";
     createOfferRequest.amount = validAmount;
 
     CreateOfferDto createOfferDto = offerAssembler.toDto(
       createOfferRequest,
       buyerUsername,
-      validproductId
+      validproductId.toString()
     );
 
     assertThat(createOfferDto.message).isEqualTo(createOfferRequest.message);
@@ -54,7 +55,7 @@ class OfferAssemblerTest {
 
     assertThrows(
       MissingParameterException.class,
-      () -> offerAssembler.toDto(createOfferRequest, buyerUsername, missingProductId)
+      () -> offerAssembler.toDto(createOfferRequest, buyerUsername, null)
     );
   }
 
@@ -65,7 +66,8 @@ class OfferAssemblerTest {
 
     assertThrows(
       MissingParameterException.class,
-      () -> offerAssembler.toDto(createOfferRequest, buyerUsername, validproductId)
+      () ->
+        offerAssembler.toDto(createOfferRequest, buyerUsername, validproductId.toString())
     );
   }
 
@@ -76,7 +78,8 @@ class OfferAssemblerTest {
 
     assertThrows(
       MissingParameterException.class,
-      () -> offerAssembler.toDto(createOfferRequest, buyerUsername, validproductId)
+      () ->
+        offerAssembler.toDto(createOfferRequest, buyerUsername, validproductId.toString())
     );
   }
 }
