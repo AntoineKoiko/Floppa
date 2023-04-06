@@ -11,5 +11,5 @@ public interface SellerRepository {
 
   public Seller findById(UUID id) throws ItemNotFoundException;
 
-  public void deelteAll();
+  public void deleteAll();
 }

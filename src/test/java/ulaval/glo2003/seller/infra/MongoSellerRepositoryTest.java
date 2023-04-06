@@ -15,6 +15,6 @@ class MongoSellerRepositoryTest extends SellerRepositoryITest {
 
   @AfterAll
   protected static void cleanDB() {
-    sellerRepository.deelteAll();
+    sellerRepository.deleteAll();
   }
 }

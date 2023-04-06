@@ -68,7 +68,7 @@ public class MongoSellerRepository implements SellerRepository {
   }
 
   @Override
-  public void deelteAll() {
+  public void deleteAll() {
     datastore.find(SellerEntity.class).delete(new DeleteOptions().multi(true));
   }
 }

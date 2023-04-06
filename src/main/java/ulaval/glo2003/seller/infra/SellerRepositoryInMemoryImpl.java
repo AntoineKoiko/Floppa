@@ -36,7 +36,7 @@ public class SellerRepositoryInMemoryImpl implements SellerRepository {
   }
 
   @Override
-  public void deelteAll() {
+  public void deleteAll() {
     sellers.clear();
   }
 }

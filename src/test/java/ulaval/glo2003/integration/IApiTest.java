@@ -47,7 +47,7 @@ public class IApiTest extends JerseyTest {
       productRepository.deleteAll();
     }
     if (sellerRepository != null) {
-      sellerRepository.deelteAll();
+      sellerRepository.deleteAll();
     }
   }
 
