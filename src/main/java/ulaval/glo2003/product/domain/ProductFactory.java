@@ -23,7 +23,7 @@ public class ProductFactory {
       suggestedPrice,
       category,
       creationDate,
-      SaleStatus.ONGOING,
+      SaleStatus.ongoing,
       sellerId,
       new ArrayList<>()
     );

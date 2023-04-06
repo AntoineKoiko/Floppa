@@ -51,7 +51,7 @@ class ProductServiceTest {
     new Amount(15.69),
     ProductCategory.beauty,
     LocalDateTime.now(),
-    SaleStatus.ONGOING,
+    SaleStatus.ongoing,
     sellerId,
     offers
   );
@@ -71,7 +71,7 @@ class ProductServiceTest {
     new Amount(5),
     productId,
     "Joe",
-    SelectedStatus.NOTSELECTED,
+    SelectedStatus.notselected,
     LocalDateTime.now()
   );
 

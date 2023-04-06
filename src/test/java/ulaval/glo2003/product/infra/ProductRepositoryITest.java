@@ -35,7 +35,7 @@ public abstract class ProductRepositoryITest {
     Amount price = new Amount(10);
     UUID sellerId = UUID.randomUUID();
     ProductCategory category = ProductCategory.housing;
-    SaleStatus saleStatus = SaleStatus.ONGOING;
+    SaleStatus saleStatus = SaleStatus.ongoing;
     List<Offer> offers = new ArrayList<>();
     offers.add(
       new Offer(
@@ -43,7 +43,7 @@ public abstract class ProductRepositoryITest {
         new Amount(11),
         id,
         "Joe",
-        SelectedStatus.NOTSELECTED,
+        SelectedStatus.notselected,
         LocalDateTime.now().minusDays(1)
       )
     );
