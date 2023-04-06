@@ -12,7 +12,7 @@ public class OfferFactory {
       createOfferDto.amount,
       createOfferDto.productId,
       createOfferDto.buyerUserName,
-      SelectedStatus.NOTSELECTED,
+      SelectedStatus.notselected,
       createDate
     );
   }

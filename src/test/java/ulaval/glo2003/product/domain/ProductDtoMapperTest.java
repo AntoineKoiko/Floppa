@@ -11,8 +11,6 @@ import org.junit.jupiter.api.Test;
 import ulaval.glo2003.common.Amount;
 import ulaval.glo2003.common.Email;
 import ulaval.glo2003.common.PhoneNumber;
-import ulaval.glo2003.product.api.ProductOffersResponseDto;
-import ulaval.glo2003.seller.domain.OfferDto;
 import ulaval.glo2003.seller.domain.Seller;
 
 class ProductDtoMapperTest {
@@ -25,7 +23,7 @@ class ProductDtoMapperTest {
   private final String description = "Pink and all.";
   private final Amount suggestedPrice = new Amount(34.21);
   private final ProductCategory category = ProductCategory.beauty;
-  private final SaleStatus saleStatus = SaleStatus.ONGOING;
+  private final SaleStatus saleStatus = SaleStatus.ongoing;
   private final LocalDateTime createdAt = LocalDateTime.now();
   private final String sellerName = "SellerName";
   private final int count = 1;
@@ -44,7 +42,7 @@ class ProductDtoMapperTest {
       avgAmount,
       uuid,
       "buyerUsername",
-      SelectedStatus.NOTSELECTED,
+      SelectedStatus.notselected,
       LocalDateTime.now()
     );
     List<Offer> offers = new ArrayList<>();
