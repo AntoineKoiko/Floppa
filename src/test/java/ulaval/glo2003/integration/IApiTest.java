@@ -6,6 +6,9 @@ import org.glassfish.jersey.test.JerseyTest;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import ulaval.glo2003.app.exceptions.*;
+import ulaval.glo2003.product.api.OfferAssembler;
+import ulaval.glo2003.product.api.ProductAssembler;
+import ulaval.glo2003.product.api.ProductResource;
 import ulaval.glo2003.product.domain.OfferFactory;
 import ulaval.glo2003.product.domain.ProductDtoMapper;
 import ulaval.glo2003.product.domain.ProductFactory;
@@ -58,13 +61,23 @@ public class IApiTest extends JerseyTest {
     );
     SellerAssembler sellerAssembler = new SellerAssembler();
     SellerResource sellerResource = new SellerResource(sellerAssembler, sellerService);
+
+    ProductResource productResource = new ProductResource(
+      new OfferAssembler(),
+      new ProductAssembler(),
+      productService
+    );
+
     ResourceConfig resourceConfig = new ResourceConfig().register(sellerResource);
+    resourceConfig.register(productResource);
+
     resourceConfig.register(new GlobalExceptionMapper());
     resourceConfig.register(new InvalidRouteExceptionMapper());
     resourceConfig.register(new InvalidParameterExceptionMapper());
     resourceConfig.register(new MissingParameterExceptionMapper());
     resourceConfig.register(new ItemNotFoundExceptionMapper());
     resourceConfig.register(new NotPermittedExceptionMapper());
+
     return resourceConfig;
   }
 }

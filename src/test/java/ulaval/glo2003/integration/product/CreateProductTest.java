@@ -94,7 +94,7 @@ public class CreateProductTest extends IApiTest {
   }
 
   @Test
-  public void givenPostRequestWithUnknowSellerIdReturnBadRequestItemNotFound() {
+  public void givenPostRequestWithUnknownSellerIdReturnBadRequestItemNotFound() {
     CreateProductRequest request = ProductFixture.createValidRequest();
     String sellerId = UUID.randomUUID().toString();
 

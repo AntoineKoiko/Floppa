@@ -47,10 +47,10 @@ public class GetSellerTest extends IApiTest {
 
   @Test
   public void givenValidSellerIdReturnSeller() {
-    String seltId = getValidSellerId();
+    String sellerId = getValidSellerId();
     CreateSellerRequest request = SellerFixture.createValidRequest();
 
-    Response response = getSeller(seltId);
+    Response response = getSeller(sellerId);
 
     assertThat(response.getStatus()).isEqualTo(200);
     SellerWithProcutResponse responseBody = response.readEntity(
