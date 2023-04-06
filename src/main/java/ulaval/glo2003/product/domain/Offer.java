@@ -62,7 +62,7 @@ public class Offer {
   }
 
   public void setStatusToSelected() {
-    selectedStatus = SelectedStatus.SELECTED;
+    selectedStatus = SelectedStatus.selected;
   }
 
   @Override

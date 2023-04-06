@@ -1,15 +1,12 @@
 package ulaval.glo2003.product.domain;
 
 import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.Mockito.when;
 
-import jakarta.ws.rs.NotFoundException;
 import java.time.LocalDateTime;
 import java.util.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.function.Executable;
-import org.mockito.Mockito;
 import ulaval.glo2003.app.exceptions.ItemNotFoundException;
 import ulaval.glo2003.app.exceptions.NotPermittedException;
 import ulaval.glo2003.common.Amount;
@@ -36,7 +33,7 @@ class ProductTest {
         productPrice,
         ProductCategory.housing,
         LocalDateTime.now(),
-        SaleStatus.ONGOING,
+        SaleStatus.ongoing,
         UUID.randomUUID(),
         productOffers
       );
@@ -47,7 +44,7 @@ class ProductTest {
       lowerAmount,
       productId,
       buyerUsername1,
-      SelectedStatus.NOTSELECTED,
+      SelectedStatus.notselected,
       LocalDateTime.now()
     );
     Offer offer2 = new Offer(
@@ -55,7 +52,7 @@ class ProductTest {
       higherAmount,
       productId,
       "buyerUsername2",
-      SelectedStatus.NOTSELECTED,
+      SelectedStatus.notselected,
       LocalDateTime.now()
     );
 
@@ -164,7 +161,7 @@ class ProductTest {
       lowerAmount,
       product.getId(),
       buyerUsername1,
-      SelectedStatus.NOTSELECTED,
+      SelectedStatus.notselected,
       LocalDateTime.now()
     );
 
@@ -181,14 +178,14 @@ class ProductTest {
       lowerAmount,
       product.getId(),
       buyerUsername1,
-      SelectedStatus.NOTSELECTED,
+      SelectedStatus.notselected,
       LocalDateTime.now()
     );
 
     product.addOffer(offer);
     product.sellToBuyer(offer.getBuyerUserName());
 
-    assertEquals(SaleStatus.SOLD, product.getSaleStatus());
+    assertEquals(SaleStatus.sold, product.getSaleStatus());
   }
 
   @Test
@@ -199,7 +196,7 @@ class ProductTest {
       lowerAmount,
       product.getId(),
       buyerUsername1,
-      SelectedStatus.NOTSELECTED,
+      SelectedStatus.notselected,
       LocalDateTime.now()
     );
 
@@ -217,7 +214,7 @@ class ProductTest {
       lowerAmount,
       product.getId(),
       buyerUsername1,
-      SelectedStatus.NOTSELECTED,
+      SelectedStatus.notselected,
       LocalDateTime.now()
     );
 

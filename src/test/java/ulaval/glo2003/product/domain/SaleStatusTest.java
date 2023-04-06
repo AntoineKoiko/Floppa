@@ -27,13 +27,13 @@ class SaleStatusTest {
   @Test
   public void givenOngoingSaleStatus_shouldReturnOngoingSaleStatus()
     throws InvalidAlgorithmParameterException {
-    assertEquals(SaleStatus.ONGOING, SaleStatus.getSaleStatusFromString("ongoing"));
+    assertEquals(SaleStatus.ongoing, SaleStatus.getSaleStatusFromString("ongoing"));
   }
 
   @Test
   public void givenSoldSaleStatus_shouldReturnSoldSaleStatus()
     throws InvalidAlgorithmParameterException {
-    assertEquals(SaleStatus.SOLD, SaleStatus.getSaleStatusFromString("sold"));
+    assertEquals(SaleStatus.sold, SaleStatus.getSaleStatusFromString("sold"));
   }
 
   @Test

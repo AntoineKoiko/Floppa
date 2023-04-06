@@ -5,8 +5,8 @@ import java.util.Arrays;
 import java.util.List;
 
 public enum SaleStatus {
-  ONGOING,
-  SOLD;
+  ongoing,
+  sold;
 
   public static boolean isSaleStatus(String saleStatus) {
     List<String> statusList = Arrays.asList("ongoing", "sold");
@@ -18,9 +18,9 @@ public enum SaleStatus {
     throws InvalidAlgorithmParameterException {
     switch (status) {
       case "ongoing":
-        return SaleStatus.ONGOING;
+        return SaleStatus.ongoing;
       case "sold":
-        return SaleStatus.SOLD;
+        return SaleStatus.sold;
       default:
         throw new InvalidAlgorithmParameterException("Unknown sale status");
     }

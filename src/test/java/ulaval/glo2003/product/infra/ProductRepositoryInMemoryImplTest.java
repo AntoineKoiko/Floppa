@@ -28,7 +28,7 @@ class ProductRepositoryInMemoryImplTest {
     Amount price = new Amount(10);
     UUID sellerId = UUID.randomUUID();
     ProductCategory category = ProductCategory.housing;
-    SaleStatus saleStatus = SaleStatus.ONGOING;
+    SaleStatus saleStatus = SaleStatus.ongoing;
     return new Product(
       id,
       title,
