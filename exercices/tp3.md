@@ -146,3 +146,20 @@ En tant qu'acheteur, je peux obtenir l'historique de mes offres.
 ### Arbre de Commits
 
 <img width="1638" alt="Capture d’écran, le 2023-03-26 à 09 38 16" src="https://user-images.githubusercontent.com/98790014/227779573-79c7ccdf-3fe0-489f-b60a-a652755c8f7e.png">
+
+## Architecture
+
+![Floppa-Architecture drawio](https://user-images.githubusercontent.com/98790014/230526482-b690e48b-1ca6-42cc-a14e-eabcb5542522.png)
+
+### Trois points pour améliorer l'architecture
+
+- Avant les modifications, les offres étaient un module différent et distinct des produits. Cela créait une complexité non nécessaire pour notre utilisation. 
+Pour simplifier l'architecture, on a inclus les offres dans les produits. 
+
+- Dans la version antérieure, une partie de la logique propre au produit était incluse dans la classe ProductService. 
+Cela rendait la classe ProductService plus complexe et plus difficile à comprendre. 
+Pour corriger le tout, la logique propre au produit a été déplacée dans la classe Product donc cela a permis de simplifier la classe ProductService. 
+
+- Les mappers DTOs étaient complexes et prenaient trop d'arguments ce qui les rendait plus difficiles à utiliser. 
+Afin de les simplifier, les mappers DTOs prennent maintenant uniquement un Product et un Seller.
+
