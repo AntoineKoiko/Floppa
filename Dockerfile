@@ -6,9 +6,7 @@ WORKDIR /app
 COPY pom.xml .
 COPY src ./src
 
-ENV FLOPPA_MONGO_CLUSTER_URL=mongodb+srv://TeamFloppa:***REMOVED***@cluster.example.invalid/?retryWrites=true&w=majority
-
-RUN mvn package -B -P no-pretty --file pom.xml
+RUN mvn package -B -P no-pretty --file pom.xml -Dmaven.test.skip=true
 
 # Run stage
 FROM amazoncorretto:11-alpine
