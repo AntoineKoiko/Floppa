@@ -1,9 +1,11 @@
 package ulaval.glo2003.seller.domain;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
 import java.util.List;
 import java.util.Optional;
 import ulaval.glo2003.common.Amount;
 
+@JsonInclude(JsonInclude.Include.NON_NULL)
 public class SellerProductOffersDto {
 
   public final int count;
