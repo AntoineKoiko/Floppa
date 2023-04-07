@@ -9,6 +9,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
+import org.checkerframework.checker.units.qual.A;
+import org.junit.Before;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -31,10 +33,10 @@ import ulaval.glo2003.seller.domain.SellerRepository;
 @ExtendWith(MockitoExtension.class)
 class ProductServiceTest {
 
-  private UUID productId = UUID.randomUUID();
+  private final UUID productId = UUID.randomUUID();
 
-  private UUID sellerId = UUID.randomUUID();
-  private List<Offer> offers = new ArrayList<>();
+  private final UUID sellerId = UUID.randomUUID();
+  private final List<Offer> offers = new ArrayList<>();
 
   private ProductDto productDto = new ProductDto(
     "Pink hairbrush",
@@ -94,9 +96,6 @@ class ProductServiceTest {
   private Product productMock;
 
   @Mock
-  private Seller sellerMock;
-
-  @Mock
   private Offer offerMock;
 
   @InjectMocks
@@ -105,7 +104,9 @@ class ProductServiceTest {
   @Test
   void givenProductDtoAssertThatProductServiceSaveProduct() throws ItemNotFoundException {
     when(productFactory.createProduct(productDto)).thenReturn(product);
+
     productService.saveProduct(productDto);
+
     verify(productRepository, times(1)).save(product);
   }
 
@@ -123,7 +124,7 @@ class ProductServiceTest {
   }
 
   @Test
-  void givenfilterFetchAllProductReturnListProductDto() throws ItemNotFoundException {
+  void givenFilterFetchAllProductReturnListProductDto() throws ItemNotFoundException {
     Optional<UUID> optionalSellerId = Optional.of(sellerId);
     SearchProductFilterDto filters = new SearchProductFilterDto(
       optionalSellerId,
@@ -204,7 +205,7 @@ class ProductServiceTest {
       productId,
       username
     );
-    List<Offer> offers = new ArrayList<>();
+
     when(productRepository.findById(productId)).thenReturn(productMock);
     when(productMock.hasOfferWithUsername("buyerUserName")).thenReturn(false);
     when(productMock.isPriceAcceptable(amount)).thenReturn(true);
@@ -228,7 +229,7 @@ class ProductServiceTest {
       productId,
       username
     );
-    List<Offer> offers = new ArrayList<>();
+
     when(productRepository.findById(productId)).thenReturn(productMock);
     when(productMock.hasOfferWithUsername("buyerUserName")).thenReturn(true);
 
@@ -239,7 +240,7 @@ class ProductServiceTest {
   }
 
   @Test
-  void givenOfferWithUnacceptablePriceCreateOfferDtoThrownInvalidParameterException()
+  void givenOfferWithUnacceptablePrice_whenCreateOfferDto_ThrowsInvalidParameterException()
     throws ItemNotFoundException {
     Amount amount = new Amount(33.33);
     String username = "buyerUserName";
@@ -251,7 +252,7 @@ class ProductServiceTest {
       productId,
       username
     );
-    List<Offer> offers = new ArrayList<>();
+
     when(productRepository.findById(productId)).thenReturn(productMock);
     when(productMock.hasOfferWithUsername("buyerUserName")).thenReturn(false);
     when(productMock.isPriceAcceptable(amount)).thenReturn(false);
@@ -263,51 +264,67 @@ class ProductServiceTest {
     );
   }
 
-  /*
   @Test
   void givenValidData_whenSellProduct_expectOfferSelectedStatusIsSetToSelected()
     throws ItemNotFoundException, NotPermittedException {
-    when(sellerRepository.findById(sellerId)).thenReturn(seller);
-    when(productRepository.findById(productId)).thenReturn(product);
+    offers.add(offer);
+    product.setOffers(offers);
 
-    assertEquals(offer.getSelectedStatus(), SelectedStatus.NOTSELECTED);
-    assertEquals(product.getSaleStatus(), SaleStatus.ONGOING);
+    when(sellerRepository.findById(seller.getId())).thenReturn(seller);
+    when(productRepository.findById(product.getId())).thenReturn(product);
 
-    SellProductDto sellProductDto = new SellProductDto("Joe", productId, sellerId);
+    assertEquals(offer.getSelectedStatus(), SelectedStatus.notselected);
+    assertEquals(product.getSaleStatus(), SaleStatus.ongoing);
+
+    SellProductDto sellProductDto = new SellProductDto(
+      offer.getBuyerUserName(),
+      product.getId(),
+      seller.getId()
+    );
     productService.sellProduct(sellProductDto);
 
     verify(sellerRepository, times(1)).findById(sellerId);
     verify(productRepository, times(1)).findById(productId);
-    assertEquals(offer.getSelectedStatus(), SelectedStatus.SELECTED);
+    assertEquals(offer.getSelectedStatus(), SelectedStatus.selected);
   }
 
   @Test
   void givenValidData_whenSellProduct_expectOfferSaleStatusIsSetToSold()
     throws ItemNotFoundException, NotPermittedException {
-    when(sellerRepository.findById(sellerId)).thenReturn(seller);
-    when(productRepository.findById(productId)).thenReturn(product);
+    offers.add(offer);
+    product.setOffers(offers);
 
-    assertEquals(offer.getSelectedStatus(), SelectedStatus.NOTSELECTED);
-    assertEquals(product.getSaleStatus(), SaleStatus.ONGOING);
+    when(sellerRepository.findById(seller.getId())).thenReturn(seller);
+    when(productRepository.findById(product.getId())).thenReturn(product);
 
-    SellProductDto sellProductDto = new SellProductDto("Joe", productId, sellerId);
+    assertEquals(offer.getSelectedStatus(), SelectedStatus.notselected);
+    assertEquals(product.getSaleStatus(), SaleStatus.ongoing);
+
+    SellProductDto sellProductDto = new SellProductDto(
+      offer.getBuyerUserName(),
+      product.getId(),
+      seller.getId()
+    );
     productService.sellProduct(sellProductDto);
 
     verify(sellerRepository, times(1)).findById(sellerId);
     verify(productRepository, times(1)).findById(productId);
-    assertEquals(product.getSaleStatus(), SaleStatus.SOLD);
+    assertEquals(product.getSaleStatus(), SaleStatus.sold);
   }
-*/
-  @Test
-  void givenProductIsSold_whenSellProduct_expectThrowsNotPermittedException()
-    throws ItemNotFoundException, NotPermittedException {
-    product.setSaleStatusToSold();
-    SellProductDto sellProductDto = new SellProductDto("Joe", productId, sellerId);
 
-    when(sellerRepository.findById(sellerId)).thenReturn(seller);
-    when(productRepository.findById(productId)).thenReturn(productMock);
-    when(productMock.sellToBuyer(sellProductDto.username))
-      .thenThrow(new NotPermittedException(""));
+  @Test
+  void givenSoldProduct_whenSellProduct_throwNotPermittedException()
+    throws ItemNotFoundException {
+    product.setSaleStatusToSold();
+
+    when(sellerRepository.findById(seller.getId())).thenReturn(seller);
+    when(productRepository.findById(product.getId())).thenReturn(product);
+
+    SellProductDto sellProductDto = new SellProductDto(
+      offer.getBuyerUserName(),
+      product.getId(),
+      seller.getId()
+    );
 
     assertThrows(
       NotPermittedException.class,

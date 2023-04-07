@@ -1,6 +1,5 @@
 package ulaval.glo2003.product.service;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 import ulaval.glo2003.app.exceptions.InvalidParameterException;
@@ -8,7 +7,6 @@ import ulaval.glo2003.app.exceptions.ItemNotFoundException;
 import ulaval.glo2003.app.exceptions.MissingParameterException;
 import ulaval.glo2003.app.exceptions.NotPermittedException;
 import ulaval.glo2003.common.FieldValidationUtil;
-import ulaval.glo2003.product.api.ProductOffersResponseDto;
 import ulaval.glo2003.product.domain.*;
 import ulaval.glo2003.product.domain.Offer;
 import ulaval.glo2003.product.domain.OfferFactory;
@@ -125,6 +123,7 @@ public class ProductService {
     sellerRepository.findById(sellProductDto.sellerId);
     Product productToSell = productRepository.findById(sellProductDto.productId);
     productToSell.sellToBuyer(sellProductDto.username);
+
     productRepository.save(productToSell);
   }
 }
