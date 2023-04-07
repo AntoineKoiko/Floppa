@@ -1,5 +1,15 @@
 # TP3
 
+## Deploiement en continu
+
+### Staging
+
+[https://floppa-equipe-20-staging.fly.dev](https://floppa-equipe-20-staging.fly.dev)
+
+### Production 
+
+[https://floppa-equipe-20.fly.dev](https://floppa-equipe-20.fly.dev)
+
 ## Rétrospective TP2
 ## Pipeline CI
 
