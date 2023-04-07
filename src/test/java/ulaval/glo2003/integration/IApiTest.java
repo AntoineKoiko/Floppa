@@ -1,6 +1,8 @@
 package ulaval.glo2003.integration;
 
 import jakarta.ws.rs.core.Application;
+import org.glassfish.jersey.client.ClientConfig;
+import org.glassfish.jersey.jackson.JacksonFeature;
 import org.glassfish.jersey.server.ResourceConfig;
 import org.glassfish.jersey.test.JerseyTest;
 import org.junit.jupiter.api.AfterAll;

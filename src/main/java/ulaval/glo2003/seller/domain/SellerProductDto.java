@@ -9,13 +9,13 @@ import ulaval.glo2003.product.domain.SaleStatus;
 public class SellerProductDto {
 
   public final String id;
-  public final LocalDateTime createdAt;
+  public final String createdAt;
   public final String title;
   public final String description;
   public final double suggestedPrice;
   public final ProductCategory category;
   public final SaleStatus saleStatus;
-  public final Optional<SelectedOfferDto> selectedOfferDto;
+  public final SelectedOfferDto selectedOfferDto;
   public final SellerProductOffersDto offers;
 
   public SellerProductDto(
@@ -30,13 +30,18 @@ public class SellerProductDto {
     SellerProductOffersDto offers
   ) {
     this.id = id;
-    this.createdAt = createdAt;
+    this.createdAt = createdAt.toString();
     this.title = title;
     this.description = description;
     this.suggestedPrice = suggestedPrice.getValue();
     this.category = category;
     this.saleStatus = saleStatus;
-    this.selectedOfferDto = selectedOfferDto;
     this.offers = offers;
+
+    if (selectedOfferDto.isPresent()) {
+      this.selectedOfferDto = selectedOfferDto.get();
+    } else {
+      this.selectedOfferDto = null;
+    }
   }
 }

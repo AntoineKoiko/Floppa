@@ -60,7 +60,7 @@ class SellerDtoMapperTest {
     assertThat(offerDto.message).isEqualTo(message);
     assertThat(offerDto.username).isEqualTo(buyerUserName);
     assertThat(offerDto.amount).isEqualTo(amount.getValue());
-    assertThat(offerDto.createdAt).isEqualTo(createdAt);
+    assertThat(offerDto.createdAt).isEqualTo(createdAt.toString());
   }
 
   @Test
@@ -123,8 +123,8 @@ class SellerDtoMapperTest {
     assertThat(fetchSellerResponseDto.bio).isEqualTo(message);
     assertThat(fetchSellerResponseDto.email).isEqualTo(email.toString());
     assertThat(fetchSellerResponseDto.phoneNumber).isEqualTo(phoneNumber.toString());
-    assertThat(fetchSellerResponseDto.birthdate).isEqualTo(birthdate);
-    assertThat(fetchSellerResponseDto.createdAt).isEqualTo(createdAt);
+    assertThat(fetchSellerResponseDto.birthdate).isEqualTo(birthdate.toString());
+    assertThat(fetchSellerResponseDto.createdAt).isEqualTo(createdAt.toString());
     assertThat(fetchSellerResponseDto.products).isEqualTo(products);
   }
 
@@ -156,9 +156,9 @@ class SellerDtoMapperTest {
 
     assertThat(sellerProductOffersDto.count).isEqualTo(1);
     assertThat(sellerProductOffersDto.items).isEqualTo(offers);
-    assertThat(sellerProductOffersDto.avgAmount).hasValue(amount.getValue());
-    assertThat(sellerProductOffersDto.minAmount).hasValue(amount.getValue());
-    assertThat(sellerProductOffersDto.maxAmount).hasValue(amount.getValue());
+    assertThat(sellerProductOffersDto.avgAmount).isEqualTo(amount.getValue());
+    assertThat(sellerProductOffersDto.minAmount).isEqualTo(amount.getValue());
+    assertThat(sellerProductOffersDto.maxAmount).isEqualTo(amount.getValue());
   }
 
   @Test
@@ -210,12 +210,12 @@ class SellerDtoMapperTest {
     assertThat(sellerProductDto.id).isEqualTo(productId.toString());
     assertThat(sellerProductDto.title).isEqualTo(title);
     assertThat(sellerProductDto.description).isEqualTo(description);
-    assertThat(sellerProductDto.createdAt).isEqualTo(createdAt);
+    assertThat(sellerProductDto.createdAt).isEqualTo(createdAt.toString());
     assertThat(sellerProductDto.suggestedPrice).isEqualTo(amount.getValue());
     assertThat(sellerProductDto.offers).isEqualTo(sellerProductOffersDto);
-    assertThat(sellerProductDto.selectedOfferDto.get().amount)
+    assertThat(sellerProductDto.selectedOfferDto.amount)
       .isEqualTo(selectedOfferDto.get().amount);
-    assertThat(sellerProductDto.selectedOfferDto.get().username)
+    assertThat(sellerProductDto.selectedOfferDto.username)
       .isEqualTo(selectedOfferDto.get().username);
   }
 }

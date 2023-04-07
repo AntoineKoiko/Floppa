@@ -7,9 +7,9 @@ import ulaval.glo2003.common.Amount;
 public class SellerProductOffersDto {
 
   public final int count;
-  public final Optional<Double> avgAmount;
-  public final Optional<Double> minAmount;
-  public final Optional<Double> maxAmount;
+  public final Number avgAmount;
+  public final Number minAmount;
+  public final Number maxAmount;
   public final List<OfferDto> items;
 
   public SellerProductOffersDto(
@@ -20,9 +20,24 @@ public class SellerProductOffersDto {
     List<OfferDto> items
   ) {
     this.count = count;
-    this.avgAmount = avgAmount.map(Amount::getValue);
-    this.minAmount = minAmount.map(Amount::getValue);
-    this.maxAmount = maxAmount.map(Amount::getValue);
     this.items = items;
+
+    if (avgAmount.isPresent()) {
+      this.avgAmount = avgAmount.get().getValue();
+    } else {
+      this.avgAmount = null;
+    }
+
+    if (minAmount.isPresent()) {
+      this.minAmount = minAmount.get().getValue();
+    } else {
+      this.minAmount = null;
+    }
+
+    if (maxAmount.isPresent()) {
+      this.maxAmount = maxAmount.get().getValue();
+    } else {
+      this.maxAmount = null;
+    }
   }
 }
