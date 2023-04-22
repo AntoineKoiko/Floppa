@@ -9,8 +9,10 @@
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <sonar.organization>floppa-equipe20</sonar.organization>
+        <sonar.host.url>https://sonarcloud.io</sonar.host.url>
         <!-- By default, just re-write code with prettier -->
-        <plugin.prettier.goal>write</plugin.prettier.goal>
+        <plugicn.prettier.goal>write</plugicn.prettier.goal>
     </properties>
 
     <dependencyManagement>
