@@ -17,7 +17,7 @@ public class ProductRepositoryInMemoryImpl implements ProductRepository {
 
   @Override
   public void save(Product product) {
-    if (products.contains(product) == false) {
+    if (!products.contains(product)) {
       products.add(product);
     }
   }
@@ -69,6 +69,11 @@ public class ProductRepositoryInMemoryImpl implements ProductRepository {
     }
 
     return filteredProducts;
+  }
+
+  @Override
+  public List<Product> findByBuyer(String username) {
+    return null;
   }
 
   private List<Product> filterBySellerId(List<Product> products, UUID sellerId) {

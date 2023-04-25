@@ -36,6 +36,11 @@ public class SellerRepositoryInMemoryImpl implements SellerRepository {
   }
 
   @Override
+  public String findSellerName(UUID id) {
+    return null;
+  }
+
+  @Override
   public void deleteAll() {
     sellers.clear();
   }

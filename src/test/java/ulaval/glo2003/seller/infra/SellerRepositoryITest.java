@@ -75,4 +75,22 @@ public abstract class SellerRepositoryITest {
 
     assertThrows(ItemNotFoundException.class, fetchSeller);
   }
+
+  @Test
+  public void fetchBySellerName_whenFetchKnownSeller_thenSellerIsFound()
+    throws ItemNotFoundException {
+    Seller seller = createSeller();
+    sellerRepository.save(seller);
+
+    String fetchedSellerName = sellerRepository.findSellerName(seller.getId());
+
+    assertThat(fetchedSellerName).isEqualTo(seller.getName());
+  }
+
+  @Test
+  public void fetchBySellerName_whenFetchUnknownSeller_thenThrowException() {
+    Executable fetchSeller = () -> sellerRepository.findSellerName(UUID.randomUUID());
+
+    assertThrows(ItemNotFoundException.class, fetchSeller);
+  }
 }

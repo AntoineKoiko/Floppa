@@ -331,4 +331,46 @@ class ProductServiceTest {
       () -> productService.sellProduct(sellProductDto)
     );
   }
+
+  @Test
+  void whenGetBuyerProductsBids_expectFindByBuyerIsCalled() {
+    final String buyerUsername = "Joe";
+    productService.getBuyerProductsBids(buyerUsername);
+
+    verify(productRepository, times(1)).findByBuyer(buyerUsername);
+  }
+
+  @Test
+  void givenNotEmptyProductList_whenGetSellerUsername_expectFindSellerNameIsCalled()
+    throws ItemNotFoundException {
+    final UUID sellerId = UUID.randomUUID();
+    List<Product> products = new ArrayList<>();
+    Product product = new Product(
+      UUID.randomUUID(),
+      "A title",
+      "A description",
+      new Amount(10),
+      ProductCategory.housing,
+      LocalDateTime.now(),
+      SaleStatus.ongoing,
+      sellerId,
+      new ArrayList<>()
+    );
+
+    products.add(product);
+    productService.getSellerUsername(products);
+
+    verify(sellerRepository, times(1)).findSellerName(sellerId);
+  }
+
+  @Test
+  void givenEmptyProductList_whenGetSellerUsername_expectFindSellerNameIsNotCalled()
+    throws ItemNotFoundException {
+    final UUID sellerId = UUID.randomUUID();
+    List<Product> products = new ArrayList<>();
+
+    productService.getSellerUsername(products);
+
+    verify(sellerRepository, times(0)).findSellerName(sellerId);
+  }
 }

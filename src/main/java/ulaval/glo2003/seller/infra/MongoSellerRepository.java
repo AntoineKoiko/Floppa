@@ -10,7 +10,6 @@ import java.util.UUID;
 import java.util.stream.Collectors;
 import ulaval.glo2003.app.exceptions.ItemNotFoundException;
 import ulaval.glo2003.database.DatabaseClient;
-import ulaval.glo2003.product.infra.ProductEntity;
 import ulaval.glo2003.seller.domain.Seller;
 import ulaval.glo2003.seller.domain.SellerRepository;
 
@@ -62,6 +61,21 @@ public class MongoSellerRepository implements SellerRepository {
       Seller foundSeller = entityMapper.toSeller(foundSellerEntity);
 
       return foundSeller;
+    } catch (Exception e) {
+      throw new ItemNotFoundException("Unknown seller");
+    }
+  }
+
+  @Override
+  public String findSellerName(UUID id) throws ItemNotFoundException {
+    try {
+      SellerEntity foundSellerEntity = datastore
+        .find(SellerEntity.class)
+        .filter(Filters.eq("id", id.toString()))
+        .iterator()
+        .next();
+
+      return foundSellerEntity.getName();
     } catch (Exception e) {
       throw new ItemNotFoundException("Unknown seller");
     }

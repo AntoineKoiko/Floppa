@@ -1,5 +1,7 @@
 package ulaval.glo2003.product.api;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 import ulaval.glo2003.app.exceptions.InvalidParameterException;
@@ -89,7 +91,7 @@ public class ProductAssembler {
     Optional<UUID> sellerIdUUID = Optional.empty();
 
     if (sellerId.isPresent()) {
-      if (FieldValidationUtil.validateUUID(sellerId.get()) == false) {
+      if (!FieldValidationUtil.validateUUID(sellerId.get())) {
         sellerIdUUID = Optional.of(UUID.randomUUID()); // TODO: handle uuid as string to handle this case
       } else {
         sellerIdUUID = Optional.of(UUID.fromString(sellerId.get()));
@@ -115,5 +117,38 @@ public class ProductAssembler {
     FieldValidationUtil.validateNotNull(sellerId, "sellerId");
 
     return new SellProductDto(sellProductRequest.username, productId, sellerId);
+  }
+
+  public List<OfferHistoryDto> productToOfferHistoryDto(
+    List<Product> products,
+    List<String> sellersUsernames,
+    String buyerUserName
+  ) {
+    List<OfferHistoryDto> offerHistory = new ArrayList<>();
+
+    for (int i = 0; i < products.size(); i++) {
+      Product product = products.get(i);
+      String productSellerUsername = sellersUsernames.get(i);
+      Offer buyerOffer = product
+        .getOffers()
+        .stream()
+        .filter(o -> o.getBuyerUserName().equals(buyerUserName))
+        .findFirst()
+        .orElseThrow(() ->
+          new RuntimeException("Product list does not match sellerUsernames list")
+        );
+
+      offerHistory.add(
+        new OfferHistoryDto(
+          product.getTitle(),
+          productSellerUsername,
+          buyerOffer.getAmount().getValue(),
+          buyerOffer.getCreatedAt().toString(),
+          buyerOffer.getSelectedStatus().toString()
+        )
+      );
+    }
+
+    return offerHistory;
   }
 }

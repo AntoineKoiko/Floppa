@@ -103,7 +103,7 @@ public class ProductResource {
   public Response getProduct(@PathParam("productId") String productId)
     throws ItemNotFoundException {
     if (!FieldValidationUtil.validateUUID(productId)) {
-      throw new ItemNotFoundException("Unknow product");
+      throw new ItemNotFoundException("Unknown product");
     }
     GetProductResponseDto productResponse = productService.fetchProduct(
       UUID.fromString(productId)
@@ -121,10 +121,10 @@ public class ProductResource {
     @HeaderParam("X-Seller-Id") String xSellerId
   ) throws NotPermittedException, ItemNotFoundException, MissingParameterException {
     if (!FieldValidationUtil.validateUUID(pathProductId)) {
-      throw new ItemNotFoundException("Unknow product");
+      throw new ItemNotFoundException("Unknown product");
     }
     if (!FieldValidationUtil.validateUUID(xSellerId)) {
-      throw new ItemNotFoundException("Unknow seller");
+      throw new ItemNotFoundException("Unknown seller");
     }
     UUID sellerId = UUID.fromString(xSellerId);
     UUID productId = UUID.fromString(pathProductId);
@@ -136,5 +136,24 @@ public class ProductResource {
     productService.sellProduct(sellProductDto);
 
     return Response.status(Response.Status.OK).build();
+  }
+
+  @GET
+  @Produces(MediaType.APPLICATION_JSON)
+  @Path("buyers/{username}")
+  public Response getBuyerHistory(@PathParam("username") String username)
+    throws ItemNotFoundException {
+    List<Product> foundProducts = productService.getBuyerProductsBids(username);
+    List<String> sellersUsernames = productService.getSellerUsername(foundProducts);
+    List<OfferHistoryDto> buyerOffersHistory = productAssembler.productToOfferHistoryDto(
+      foundProducts,
+      sellersUsernames,
+      username
+    );
+    BuyerOfferHistoryResponse buyerOfferHistory = new BuyerOfferHistoryResponse(
+      buyerOffersHistory
+    );
+
+    return Response.status(Response.Status.OK).entity(buyerOfferHistory).build();
   }
 }

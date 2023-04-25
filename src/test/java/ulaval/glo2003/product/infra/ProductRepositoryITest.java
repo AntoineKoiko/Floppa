@@ -19,6 +19,7 @@ import ulaval.glo2003.product.domain.*;
 
 public abstract class ProductRepositoryITest {
 
+  private String BUYER_USERNAME = "Joe";
   protected ProductRepository productRepository;
 
   protected abstract ProductRepository createRepository();
@@ -42,7 +43,7 @@ public abstract class ProductRepositoryITest {
         "Message",
         new Amount(11),
         id,
-        "Joe",
+        BUYER_USERNAME,
         SelectedStatus.notselected,
         LocalDateTime.now().minusDays(1)
       )
@@ -327,5 +328,16 @@ public abstract class ProductRepositoryITest {
     List<Product> actualProducts = productRepository.findWithFilters(filter);
 
     assertFalse(actualProducts.contains(product));
+  }
+
+  @Test
+  void givenExistingBuyer_whenFindByBuyer_thenReturnsProducts() {
+    Product product = createProduct();
+
+    productRepository.save(product);
+
+    List<Product> actualProducts = productRepository.findByBuyer(BUYER_USERNAME);
+
+    assertTrue(actualProducts.contains(product));
   }
 }

@@ -113,6 +113,17 @@ public class MongoProductRepository implements ProductRepository {
   }
 
   @Override
+  public List<Product> findByBuyer(String username) {
+    List<ProductEntity> foundProducts = datastore
+      .find(ProductEntity.class)
+      .filter(Filters.eq("offers.buyerUserName", username))
+      .stream()
+      .collect(Collectors.toList());
+
+    return entityMapper.toProducts(foundProducts);
+  }
+
+  @Override
   public void deleteAll() {
     datastore.find(ProductEntity.class).delete(new DeleteOptions().multi(true));
   }
