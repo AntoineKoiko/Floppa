@@ -6,8 +6,8 @@
 Les projets open source en tant qu'entreprise ont plusieurs avantages tels que la collaboration, la transparence et la confiance ainsi que l'adoption et la réutilisation du code.
 
 Premièrement, dans un projet open source, la collaboration peut se faire avec des personnes du monde entier qui ont tous des expertises et des perspectives variées.
-Plus la communauté est grande et variée, plus cela enrichi le projet. 
-Les contributions des collaborateurs aident à améliorer le code en identifiant des erreurs et des bogues et en proposant des améliorations tout en stimulant l'innovation du projet.
+Plus la communauté est grande et variée, plus cela enrichi le projet.
+La participation de contributeurs (externe ou bénévole) aident à améliorer le code en identifiant des erreurs et des bogues et en proposant des améliorations tout en stimulant l'innovation du projet.
 
 Deuxièmement, un projet open source permet d'avoir de la transparence puisque le code est accessible à tous. 
 Cela augmente la confiance des utilisateurs envers la qualité du code puisque tout le monde peut aider à identifier et à résoudre rapidement des problèmes et envers l'entreprise.
