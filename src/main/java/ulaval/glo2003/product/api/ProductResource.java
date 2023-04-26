@@ -3,7 +3,6 @@ package ulaval.glo2003.product.api;
 import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
-import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 import ulaval.glo2003.app.exceptions.InvalidParameterException;
@@ -136,24 +135,5 @@ public class ProductResource {
     productService.sellProduct(sellProductDto);
 
     return Response.status(Response.Status.OK).build();
-  }
-
-  @GET
-  @Produces(MediaType.APPLICATION_JSON)
-  @Path("buyers/{username}")
-  public Response getBuyerHistory(@PathParam("username") String username)
-    throws ItemNotFoundException {
-    List<Product> foundProducts = productService.getBuyerProductsBids(username);
-    List<String> sellersUsernames = productService.getSellerUsername(foundProducts);
-    List<OfferHistoryDto> buyerOffersHistory = productAssembler.productToOfferHistoryDto(
-      foundProducts,
-      sellersUsernames,
-      username
-    );
-    BuyerOfferHistoryResponse buyerOfferHistory = new BuyerOfferHistoryResponse(
-      buyerOffersHistory
-    );
-
-    return Response.status(Response.Status.OK).entity(buyerOfferHistory).build();
   }
 }

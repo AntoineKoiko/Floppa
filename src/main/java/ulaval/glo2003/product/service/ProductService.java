@@ -128,11 +128,11 @@ public class ProductService {
     productRepository.save(productToSell);
   }
 
-  public List<Product> getBuyerProductsBids(String username) {
+  public List<Product> getProductsByBuyer(String username) throws ItemNotFoundException {
     return productRepository.findByBuyer(username);
   }
 
-  public List<String> getSellerUsername(List<Product> products)
+  public List<String> getSellersUsernames(List<Product> products)
     throws ItemNotFoundException {
     List<String> sellerUserNames = new ArrayList<>();
     for (Product product : products) {

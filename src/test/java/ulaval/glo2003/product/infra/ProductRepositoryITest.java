@@ -331,7 +331,8 @@ public abstract class ProductRepositoryITest {
   }
 
   @Test
-  void givenExistingBuyer_whenFindByBuyer_thenReturnsProducts() {
+  void givenExistingBuyer_whenFindByBuyer_thenReturnsProducts()
+    throws ItemNotFoundException {
     Product product = createProduct();
 
     productRepository.save(product);
@@ -339,5 +340,16 @@ public abstract class ProductRepositoryITest {
     List<Product> actualProducts = productRepository.findByBuyer(BUYER_USERNAME);
 
     assertTrue(actualProducts.contains(product));
+  }
+
+  @Test
+  void givenNonExistingBuyer_whenFindByBuyer_expectThrowsItemNotFoundException() {
+    Product product = createProduct();
+
+    productRepository.save(product);
+
+    Executable fetchByBuyer = () -> productRepository.findByBuyer("SomeRandomName");
+
+    assertThrows(ItemNotFoundException.class, fetchByBuyer);
   }
 }

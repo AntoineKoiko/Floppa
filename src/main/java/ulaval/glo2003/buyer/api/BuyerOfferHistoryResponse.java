@@ -1,7 +1,7 @@
-package ulaval.glo2003.product.api;
+package ulaval.glo2003.buyer.api;
 
 import java.util.List;
-import ulaval.glo2003.product.domain.OfferHistoryDto;
+import ulaval.glo2003.buyer.domain.OfferHistoryDto;
 
 public class BuyerOfferHistoryResponse {
 

@@ -15,7 +15,7 @@ public interface ProductRepository {
 
   List<Product> findWithFilters(SearchProductFilterDto filters);
 
-  List<Product> findByBuyer(String username);
+  List<Product> findByBuyer(String username) throws ItemNotFoundException;
 
   void deleteAll();
 }

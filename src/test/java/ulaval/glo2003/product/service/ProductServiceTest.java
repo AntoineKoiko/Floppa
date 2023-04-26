@@ -9,8 +9,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
-import org.checkerframework.checker.units.qual.A;
-import org.junit.Before;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -333,9 +331,9 @@ class ProductServiceTest {
   }
 
   @Test
-  void whenGetBuyerProductsBids_expectFindByBuyerIsCalled() {
+  void whenGetBuyerProductsBids_expectFindByBuyerIsCalled() throws ItemNotFoundException {
     final String buyerUsername = "Joe";
-    productService.getBuyerProductsBids(buyerUsername);
+    productService.getProductsByBuyer(buyerUsername);
 
     verify(productRepository, times(1)).findByBuyer(buyerUsername);
   }
@@ -358,7 +356,7 @@ class ProductServiceTest {
     );
 
     products.add(product);
-    productService.getSellerUsername(products);
+    productService.getSellersUsernames(products);
 
     verify(sellerRepository, times(1)).findSellerName(sellerId);
   }
@@ -369,7 +367,7 @@ class ProductServiceTest {
     final UUID sellerId = UUID.randomUUID();
     List<Product> products = new ArrayList<>();
 
-    productService.getSellerUsername(products);
+    productService.getSellersUsernames(products);
 
     verify(sellerRepository, times(0)).findSellerName(sellerId);
   }

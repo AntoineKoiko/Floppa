@@ -1,6 +1,4 @@
-package ulaval.glo2003.product.domain;
-
-import java.time.LocalDateTime;
+package ulaval.glo2003.buyer.domain;
 
 public class OfferHistoryDto {
 

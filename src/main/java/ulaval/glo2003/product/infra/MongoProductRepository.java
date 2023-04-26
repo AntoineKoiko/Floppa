@@ -113,12 +113,16 @@ public class MongoProductRepository implements ProductRepository {
   }
 
   @Override
-  public List<Product> findByBuyer(String username) {
+  public List<Product> findByBuyer(String username) throws ItemNotFoundException {
     List<ProductEntity> foundProducts = datastore
       .find(ProductEntity.class)
       .filter(Filters.eq("offers.buyerUserName", username))
       .stream()
       .collect(Collectors.toList());
+
+    if (foundProducts.isEmpty()) {
+      throw new ItemNotFoundException("Buyer does not exists");
+    }
 
     return entityMapper.toProducts(foundProducts);
   }

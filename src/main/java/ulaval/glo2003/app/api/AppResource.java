@@ -29,7 +29,7 @@ public class AppResource {
     HealthResponse response = new HealthResponse(true, dbIsConnected);
 
     return dbIsConnected
-      ? Response.status(200).type(MediaType.APPLICATION_JSON).entity(response).build()
-      : Response.serverError().type(MediaType.APPLICATION_JSON).entity(response).build();
+      ? Response.status(200).entity(response).build()
+      : Response.serverError().entity(response).build();
   }
 }

@@ -7,6 +7,7 @@ import java.util.UUID;
 import ulaval.glo2003.app.exceptions.InvalidParameterException;
 import ulaval.glo2003.app.exceptions.ItemNotFoundException;
 import ulaval.glo2003.app.exceptions.MissingParameterException;
+import ulaval.glo2003.buyer.domain.OfferHistoryDto;
 import ulaval.glo2003.common.Amount;
 import ulaval.glo2003.common.FieldValidationUtil;
 import ulaval.glo2003.product.domain.*;
@@ -21,7 +22,7 @@ public class ProductAssembler {
       throw new MissingParameterException("Parameter X-Seller-Id is null");
     }
 
-    if (FieldValidationUtil.validateUUID(sellerId) == false) {
+    if (!FieldValidationUtil.validateUUID(sellerId)) {
       throw new ItemNotFoundException("Seller not found");
     }
 
