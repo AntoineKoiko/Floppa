@@ -3,7 +3,6 @@ package ulaval.glo2003.product.api;
 import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
-import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 import ulaval.glo2003.app.exceptions.InvalidParameterException;
@@ -103,7 +102,7 @@ public class ProductResource {
   public Response getProduct(@PathParam("productId") String productId)
     throws ItemNotFoundException {
     if (!FieldValidationUtil.validateUUID(productId)) {
-      throw new ItemNotFoundException("Unknow product");
+      throw new ItemNotFoundException("Unknown product");
     }
     GetProductResponseDto productResponse = productService.fetchProduct(
       UUID.fromString(productId)
@@ -121,10 +120,10 @@ public class ProductResource {
     @HeaderParam("X-Seller-Id") String xSellerId
   ) throws NotPermittedException, ItemNotFoundException, MissingParameterException {
     if (!FieldValidationUtil.validateUUID(pathProductId)) {
-      throw new ItemNotFoundException("Unknow product");
+      throw new ItemNotFoundException("Unknown product");
     }
     if (!FieldValidationUtil.validateUUID(xSellerId)) {
-      throw new ItemNotFoundException("Unknow seller");
+      throw new ItemNotFoundException("Unknown seller");
     }
     UUID sellerId = UUID.fromString(xSellerId);
     UUID productId = UUID.fromString(pathProductId);

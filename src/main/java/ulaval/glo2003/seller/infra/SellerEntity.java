@@ -2,7 +2,6 @@ package ulaval.glo2003.seller.infra;
 
 import dev.morphia.annotations.Entity;
 import dev.morphia.annotations.Id;
-import org.bson.types.ObjectId;
 
 @Entity("Sellers")
 public class SellerEntity {

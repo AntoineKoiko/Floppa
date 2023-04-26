@@ -224,7 +224,7 @@
                 		<artifactId>prettier-maven-plugin</artifactId>
                 		<version>0.19</version>
                         <configuration>
-                            <skip>true</skip>>
+                            <skip>true</skip>
                         </configuration>
                 	</plugin>
                 </plugins>

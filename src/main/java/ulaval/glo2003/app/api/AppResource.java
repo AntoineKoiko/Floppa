@@ -3,6 +3,7 @@ package ulaval.glo2003.app.api;
 import com.mongodb.client.MongoClient;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.Path;
+import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 import ulaval.glo2003.Main;
@@ -12,30 +13,23 @@ import ulaval.glo2003.database.DatabaseClient;
 public class AppResource {
 
   @GET
+  @Produces(MediaType.APPLICATION_JSON)
   @Path("/health")
   public Response getApiStatus() {
-    boolean dbIsConnected = true;
+    boolean dbIsConnected;
+
     try {
       MongoClient client = DatabaseClient.getMongoClient();
       client.listDatabaseNames().first();
+      dbIsConnected = true;
     } catch (Exception e) {
       dbIsConnected = false;
     }
 
     HealthResponse response = new HealthResponse(true, dbIsConnected);
 
-    if (dbIsConnected) {
-      return Response
-        .status(200)
-        .type(MediaType.APPLICATION_JSON)
-        .entity(response)
-        .build();
-    } else {
-      return Response
-        .serverError()
-        .type(MediaType.APPLICATION_JSON)
-        .entity(response)
-        .build();
-    }
+    return dbIsConnected
+      ? Response.status(200).entity(response).build()
+      : Response.serverError().entity(response).build();
   }
 }
