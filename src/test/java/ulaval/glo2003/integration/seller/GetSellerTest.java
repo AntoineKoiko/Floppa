@@ -32,7 +32,7 @@ public class GetSellerTest extends IApiTest {
 
   private String getSellerIdWithProduct() {
     String sellerId = getValidSellerId();
-    CreateProductRequest request = ProductFixture.createValidRequest();
+    CreateProductRequest request = ProductFixture.createProductValidRequest();
     target("/products")
       .request()
       .header("X-Seller-Id", sellerId)
@@ -78,7 +78,7 @@ public class GetSellerTest extends IApiTest {
   public void givenValidSellerIdWithProductReturnSeller() {
     String sellerId = getSellerIdWithProduct();
     CreateSellerRequest request = SellerFixture.createValidRequest();
-    CreateProductRequest productRequest = ProductFixture.createValidRequest();
+    CreateProductRequest productRequest = ProductFixture.createProductValidRequest();
 
     Response response = getSeller(sellerId);
 
