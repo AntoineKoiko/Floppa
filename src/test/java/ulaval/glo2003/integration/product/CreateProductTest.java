@@ -38,7 +38,7 @@ public class CreateProductTest extends IApiTest {
 
   @Test
   public void givenValidPostRequestReturnValidResponse() {
-    CreateProductRequest request = ProductFixture.createValidRequest();
+    CreateProductRequest request = ProductFixture.createProductValidRequest();
     String sellerId = getValidSellerId();
 
     Response response = createProduct(request, sellerId);
@@ -49,7 +49,7 @@ public class CreateProductTest extends IApiTest {
 
   @Test
   public void givenPostRequestMissingTitleReturnBadRequestMissingParameter() {
-    CreateProductRequest request = ProductFixture.createValidRequest();
+    CreateProductRequest request = ProductFixture.createProductValidRequest();
     request.title = null;
     String sellerId = getValidSellerId();
 
@@ -65,7 +65,7 @@ public class CreateProductTest extends IApiTest {
 
   @Test
   public void givenPostRequestWithEmptyTitleReturnBadRequestInvalidParameter() {
-    CreateProductRequest request = ProductFixture.createValidRequest();
+    CreateProductRequest request = ProductFixture.createProductValidRequest();
     request.title = "";
     String sellerId = getValidSellerId();
 
@@ -80,7 +80,7 @@ public class CreateProductTest extends IApiTest {
 
   @Test
   public void givenPostRequestWithInvalidPriceReturnBadRequestInvalidParameter() {
-    CreateProductRequest request = ProductFixture.createValidRequest();
+    CreateProductRequest request = ProductFixture.createProductValidRequest();
     request.suggestedPrice = -1;
     String sellerId = getValidSellerId();
 
@@ -95,7 +95,7 @@ public class CreateProductTest extends IApiTest {
 
   @Test
   public void givenPostRequestWithUnknownSellerIdReturnBadRequestItemNotFound() {
-    CreateProductRequest request = ProductFixture.createValidRequest();
+    CreateProductRequest request = ProductFixture.createProductValidRequest();
     String sellerId = UUID.randomUUID().toString();
 
     Response response = createProduct(request, sellerId);
