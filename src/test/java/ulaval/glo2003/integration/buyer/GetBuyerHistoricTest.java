@@ -1,4 +1,4 @@
-package ulaval.glo2003.integration.bueyer;
+package ulaval.glo2003.integration.buyer;
 
 import static com.google.common.truth.Truth.assertThat;
 
@@ -9,7 +9,7 @@ import java.net.URI;
 import org.junit.jupiter.api.Test;
 import ulaval.glo2003.integration.ErrorResponse;
 import ulaval.glo2003.integration.IApiTest;
-import ulaval.glo2003.integration.bueyer.response.OffersHistoricResponse;
+import ulaval.glo2003.integration.buyer.response.OffersHistoricResponse;
 import ulaval.glo2003.integration.product.ProductFixture;
 import ulaval.glo2003.integration.product.request.CreateProductRequest;
 import ulaval.glo2003.integration.seller.SellerFixture;

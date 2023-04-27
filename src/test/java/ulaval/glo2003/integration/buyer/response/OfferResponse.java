@@ -1,4 +1,4 @@
-package ulaval.glo2003.integration.bueyer.response;
+package ulaval.glo2003.integration.buyer.response;
 
 public class OfferResponse {
 
