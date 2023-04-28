@@ -36,7 +36,7 @@ jobs:
           key: ${{ runner.os }}-m2-${{ hashFiles('**/pom.xml') }}
           restore-keys: ${{ runner.os }}-m2
       - name: Build and analyze
-        run:  mvn -P coverage -B verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -Dsonar.projectKey=Floppa-Equipe20_Floppa -Dsonar.host.url=https://sonarcloud.io -Dsonar.login=ef8d160cc4ba28d75add01c718c304bc3807009d
+        run:  mvn -P coverage -B verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar   -Dsonar.python.coverage.reportPaths =/home/runner/work/Floppa/Floppa/target/site/jacoco/jacoco.xml -Dsonar.projectKey=Floppa-Equipe20_Floppa -Dsonar.host.url=https://sonarcloud.io -Dsonar.login=ef8d160cc4ba28d75add01c718c304bc3807009d
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}  # Needed to get PR information, if any
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
