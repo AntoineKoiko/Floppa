@@ -1,5 +1,6 @@
 package ulaval.glo2003.product.service;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 import ulaval.glo2003.app.exceptions.InvalidParameterException;
@@ -125,5 +126,20 @@ public class ProductService {
     productToSell.sellToBuyer(sellProductDto.username);
 
     productRepository.save(productToSell);
+  }
+
+  public List<Product> getProductsByBuyer(String username) throws ItemNotFoundException {
+    return productRepository.findByBuyer(username);
+  }
+
+  public List<String> getSellersUsernames(List<Product> products)
+    throws ItemNotFoundException {
+    List<String> sellerUserNames = new ArrayList<>();
+    for (Product product : products) {
+      String username = sellerRepository.findSellerName(product.getSellerId());
+      sellerUserNames.add(username);
+    }
+
+    return sellerUserNames;
   }
 }

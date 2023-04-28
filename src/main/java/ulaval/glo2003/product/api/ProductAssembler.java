@@ -1,10 +1,13 @@
 package ulaval.glo2003.product.api;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 import ulaval.glo2003.app.exceptions.InvalidParameterException;
 import ulaval.glo2003.app.exceptions.ItemNotFoundException;
 import ulaval.glo2003.app.exceptions.MissingParameterException;
+import ulaval.glo2003.buyer.domain.OfferHistoryDto;
 import ulaval.glo2003.common.Amount;
 import ulaval.glo2003.common.FieldValidationUtil;
 import ulaval.glo2003.product.domain.*;
@@ -19,7 +22,7 @@ public class ProductAssembler {
       throw new MissingParameterException("Parameter X-Seller-Id is null");
     }
 
-    if (FieldValidationUtil.validateUUID(sellerId) == false) {
+    if (!FieldValidationUtil.validateUUID(sellerId)) {
       throw new ItemNotFoundException("Seller not found");
     }
 
@@ -89,7 +92,7 @@ public class ProductAssembler {
     Optional<UUID> sellerIdUUID = Optional.empty();
 
     if (sellerId.isPresent()) {
-      if (FieldValidationUtil.validateUUID(sellerId.get()) == false) {
+      if (!FieldValidationUtil.validateUUID(sellerId.get())) {
         sellerIdUUID = Optional.of(UUID.randomUUID()); // TODO: handle uuid as string to handle this case
       } else {
         sellerIdUUID = Optional.of(UUID.fromString(sellerId.get()));
@@ -115,5 +118,38 @@ public class ProductAssembler {
     FieldValidationUtil.validateNotNull(sellerId, "sellerId");
 
     return new SellProductDto(sellProductRequest.username, productId, sellerId);
+  }
+
+  public List<OfferHistoryDto> productToOfferHistoryDto(
+    List<Product> products,
+    List<String> sellersUsernames,
+    String buyerUserName
+  ) {
+    List<OfferHistoryDto> offerHistory = new ArrayList<>();
+
+    for (int i = 0; i < products.size(); i++) {
+      Product product = products.get(i);
+      String productSellerUsername = sellersUsernames.get(i);
+      Offer buyerOffer = product
+        .getOffers()
+        .stream()
+        .filter(o -> o.getBuyerUserName().equals(buyerUserName))
+        .findFirst()
+        .orElseThrow(() ->
+          new RuntimeException("Product list does not match sellerUsernames list")
+        );
+
+      offerHistory.add(
+        new OfferHistoryDto(
+          product.getTitle(),
+          productSellerUsername,
+          buyerOffer.getAmount().getValue(),
+          buyerOffer.getCreatedAt().toString(),
+          buyerOffer.getSelectedStatus().toString()
+        )
+      );
+    }
+
+    return offerHistory;
   }
 }

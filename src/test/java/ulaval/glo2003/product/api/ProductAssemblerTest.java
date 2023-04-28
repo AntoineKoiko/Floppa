@@ -1,7 +1,11 @@
 package ulaval.glo2003.product.api;
 
+import static com.google.common.truth.Truth.assertThat;
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 import org.junit.jupiter.api.BeforeEach;
@@ -9,6 +13,7 @@ import org.junit.jupiter.api.Test;
 import ulaval.glo2003.app.exceptions.InvalidParameterException;
 import ulaval.glo2003.app.exceptions.ItemNotFoundException;
 import ulaval.glo2003.app.exceptions.MissingParameterException;
+import ulaval.glo2003.buyer.domain.OfferHistoryDto;
 import ulaval.glo2003.common.Amount;
 import ulaval.glo2003.product.domain.*;
 
@@ -16,11 +21,13 @@ class ProductAssemblerTest {
 
   private ProductAssembler productAssembler;
   private ProductRequest productRequest;
+  private ProductFactory productFactory;
   private UUID sellerId;
 
   @BeforeEach
   void setUp() {
     productRequest = new ProductRequest();
+    productFactory = new ProductFactory();
 
     productAssembler = new ProductAssembler();
     sellerId = UUID.randomUUID();
@@ -296,5 +303,51 @@ class ProductAssemblerTest {
       () ->
         productAssembler.sellProductRequestToDto(sellProductRequest, productId, sellerId)
     );
+  }
+
+  @Test
+  void givenValidInformation_productToOfferHistoryDto_expectOfferHistoryDtos() {
+    String aSellerName = "Joe";
+    String aBuyerUserName = "Jesus";
+    List<Product> products = new ArrayList<>();
+    List<String> sellersUsernames = new ArrayList<>();
+
+    Product aProduct = productFactory.createProduct(
+      new ProductDto(
+        "A title",
+        "A description",
+        new Amount(10),
+        ProductCategory.other,
+        sellerId
+      )
+    );
+
+    Offer anOffer = new Offer(
+      "A message",
+      new Amount(15),
+      aProduct.getId(),
+      aBuyerUserName,
+      SelectedStatus.notselected,
+      LocalDateTime.now()
+    );
+
+    aProduct.addOffer(anOffer);
+    products.add(aProduct);
+    sellersUsernames.add(aSellerName);
+
+    List<OfferHistoryDto> offerHistory = productAssembler.productToOfferHistoryDto(
+      products,
+      sellersUsernames,
+      aBuyerUserName
+    );
+
+    OfferHistoryDto firstOffer = offerHistory.get(0);
+
+    assertThat(firstOffer.sellerName).isEqualTo(aSellerName);
+    assertThat(firstOffer.offeredPrice).isEqualTo(anOffer.getAmount().getValue());
+    assertThat(firstOffer.productName).isEqualTo(aProduct.getTitle());
+    assertThat(firstOffer.selectedStatus)
+      .isEqualTo(anOffer.getSelectedStatus().toString());
+    assertThat(firstOffer.createdAt).isEqualTo(anOffer.getCreatedAt().toString());
   }
 }

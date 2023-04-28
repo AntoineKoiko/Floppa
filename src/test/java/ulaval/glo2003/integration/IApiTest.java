@@ -1,14 +1,13 @@
 package ulaval.glo2003.integration;
 
 import jakarta.ws.rs.core.Application;
-import org.glassfish.jersey.client.ClientConfig;
-import org.glassfish.jersey.jackson.JacksonFeature;
 import org.glassfish.jersey.server.ResourceConfig;
 import org.glassfish.jersey.test.JerseyTest;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import ulaval.glo2003.app.exceptions.*;
+import ulaval.glo2003.buyer.api.BuyerResource;
 import ulaval.glo2003.product.api.OfferAssembler;
 import ulaval.glo2003.product.api.ProductAssembler;
 import ulaval.glo2003.product.api.ProductResource;
@@ -84,8 +83,16 @@ public class IApiTest extends JerseyTest {
       productService
     );
 
-    ResourceConfig resourceConfig = new ResourceConfig().register(sellerResource);
+    BuyerResource buyerResource = new BuyerResource(
+      new ProductAssembler(),
+      productService
+    );
+
+    ResourceConfig resourceConfig = new ResourceConfig();
+
+    resourceConfig.register(sellerResource);
     resourceConfig.register(productResource);
+    resourceConfig.register(buyerResource);
 
     resourceConfig.register(new GlobalExceptionMapper());
     resourceConfig.register(new InvalidRouteExceptionMapper());
