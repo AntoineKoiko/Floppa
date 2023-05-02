@@ -1,5 +1,32 @@
 # TP4
 
+## Rétrospective finale
+
+#### Décrivez 2 problématiques que possèdent votre processus et développez 2 plans distincts afin de les résoudres. Soyez constructifs dans vos critiques et évitez de mettre la faute sur une ou un groupe de personne en particulier.
+
+#### Décrivez la démarche que vous aviez entrepris afin d'intégrer de nouveaux outils technologiques.Quelles étaient les étapes du processus? Comment avez-vous réagis aux différents bogues? Exploriez-vous à l'aide de tests unitaires ou manuels? Qu'avez-vous appris suite à cette démarche?
+
+#### Quels sont les bons coups de votre équipe? De quelles parties êtes-vous fiers? Nommez-en 3.
+Il y a plusieurs aspects dont nous sommes fiers dans notre travail dont trois dont nous sommes particulièrement satisfaits.
+
+Premièrement, la réussite de la mise en place du déploiement continu avec Fly.io qui permet d'avoir une application déployée et accessible par des utilisateurs.
+
+Deuxièmement, on trouve que le processus s'est bien déroulé. 
+Nous avons une bonne organisation et nous avons bien séparé les tâches plus importantes en sous-tâches plus petits afin d'accomplir un travail efficace en équipe.
+
+Troisièmement, à l'exception d'un coéquipier, on est aussi fière du bon travail d'équipe surtout au niveau de la communication et de la collaboration.
+En effet, tout le monde était respectueux, présent et prêt à donner un coup de main si nécessaire.
+
+#### Quel conseil donneriez-vous aux prochains étudiants qui doivent faire ce projet?
+Un conseil pour les futurs étudiants serait de s'assurer que la réponse correspond bien au schéma attendu. 
+Comme on est évalué à l'aide de scripts, il faut s'assurer que la réponse corresponde au format attendu. En plus de cela, un autre conseil serait de profiter du fait que c'est un cours pour expérimenter de nouvelles techniques et méthode de travail.
+
+#### Quels apprentissages, trucs ou techniques appris dans ce projet croyez-vous pouvoir utiliser plus tard? Décrivez-en au moins 2. Cela peut être des apprentissages techniques, pratiques, sur le travail d'équipe ou encore par rapport au processus.
+Dans le cadre du projet, on a appris l'importance du code propre. 
+En effet, cela facilite la clarté, la lisibilité, la collaboration et la maintenance. 
+C'est un apprentissage qui est facilement transférable dans un futur projet ou travail.
+Les apprentissages concernant les tests "end-to-end" qui intègrent la base de données sont aussi une bonne pratique qui pourra être utilisé plus tard afin de produire du code robuste, fiable et de meilleure qualité.
+
 ## Stories
 
 ### Historique des offres
