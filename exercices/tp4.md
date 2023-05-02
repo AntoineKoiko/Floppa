@@ -5,7 +5,12 @@
 #### Décrivez 2 problématiques que possèdent votre processus et développez 2 plans distincts afin de les résoudres. Soyez constructifs dans vos critiques et évitez de mettre la faute sur une ou un groupe de personne en particulier.
 
 #### Décrivez la démarche que vous aviez entrepris afin d'intégrer de nouveaux outils technologiques.Quelles étaient les étapes du processus? Comment avez-vous réagis aux différents bogues? Exploriez-vous à l'aide de tests unitaires ou manuels? Qu'avez-vous appris suite à cette démarche?
+Nous sommes allées étape par étape. À chaque nouvel outil, nous avons lu la documentation, évalué la pertinence et déterminer comment implémenter l'outil. 
+Ensuite, nous avons fait l'implémentation des outils qui s'est passé en général avec peu ou pas de bogues. Afin de déterminer la cause de ses problèmes, nous avons utilisé autant des tests unitaires que des tests manuels. 
+À la suite de cette démarche, nous avons appris qu'il peut être difficile voit risquer d'intégrer de nouveaux outils dans du code existant. 
+C'est pourquoi, il est important de bien planifier l'intégration de nouveaux outils afin de minimiser les risques et de faire des tests rigoureux pour s'assurer de la qualité et de la fiabilité de notre logiciel.
 
+À la suite de cette démarche, j'ai appris l'importance de suivre une méthodologie structurée pour intégrer de nouveaux outils technologiques dans un projet. Cela m'a permis de minimiser les risques et de garantir le succès du projet. J'ai également compris l'importance de réaliser des tests rigoureux pour assurer la qualité et la fiabilité du système. Enfin, j'ai appris que la résolution rapide des bogues est essentielle pour éviter les retards dans l'avancement du projet.
 #### Quels sont les bons coups de votre équipe? De quelles parties êtes-vous fiers? Nommez-en 3.
 Il y a plusieurs aspects dont nous sommes fiers dans notre travail dont trois dont nous sommes particulièrement satisfaits.
 
@@ -47,19 +52,19 @@ En tant qu'acheteur, je peux obtenir l'historique de mes offres.
 
 Scénario:
 
-1. Lorsque l'utilisateur n'a crée aucune offre,
+1. Lorsque l'utilisateur n'a créé aucune offre,
    lors de la consultation de ses offres,
-   alors aucun acheteur n'est trovuée
+   alors aucun acheteur n'est trouvé
 
-2. Lorsque l'utilisateur a crée des offres,
+2. Lorsque l'utilisateur a créé des offres,
    lors de la consultation de ses offres,
-   alors les offres sont retrournées sous forme de liste
+   alors les offres sont retournées sous forme de liste
 
-3. Lorsque l'utilisateur a crée des offres,
+3. Lorsque l'utilisateur a créé des offres,
    lors de la consultation de ses offres,
-   alors l'historique retorunée contient des informations sur les offre, les produit et vendeur associées
+   alors l'historique retourné contient des informations sur les offres, les produits et les vendeurs associées
 
-4. Lorsque l'utilisateur a crée des offres qui ont été acceptés,
+4. Lorsque l'utilisateur a créé des offres qui ont été acceptés,
    lors de la consultation de ses offres,
    alors l'historique contient aussi les offres selectionnées
 
