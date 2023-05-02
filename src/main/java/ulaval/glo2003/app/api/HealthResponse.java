@@ -2,11 +2,11 @@ package ulaval.glo2003.app.api;
 
 public class HealthResponse {
 
-  public final boolean apiStatus;
-  public final boolean dbStatus;
+  public final boolean api;
+  public final boolean db;
 
-  public HealthResponse(boolean apiStatus, boolean dbStatus) {
-    this.apiStatus = apiStatus;
-    this.dbStatus = dbStatus;
+  public HealthResponse(boolean api, boolean db) {
+    this.api = api;
+    this.db = db;
   }
 }
