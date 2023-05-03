@@ -86,7 +86,7 @@ public class ProductRepositoryInMemoryImpl implements ProductRepository {
   private List<Product> filterByTitle(List<Product> products, String title) {
     return products
       .stream()
-      .filter(product -> product.getTitle().contains(title))
+      .filter(product -> product.getTitle().toLowerCase().contains(title.toLowerCase()))
       .collect(Collectors.toList());
   }
 

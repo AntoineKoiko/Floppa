@@ -26,7 +26,9 @@ public final class DatabaseClient {
   }
 
   private static MongoClientSettings getConnectionSettings() {
-    String mongoUrl = System.getenv("FLOPPA_MONGO_CLUSTER_URL");
+    //String mongoUrl = System.getenv("FLOPPA_MONGO_CLUSTER_URL");
+    String mongoUrl =
+      "mongodb+srv://TeamFloppa:***REMOVED***@cluster.example.invalid/?retryWrites=true&w=majority";
     ServerApi serverApi = ServerApi.builder().version(ServerApiVersion.V1).build();
     MongoClientSettings settings = MongoClientSettings
       .builder()

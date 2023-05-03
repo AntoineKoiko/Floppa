@@ -77,6 +77,24 @@ public class ProductService {
     throws ItemNotFoundException, NotPermittedException, InvalidParameterException, MissingParameterException {
     Product product = productRepository.findById(createOfferDto.productId);
 
+    if (!product.isPriceAcceptable(createOfferDto.amount)) {
+      throw new InvalidParameterException(
+        String.format(
+          "The amount must be equal to or above %.2f$",
+          product.getSuggestedPrice().getValue()
+        )
+      );
+    }
+
+    if (createOfferDto.message.length() < OFFER_MIN_MSG_LENGTH) {
+      throw new InvalidParameterException(
+        String.format(
+          "Message length must be at least %d characters long",
+          OFFER_MIN_MSG_LENGTH
+        )
+      );
+    }
+
     if (product.isSold()) {
       throw new NotPermittedException(
         String.format("Impossible to make an offer on a sold product")
@@ -97,23 +115,6 @@ public class ProductService {
       );
     }
 
-    if (!product.isPriceAcceptable(createOfferDto.amount)) {
-      throw new InvalidParameterException(
-        String.format(
-          "The amount must be equal to or above %.2f$",
-          product.getSuggestedPrice().getValue()
-        )
-      );
-    }
-
-    if (createOfferDto.message.length() < OFFER_MIN_MSG_LENGTH) {
-      throw new InvalidParameterException(
-        String.format(
-          "Message length must be at least %d characters long",
-          OFFER_MIN_MSG_LENGTH
-        )
-      );
-    }
     Offer newOffer = offerFactory.CreateOffer(createOfferDto);
     product.addOffer(newOffer);
     productRepository.save(product);
