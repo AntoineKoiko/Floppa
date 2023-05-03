@@ -73,7 +73,14 @@ public class ProductRepositoryInMemoryImpl implements ProductRepository {
 
   @Override
   public List<Product> findByBuyer(String username) {
-    return null;
+    return products
+      .stream()
+      .filter(product -> hasOfferOfBuyer(product.getOffers(), username))
+      .collect(Collectors.toList());
+  }
+
+  private boolean hasOfferOfBuyer(List<Offer> offers, String username) {
+    return offers.stream().anyMatch(offer -> offer.getBuyerUserName().equals(username));
   }
 
   private List<Product> filterBySellerId(List<Product> products, UUID sellerId) {

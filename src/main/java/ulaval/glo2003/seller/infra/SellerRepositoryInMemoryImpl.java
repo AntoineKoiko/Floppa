@@ -36,8 +36,13 @@ public class SellerRepositoryInMemoryImpl implements SellerRepository {
   }
 
   @Override
-  public String findSellerName(UUID id) {
-    return null;
+  public String findSellerName(UUID id) throws ItemNotFoundException {
+    Seller foundSeller = sellers
+      .stream()
+      .filter(seller -> seller.getId().equals(id))
+      .findFirst()
+      .orElseThrow(() -> new ItemNotFoundException("Unknown seller"));
+    return foundSeller.getName();
   }
 
   @Override
