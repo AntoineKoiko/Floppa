@@ -16,6 +16,63 @@ En tant qu'acheteur, je peux obtenir l'historique de mes offres.
 
 - L'historique des offres inclut toutes les offres que l'acheteur a faites, y compris celles qui ont été sélectionnées et celle qui n'ont pas été sélectionnées.
 
+### Détails techniques
+
+#### Requête
+
+Route
+```agsl
+GET /buyers/{username}
+```
+
+#### Réponses
+
+Status
+
+`200 OK`
+
+Body
+```
+{
+   "offerHistory": [
+      {
+         "productName": String,
+         "sellerName": String,
+         "offeredPrice": Amount,
+         "createdAt": DateTime
+         "selectedStatus": SelectedStatus
+      },
+      ...
+   ]
+}
+```
+
+Example
+```json
+{
+	"offerHistory": [
+		{
+			"productName": "my product 3",
+			"sellerName": "toto",
+			"offeredPrice": 150.0,
+			"createdAt": "2023-04-25T16:24:45.245443",
+			"selectedStatus": "selected"
+		},
+		{
+			"productName": "my product 4",
+			"sellerName": "toto",
+			"offeredPrice": 150.0,
+			"createdAt": "2023-04-25T16:25:07.774715",
+			"selectedStatus": "notselected"
+		}
+	]
+}
+```
+
+#### Exceptions
+
+- `ITEM_NOT_FOUND` si l'acheteur associé à `username` n'existe pas.
+
 #### Plan de test
 
 Scénario:
