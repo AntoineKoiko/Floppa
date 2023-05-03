@@ -119,12 +119,17 @@ public class ProductResource {
     @PathParam("productId") String pathProductId,
     @HeaderParam("X-Seller-Id") String xSellerId
   ) throws NotPermittedException, ItemNotFoundException, MissingParameterException {
+    FieldValidationUtil.validateNotNull(pathProductId, "pathProductId");
+    FieldValidationUtil.validateNotNull(xSellerId, "X-Seller-Id");
+
     if (!FieldValidationUtil.validateUUID(pathProductId)) {
       throw new ItemNotFoundException("Unknown product");
     }
+
     if (!FieldValidationUtil.validateUUID(xSellerId)) {
       throw new ItemNotFoundException("Unknown seller");
     }
+
     UUID sellerId = UUID.fromString(xSellerId);
     UUID productId = UUID.fromString(pathProductId);
     SellProductDto sellProductDto = productAssembler.sellProductRequestToDto(

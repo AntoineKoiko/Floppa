@@ -1,11 +1,13 @@
 package ulaval.glo2003.seller.domain;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
 import java.time.LocalDateTime;
 import java.util.Optional;
 import ulaval.glo2003.common.Amount;
 import ulaval.glo2003.product.domain.ProductCategory;
 import ulaval.glo2003.product.domain.SaleStatus;
 
+@JsonInclude(JsonInclude.Include.NON_NULL)
 public class SellerProductDto {
 
   public final String id;
@@ -15,7 +17,7 @@ public class SellerProductDto {
   public final double suggestedPrice;
   public final ProductCategory category;
   public final SaleStatus saleStatus;
-  public final SelectedOfferDto selectedOfferDto;
+  public final SelectedOfferDto selectedOffer;
   public final SellerProductOffersDto offers;
 
   public SellerProductDto(
@@ -26,7 +28,7 @@ public class SellerProductDto {
     Amount suggestedPrice,
     ProductCategory category,
     SaleStatus saleStatus,
-    Optional<SelectedOfferDto> selectedOfferDto,
+    Optional<SelectedOfferDto> selectedOffer,
     SellerProductOffersDto offers
   ) {
     this.id = id;
@@ -38,10 +40,10 @@ public class SellerProductDto {
     this.saleStatus = saleStatus;
     this.offers = offers;
 
-    if (selectedOfferDto.isPresent()) {
-      this.selectedOfferDto = selectedOfferDto.get();
+    if (selectedOffer.isPresent()) {
+      this.selectedOffer = selectedOffer.get();
     } else {
-      this.selectedOfferDto = null;
+      this.selectedOffer = null;
     }
   }
 }

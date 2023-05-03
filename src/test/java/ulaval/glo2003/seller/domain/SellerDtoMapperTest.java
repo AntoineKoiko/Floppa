@@ -213,9 +213,9 @@ class SellerDtoMapperTest {
     assertThat(sellerProductDto.createdAt).isEqualTo(createdAt.toString());
     assertThat(sellerProductDto.suggestedPrice).isEqualTo(amount.getValue());
     assertThat(sellerProductDto.offers).isEqualTo(sellerProductOffersDto);
-    assertThat(sellerProductDto.selectedOfferDto.amount)
+    assertThat(sellerProductDto.selectedOffer.amount)
       .isEqualTo(selectedOfferDto.get().amount);
-    assertThat(sellerProductDto.selectedOfferDto.username)
+    assertThat(sellerProductDto.selectedOffer.username)
       .isEqualTo(selectedOfferDto.get().username);
   }
 }

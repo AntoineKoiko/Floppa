@@ -205,7 +205,6 @@ class ProductServiceTest {
     );
 
     when(productRepository.findById(productId)).thenReturn(productMock);
-    when(productMock.hasOfferWithUsername("buyerUserName")).thenReturn(false);
     when(productMock.isPriceAcceptable(amount)).thenReturn(true);
 
     assertThrows(
@@ -217,7 +216,7 @@ class ProductServiceTest {
   @Test
   void givenOfferAlreadyMadeByUserNameInCreateOfferDtoThrowNotPermittedException()
     throws ItemNotFoundException {
-    Amount amount = new Amount(33.33);
+    Amount amount = new Amount(2000);
     String username = "buyerUserName";
     String message =
       "Hodor!Hodor!Hodor!Hodor!Hodor!Hodor!Hodor!Hodor!Hodor!Hodor!Hodor!Hodor!Hodor!Hodor!Hodor!Hodor!Hodor!Hodor!Hodor!Hodor! ";
@@ -229,6 +228,7 @@ class ProductServiceTest {
     );
 
     when(productRepository.findById(productId)).thenReturn(productMock);
+    when(productMock.isPriceAcceptable(amount)).thenReturn(true);
     when(productMock.hasOfferWithUsername("buyerUserName")).thenReturn(true);
 
     assertThrows(
@@ -252,7 +252,6 @@ class ProductServiceTest {
     );
 
     when(productRepository.findById(productId)).thenReturn(productMock);
-    when(productMock.hasOfferWithUsername("buyerUserName")).thenReturn(false);
     when(productMock.isPriceAcceptable(amount)).thenReturn(false);
     when(productMock.getSuggestedPrice()).thenReturn(amount);
 
