@@ -1,5 +1,44 @@
 # TP4
 
+## Rétrospective finale
+
+#### Décrivez 2 problématiques que possèdent votre processus et développez 2 plans distincts afin de les résoudres. Soyez constructifs dans vos critiques et évitez de mettre la faute sur une ou un groupe de personne en particulier.
+Une problématique que nous avons identifiée dans notre processus est que nous ne faisons pas suffisamment de retours sur le code en équipe et ceci peut entrainer des difficultés dans la compréhension du fonctionnement du code et de son architecture. 
+Pour résoudre ce problème, on peut se prévoir des rencontres fréquentes dans lesquelles on en profite pour discuter de façon plus détaillée du fonctionnement du code qui a été réalisé en incluant des démonstrations au besoin. 
+Le but est d'aider chaque membre de l'équipe à mieux comprendre le code et l'architecture afin que chacun puisse contribuer au projet.
+
+La deuxième problématique que nous avons trouvée est que plus le projet avance, moins nous sommes assidus dans les revues de code. 
+Nous manquons un peu de constance. Pour résoudre ce problème, on peut d'abord commencer par établir des délais à respecter pour la revue de code. 
+Par la suite, on peut s'assurer que tous les membres de l'équipe s'impliquent dans le processus en assignant les revues à différents membres de l'équipe et en s'assurant que les objectifs sont clairs et précis.
+
+#### Décrivez la démarche que vous aviez entrepris afin d'intégrer de nouveaux outils technologiques.Quelles étaient les étapes du processus? Comment avez-vous réagis aux différents bogues? Exploriez-vous à l'aide de tests unitaires ou manuels? Qu'avez-vous appris suite à cette démarche?
+Pour notre démarche, nous y sommes allées étape par étape. À chaque nouvel outil, nous avons lu la documentation, évalué si c'était le bon outil pour nos besoins et déterminer comment implémenter cet outil. 
+Ensuite, nous avons fait l'implémentation des outils qui généralement s'est déroulé avec peu de bogues. Afin de déterminer la cause de ses bogues, nous avons utilisé autant des tests unitaires que des tests manuels. 
+À la suite de cette démarche, nous avons appris qu'il peut être difficile voir même risquer d'intégrer de nouveaux outils dans du code existant. 
+C'est pourquoi, il est important de bien planifier l'intégration de nouveaux outils afin de minimiser les risques et aussi de l'importance de faire des tests rigoureux pour s'assurer de la qualité et de la fiabilité de notre logiciel.
+
+#### Quels sont les bons coups de votre équipe? De quelles parties êtes-vous fiers? Nommez-en 3.
+Il y a plusieurs aspects dont nous sommes fiers dans notre travail dont trois dont nous sommes particulièrement satisfaits.
+
+Premièrement, la réussite de la mise en place du déploiement continu avec Fly.io qui permet d'avoir une application déployée et accessible par des utilisateurs.
+
+Deuxièmement, on trouve que le processus s'est bien déroulé et qu'on a une bonne organisation.
+De plus, on a bien séparé les tâches plus importantes en sous-tâches plus petites afin d'accomplir un travail efficace en équipe.
+
+Troisièmement, on est aussi fière du bon travail d'équipe surtout au niveau de la communication et de la collaboration.
+En effet, tout le monde était respectueux, présent et prêt à donner un coup de main si nécessaire.
+
+#### Quel conseil donneriez-vous aux prochains étudiants qui doivent faire ce projet?
+Un conseil pour les futurs étudiants serait de s'assurer que la réponse correspond bien au schéma attendu. 
+Comme on est évalué à l'aide de scripts, il faut s'assurer que la réponse corresponde au format attendu. 
+En plus de cela, un autre conseil serait de profiter du fait que c'est un cours pour expérimenter de nouvelles techniques et méthode de travail.
+
+#### Quels apprentissages, trucs ou techniques appris dans ce projet croyez-vous pouvoir utiliser plus tard? Décrivez-en au moins 2. Cela peut être des apprentissages techniques, pratiques, sur le travail d'équipe ou encore par rapport au processus.
+Dans le cadre du projet, on a appris l'importance du code propre. 
+En effet, cela facilite la clarté, la lisibilité, la collaboration et la maintenance. 
+C'est un apprentissage qui est facilement transférable dans un futur projet ou sur le marché du travail.
+Les tests "end-to-end" impliquant aussi l'intégration de la base de données sont aussi un bon apprentissage qui pourra être utilisé dans le futur afin de produire du code plus robuste, fiable et de meilleure qualité.
+
 ## Stories
 
 ### Historique des offres
@@ -20,19 +59,19 @@ En tant qu'acheteur, je peux obtenir l'historique de mes offres.
 
 Scénario:
 
-1. Lorsque l'utilisateur n'a crée aucune offre,
+1. Lorsque l'utilisateur n'a créé aucune offre,
    lors de la consultation de ses offres,
-   alors aucun acheteur n'est trovuée
+   alors aucun acheteur n'est trouvé
 
-2. Lorsque l'utilisateur a crée des offres,
+2. Lorsque l'utilisateur a créé des offres,
    lors de la consultation de ses offres,
-   alors les offres sont retrournées sous forme de liste
+   alors les offres sont retournées sous forme de liste
 
-3. Lorsque l'utilisateur a crée des offres,
+3. Lorsque l'utilisateur a créé des offres,
    lors de la consultation de ses offres,
-   alors l'historique retorunée contient des informations sur les offre, les produit et vendeur associées
+   alors l'historique retourné contient des informations sur les offres, les produits et les vendeurs associées
 
-4. Lorsque l'utilisateur a crée des offres qui ont été acceptés,
+4. Lorsque l'utilisateur a créé des offres qui ont été acceptés,
    lors de la consultation de ses offres,
    alors l'historique contient aussi les offres selectionnées
 
