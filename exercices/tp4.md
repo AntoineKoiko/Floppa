@@ -72,3 +72,29 @@ Il est important de bien choisir une licence qui répond au besoin du projet en 
 
 Une information surprenante est que l'open source n'implique pas nécessairement que tout le code est gratuit.
 En effet, certains projets open source offrent des fonctionnalités payantes ou des abonnements.
+
+## Publication
+
+### Choix de la licence
+
+Nous avons choisi la licence MIT pour notre projet.
+Les raisons sont les suivantes:
+- La licence MIT est une licence permissive qui permet aux utilisateurs de faire ce qu'ils veulent avec le code et Floppa est un projet que nous voulons ouvert à tous.
+- La licence MIT permet les usages privés ce qui correspond à la possibilté d'utiliser le projet Floppa dans un but éducatif
+- La licence MIT est cmopatible avec les autre licene utilisé dans le projet Floppa
+
+### Code of conduct
+
+Pour le "Code of Conduct", nous nous sommes inspirés du template de Contributor Convenant.
+source: https://www.contributor-covenant.org/version/2/0/code_of_conduct/
+Utiliser ce template est une bonne pratique car il est approuvé par GitHub et il est utilisé par plusieurs projets open source.
+Il suit ainsi les conventions d'écriture connues et habituelles dans le milieu de l'open source facilitant la compréhension des contributeurs.
+De plus, il couvre tous les aspects nécessaires pour un "Code of Conduct" tel que les comportements attendus, les comportements inacceptables, les conséquences des comportements inacceptables et les procédures de signalement.
+
+### Contributing
+
+Pour le "Contributing.md", nous nous sommes inspirés du template de GitHub.
+source: https://github.com/github/docs/blob/main/CONTRIBUTING.md
+Comme pour le code de conduite, utiliser un template est une bonne pratique car il est approuvé par GitHub et il est utilisé par plusieurs projets open source.
+Il suit ainsi les conventions d'écriture connues et habituelles dans le milieu de l'open source facilitant la compréhension des contributeurs.
+De plus il couvre tous les aspects nécessaire pour la contribution tel que les étapes à suivre pour contribuer, les règles de contribution, les informations sur le processus de contribution et les informations de contact.
