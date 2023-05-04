@@ -1,5 +1,10 @@
 # Floppa
 
+![badge](https://github.com/Floppa-Equipe20/Floppa/actions/workflows/main.yml/badge.svg)
+[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=Floppa-Equipe20_Floppa&metric=alert_status&token=99844e1ce168eee111f01d456d5a207edbd9f6d5)](https://sonarcloud.io/summary/new_code?id=Floppa-Equipe20_Floppa)
+[![Coverage](https://sonarcloud.io/api/project_badges/measure?project=Floppa-Equipe20_Floppa&metric=coverage&token=99844e1ce168eee111f01d456d5a207edbd9f6d5)](https://sonarcloud.io/summary/new_code?id=Floppa-Equipe20_Floppa) 
+![Licence](https://badgen.net/badge/license/MIT/green)
+
 ## Description
 
 Floppa is an application for selling products by auction presents in the form of an API written with JAVA and the jersey framework.
