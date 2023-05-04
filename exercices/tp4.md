@@ -137,3 +137,32 @@ source: https://github.com/github/docs/blob/main/CONTRIBUTING.md
 Comme pour le code de conduite, utiliser un template est une bonne pratique car il est approuvé par GitHub et il est utilisé par plusieurs projets open source.
 Il suit ainsi les conventions d'écriture connues et habituelles dans le milieu de l'open source facilitant la compréhension des contributeurs.
 De plus il couvre tous les aspects nécessaire pour la contribution tel que les étapes à suivre pour contribuer, les règles de contribution, les informations sur le processus de contribution et les informations de contact.
+
+
+## Planification Github
+
+### Github Project
+
+<img width="1780" alt="Capture d’écran, le 2023-05-03 à 22 37 51" src="https://user-images.githubusercontent.com/98790014/236100226-88a20f54-b8a3-405f-b386-104632f44a21.png">
+
+### Milestone
+
+<img width="1263" alt="Capture d’écran, le 2023-05-03 à 22 39 05" src="https://user-images.githubusercontent.com/98790014/236100196-82aae305-0e5b-43cf-a469-5f758e7e0c6f.png">
+
+### Issues
+
+<img width="1263" alt="Capture d’écran, le 2023-05-03 à 22 40 26" src="https://user-images.githubusercontent.com/98790014/236100159-9e6cad15-17aa-466e-bf35-5b1a97310dd6.png">
+<img width="1263" alt="Capture d’écran, le 2023-05-03 à 22 39 54" src="https://user-images.githubusercontent.com/98790014/236100176-51f87e6a-5c7d-4371-a36f-ad66833d6f0c.png">
+<img width="1263" alt="Capture d’écran, le 2023-05-03 à 22 50 14" src="https://user-images.githubusercontent.com/98790014/236101141-7830772a-54e7-4870-bf6a-2671d542dc5a.png">
+
+
+### Pull requests
+
+<img width="1263" alt="Capture d’écran, le 2023-05-03 à 22 42 40" src="https://user-images.githubusercontent.com/98790014/236100118-aac8d140-d36e-409b-9ff2-e26114d67bac.png">
+<img width="1263" alt="Capture d’écran, le 2023-05-03 à 22 42 08" src="https://user-images.githubusercontent.com/98790014/236100320-b1035a51-570b-4167-a4ca-2b2d967a4fa2.png">
+<img width="1263" alt="Capture d’écran, le 2023-05-03 à 22 42 17" src="https://user-images.githubusercontent.com/98790014/236101520-b64ecebc-68f9-49e7-a926-1e2944b1d5ce.png">
+<img width="1263" alt="Capture d’écran, le 2023-05-03 à 22 53 01" src="https://user-images.githubusercontent.com/98790014/236101885-7ed38867-d4a9-4eba-9818-4472823d2a05.png">
+
+### Arbre de commits
+
+<img width="1156" alt="Capture d’écran, le 2023-05-03 à 22 35 41" src="https://user-images.githubusercontent.com/98790014/236100283-2e436c53-5d4a-4726-b72c-69e30927bb87.png">
